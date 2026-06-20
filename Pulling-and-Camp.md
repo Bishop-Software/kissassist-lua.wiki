@@ -1,0 +1,57 @@
+# Pulling and Camp
+
+Setting a camp, returning to it, and chain-pulling mobs.
+
+## Camp
+
+A camp is the anchor point the group fights at and returns to.
+
+| Command | Action |
+|---|---|
+| `/makecamphere` | Set camp at your current spot. |
+| `/stayhere` | Set camp and lock down. |
+| `/campoff` | Clear the camp. |
+
+- **Camp radius** (how far you'll chase before returning) is set in the UI / `[General]`.
+- After combat, characters walk back to camp. Pullers pull mobs back to it.
+
+## Chase
+
+Instead of a fixed camp, the group can follow a player:
+
+| Command | Action |
+|---|---|
+| `/chaseme` | Tell the group to chase you. |
+| `/trackmedown [name]` | Chase a named player; no arg disables chase. |
+
+## Pulling
+
+Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) bring mobs to camp. **A camp must be set first** — KissAssist reminds you at startup if it isn't.
+
+Configured under `[Pull]`:
+
+- **`PullWith`** — the spell/ability/ranged method to pull with.
+- **`PullRange`** / **`MaxRadius`** — search distance for pull targets.
+- **`ChainPull`** — keep a steady stream of incoming mobs.
+- Pull **arc** and **ranking** tune which direction and which mobs to prefer.
+
+| Command | Action |
+|---|---|
+| `/setpullarc <deg>` | Limit pulling to an arc. |
+| `/setpullranking <0-9>` | Set mob ranking preference. |
+| `/addpull [mob]` | Add a mob to the zone pull list. |
+| `/addignore [mob]` | Add a mob to the zone ignore list. |
+| `/addburn [mob]` | Mark a mob for burn on pull. |
+| `/zoneinfo` | Show the current zone's pull/ignore/burn lists. |
+
+### Waypoint pulling
+
+`[PullAdvanced]` defines pull waypoints `PullLocs1`–`5` for pulling along a set path rather than a radius.
+
+## Zone-scoped lists
+
+Pull/ignore/named lists are stored per-zone in `KissAssist_Info.ini` (kept as `.ini`, written at runtime — see **[[Configuration]]**).
+
+## Related
+
+- **[[Roles]]** · **[[Crowd Control]]** (mez incoming pulls) · **[[Configuration Reference]]**

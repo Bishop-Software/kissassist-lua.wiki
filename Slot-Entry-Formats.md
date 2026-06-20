@@ -1,0 +1,83 @@
+# Slot Entry Formats
+
+Spell, ability, and item entries in your config lists (DPS, Burn, Aggro, Debuff, Heals, Buffs) use a **pipe-delimited** format. This page is the syntax reference; see **[[Configuration Reference]]** for which list lives in which section.
+
+The first field is always the thing to cast/use (a spell name, AA, disc, or item). Following fields are optional modifiers separated by `|`.
+
+## DPS / Burn / Aggro / Debuff
+
+```
+SpellName|HPThresh|TargetType|DAMod=±N|condNNN
+```
+
+| Field | Meaning |
+|---|---|
+| `SpellName` | Spell, AA, disc, or item to use. |
+| `HPThresh` | Cast only when the target is at/below this HP%. **≥ 101 turns the entry into a debuff** rather than damage. |
+| `TargetType` | Who to target: empty = the mob; `me`, `feign`, `ma`, `maonce`, `group1`–`group5`. |
+| `DAMod=±N` | Adjust the effective distance/aggro modifier by N. |
+| `condNNN` | Only fire if condition `NNN` from `[KConditions]` is true. See **[[Conditions]]**. |
+
+**Special tags** (skipped by the normal DPS loop, handled elsewhere):
+
+- `|weave` — weave between other casts.
+- `|mash` — mash repeatedly when ready.
+- `|ambush` — opener/positional use.
+
+## Heals
+
+```
+SpellName|HP%|TargetTag|condNNN
+```
+
+| Field | Meaning |
+|---|---|
+| `SpellName` | Heal spell/AA/item. |
+| `HP%` | Cast when the heal target is at/below this HP%. |
+| `TargetTag` | Who to heal (group/self/extended target). |
+| `condNNN` | Gate on a `[KConditions]` expression. |
+
+## Buffs
+
+```
+SpellName|TargetTag|condNNN
+```
+
+Target tags:
+
+| Tag | Target |
+|---|---|
+| `|me` | Self |
+| `|pet` | Your pet |
+| `|ma` | The main assist |
+| `|Mount` | Mount buff |
+| `|mana` | Mana-class members |
+| `|summon` | Summoned item/buff |
+| `|mgb` | Cast with Mass Group Buff |
+| `|dualmgb` | Double MGB |
+| `|command:X` | Run command `X` as the "buff" |
+| `|condNNN` | Gate on a `[KConditions]` expression |
+
+## Examples
+
+```
+; Fire a nuke only below 90% target HP, on the mob
+Ancient: Spear of Disease|90
+
+; Debuff (threshold >= 101) cast on the MA's target once
+Malosenia|101|maonce
+
+; AA on self when condition 5 is true
+Fundament: Third Spire of Enchantment|0|me|cond5
+
+; Group heal at 70%
+Word of Restoration|70|group
+
+; MGB haste buff on the group
+Speed of the Brood|mgb
+```
+
+## Related
+
+- **[[Configuration Reference]]** — which section each list belongs to.
+- **[[Conditions]]** — writing the `condNNN` expressions.

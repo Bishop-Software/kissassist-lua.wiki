@@ -1,0 +1,32 @@
+# Bard
+
+Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2Twist. KissAssist switches song sets based on context (out-of-combat, melee, burn) and queues one-shot songs on events.
+
+## Requirements
+
+- **MQ2Medley** must be loaded (Bard role only).
+- Bards migrating from the old macro must move their `[MQ2Twist]` settings into `[MQ2Medley-*]` sections (see your server/medley docs).
+
+## How it works
+
+- KissAssist calls `/medley <setname>` when the situation changes — e.g. switching to a melee set when fighting, a burn set during `/burn`, and an OOC set when idle.
+- Event-driven one-shot songs are sent with `/medley queue`.
+- It reads `Medley.Active` / `Medley.TTQE` to track what's playing.
+
+## Song sets
+
+Define your melee, burn, and OOC song lists on the **Support → Bard** UI tab (the tab only appears for Bards). Each set has an editable song list and Start/Stop controls.
+
+Songs use MQ2Medley's `name^dur^cond` format.
+
+## Commands
+
+| Command | Action |
+|---|---|
+| `/kamedleyquiet` | Toggle quiet-medley mode. |
+
+Instant AAs and items are passed through, and out-of-combat vs. melee song switching is automatic.
+
+## Related
+
+- **[[Combat and DPS]]** (burn context) · **[[Installation]]** (plugins)

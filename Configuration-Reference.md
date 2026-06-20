@@ -1,0 +1,71 @@
+# Configuration Reference
+
+Every config section, what it controls, and the feature that reads it. For the syntax used inside spell/ability list entries (the `Spell|Threshold|Target|Condition` pipes), see **[[Slot Entry Formats]]**.
+
+> Sections live in your `KissAssist_<Character>.ini` (migrated to a `.lua` file on first run — see **[[Configuration]]**).
+
+## Section overview
+
+| Section | Feature | Controls |
+|---|---|---|
+| `[General]` | global | Role, camp, movement, comms, med, loot, and misc toggles |
+| `[SpellS]` | spell loadout | Misc-gem slots, spell-set loading |
+| `[Spells]` | casting | Gem loadout (`Gem1`…`GemN`), `CastingInterruptOn`, `CheckStuckGem` |
+| `[Melee]` | combat | `AssistAt`, `MeleeOn`, `FaceMobOn`, `StickHow`, `AutoFireOn`, `TargetSwitchingOn` |
+| `[DPS]` | combat | DPS rotation list (see threshold rule below) |
+| `[Debuff]` | debuffing | Debuff rotation (separate from DPS) — see **[[Debuffing]]** |
+| `[Burn]` | combat | Burn rotation, `BurnAllNamed` (0/1/2), `UseTribute` |
+| `[Aggro]` | combat | Taunt rotation, `AggroOn` |
+| `[GoM]` | combat | Gift-of-Mana proc spells |
+| `[Heals]` | healing | Heal list, `HealsOn` (1–4), `AutoRezOn`, `XTarHeal` |
+| `[Cures]` | healing | Cure list, `CuresOn` (0–3) |
+| `[Buffs]` | buffs | Self/group buff list, `BuffsOn`, `RebuffOn`, `CheckBuffsTimer` |
+| `[Pet]` | pet | Summon, buffs, toys, combat, suspend |
+| `[AE]` | crowd control | AE rotation, `AEOn`, `AERadius` |
+| `[Mez]` | crowd control | `MezOn` (0–3), level range, stop-HP, mez spells |
+| `[Charm]` | crowd control | Charm config (class-gated DRU/ENC/NEC/BRD) |
+| `[Pull]` | pulling | `PullWith`, `PullRange`, `MaxRadius`, `ChainPull`, arc, level filter |
+| `[PullAdvanced]` | pulling | Waypoint pull locations `PullLocs1`–`5` |
+| `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `|condNNN` in list entries |
+| `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions |
+| `[Merc]` | mercenary | `MercOn`, `MercAssistAt` |
+
+## Notes on key settings
+
+### Combat
+- **`AssistAt`** — HP% of the MA's target at which DPS engages. Also settable via `assistat` on the command line.
+- **`MeleeOn`** — whether this character melees at all.
+- **`StickHow`** — how MQ2MoveUtils positions you on the mob (front/behind/etc.).
+- **`TargetSwitchingOn`** — allow switching to a new assist target mid-fight.
+
+### DPS / Burn / Aggro / Debuff lists
+- Entries follow the pipe format in **[[Slot Entry Formats]]**.
+- In `[DPS]`, an entry with an **HP threshold ≥ 101** is treated as a **debuff** rather than damage (a legacy convention; the dedicated `[Debuff]` section is preferred — see **[[Debuffing]]**).
+- **`BurnAllNamed`** — `0` off, `1`/`2` escalate burn behavior on named mobs.
+
+### Healing
+- **`HealsOn`** — integer 1–4 selecting healing aggressiveness/scope.
+- **`CuresOn`** — integer 0–3 selecting cure scope.
+- **`XTarHeal`** — heal extended-target entries (off-group tanks, etc.).
+- **`AutoRezOn`** — accept/handle rezzes (needs MQ2Rez).
+
+### Buffs
+- **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check.
+- Buff entries use target tags like `|me`, `|pet`, `|ma`, `|mgb`. See **[[Slot Entry Formats]]**.
+
+### Pulling
+- **`PullWith`** — spell/ability/ranged method used to pull.
+- **`PullRange`** / **`MaxRadius`** — how far to look for pulls.
+- **`ChainPull`** — keep a steady stream of mobs incoming.
+- Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
+
+### Crowd control
+- **`MezOn`** (0–3) and **`AEOn`** control single and AE mez. Class-gated. See **[[Crowd Control]]**.
+
+### Conditions
+- `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condNNN`. See **[[Conditions]]**.
+
+## Related
+
+- **[[Slot Entry Formats]]** — the pipe syntax for list entries.
+- **[[Configuration]]** — file locations and migration.

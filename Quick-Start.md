@@ -1,0 +1,73 @@
+# Quick Start
+
+This gets one character up and assisting. For multi-box groups, repeat per character with the appropriate **[[Roles|role]]**.
+
+## 1. Pick a role
+
+The most common starting point is **assist** (attack what the main assist attacks). Tanks use **tank**, healers typically run **assist** or **manual** with heals enabled. See **[[Roles]]** for the full list.
+
+## 2. Start the script
+
+Pass your role and main assist on the command line:
+
+```
+/lua run kissassist-lua assist ma Tankname assistat 90
+```
+
+- `assist` — this character's role.
+- `ma Tankname` — the character whose target everyone assists.
+- `assistat 90` — begin attacking once the MA's target drops to 90% HP.
+
+Shorthand also works — a bare name is treated as the MA, a bare number 1–100 as assist-at:
+
+```
+/lua run kissassist-lua assist Tankname 90
+```
+
+A **tank** is its own main assist, so it doesn't need `ma`:
+
+```
+/lua run kissassist-lua tank
+```
+
+See **[[Command-Line Arguments]]** for every option.
+
+## 3. Set your camp
+
+Move to where you want the group to fight and run:
+
+```
+/makecamphere
+```
+
+Characters return to camp after combat and pullers pull back to this spot. Use `/campoff` to release camp.
+
+## 4. Confirm settings
+
+```
+/kisscheck
+```
+
+This prints the current role, main assist, assist-at, heals/DPS/pet status, and camp. Open the in-game control panel with:
+
+```
+/kaui
+```
+
+## 5. Tune your spell/ability lists
+
+Combat rotations, heals, buffs, and pulls are driven by your per-character config. You can edit them live in the **[[User Interface]]** or by hand — see **[[Configuration]]** and the **[[Slot Entry Formats]]** that describe the `Spell|Threshold|Target|Condition` syntax.
+
+## Common first commands
+
+| Command | Does |
+|---|---|
+| `/makecamphere` | Set camp at your current spot |
+| `/burn` | Toggle burn mode (use all cooldowns) |
+| `/backoff` | Pause/resume DPS |
+| `/peton` `/petoff` | Enable/disable pet handling |
+| `/chaseme` | Tell the group to follow you |
+| `/kaui` | Open/close the control panel |
+| `/kastop` | Stop the script |
+
+Full list: **[[Slash Commands]]**.
