@@ -47,16 +47,16 @@ Target tags:
 
 | Tag | Target |
 |---|---|
-| `|me` | Self |
-| `|pet` | Your pet |
-| `|ma` | The main assist |
-| `|Mount` | Mount buff |
-| `|mana` | Mana-class members |
-| `|summon` | Summoned item/buff |
-| `|mgb` | Cast with Mass Group Buff |
-| `|dualmgb` | Double MGB |
-| `|command:X` | Run command `X` as the "buff" |
-| `|condNNN` | Gate on a `[KConditions]` expression |
+| `\|me` | Self |
+| `\|pet` | Your pet |
+| `\|ma` | The main assist |
+| `\|Mount` | Mount buff |
+| `\|mana` | Mana-class members |
+| `\|summon` | Summoned item/buff |
+| `\|mgb` | Cast with Mass Group Buff |
+| `\|dualmgb` | Double MGB |
+| `\|command:X` | Run command `X` as the "buff" |
+| `\|condNNN` | Gate on a `[KConditions]` expression |
 
 ## Examples
 

@@ -16,15 +16,15 @@ Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTa
 
 | Tag | Buffs |
 |---|---|
-| `|me` | Self |
-| `|pet` | Your pet |
-| `|ma` | The main assist |
-| `|mana` | Mana-using members |
-| `|Mount` | Mount buff |
-| `|summon` | Summoned item/component |
-| `|mgb` | Cast with Mass Group Buff |
-| `|dualmgb` | Double MGB |
-| `|command:X` | Run command `X` in place of a buff |
+| `\|me` | Self |
+| `\|pet` | Your pet |
+| `\|ma` | The main assist |
+| `\|mana` | Mana-using members |
+| `\|Mount` | Mount buff |
+| `\|summon` | Summoned item/component |
+| `\|mgb` | Cast with Mass Group Buff |
+| `\|dualmgb` | Double MGB |
+| `\|command:X` | Run command `X` in place of a buff |
 
 ## Buff-begging across the group
 
