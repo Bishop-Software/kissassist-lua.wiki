@@ -2,7 +2,7 @@
 
 **KissAssist Lua** is a full-featured combat, support, and automation script for [MacroQuest](https://github.com/macroquest/macroquest) on EverQuest. It is a ground-up Lua port of the classic `kissassist.mac`, run through the MQ2Lua plugin.
 
-One script drives every class and role: tanks taunt and hold, DPS assists and burns, healers triage the group, casters mez and charm, pullers chain-pull a camp, pets are summoned/buffed/managed, and loot is handled automatically — all configured per-character through a simple INI file and an in-game UI.
+One script drives every class and role: tanks taunt and hold, DPS assists and burns, healers triage the group, casters mez and charm, pullers chain-pull a camp, pets are summoned/buffed/managed — all configured per-character through a simple INI file and an in-game UI.
 
 > **New here?** Jump to **[[Installation]]** → **[[Quick Start]]**.
 

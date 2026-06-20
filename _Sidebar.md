@@ -24,7 +24,6 @@
 - [[Crowd Control]]
 - [[Debuffing]]
 - [[Conditions]]
-- [[Looting]]
 - [[Mercenaries]]
 - [[AFK Tools]]
 
