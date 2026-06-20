@@ -16,7 +16,6 @@ Arguments override the corresponding values in your INI/config for this session.
 | `ma <name>` | yes | *(empty)* | Set the main assist by character name. |
 | `assistat <n>` | yes | `95` | Start attacking when the MA's target reaches `n`% HP. |
 | `ini <file>` | yes | auto | Use a specific INI/config file instead of the auto-resolved `KissAssist_<Character>.ini`. |
-| `parse [secs]` | optional | `60` | Enable the DPS parser for `secs` seconds. |
 | `debug` | — | off | Enable general debug logging. |
 | `debugall` | — | off | Enable debug logging for all subsystems. |
 | `autoload` | — | off | Load full configuration from the INI on startup. |
