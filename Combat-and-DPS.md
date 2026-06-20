@@ -44,7 +44,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 ## Burn
 
-See **[[Burn and Named Mobs|Combat and DPS#burn]]** below. `/burn` toggles burn mode; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. The UI exposes a **Burn Now** button.
+`/burn` toggles burn mode; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. The UI exposes a **Burn Now** button.
 
 ## Related
 

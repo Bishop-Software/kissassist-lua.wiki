@@ -1,6 +1,6 @@
 # Quick Start
 
-This gets one character up and assisting. For multi-box groups, repeat per character with the appropriate **[[Roles|role]]**.
+This gets one character up and assisting. For multi-box groups, repeat per character with the appropriate **[[role|Roles]]**.
 
 ## 1. Pick a role
 
