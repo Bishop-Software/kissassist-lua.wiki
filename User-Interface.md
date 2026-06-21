@@ -36,7 +36,7 @@ Always shown at the top:
 
 ## Common controls
 
-- **Combat → Melee:** Melee, Target Switch, Manual Target, Use MQ2Melee, AutoFire, LOS Check, Auto Hide (Rogue).
+- **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee, AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
 - **Support → Bard:** Melee / Burn / OOC medley buttons, per-set editable song lists, Start/Stop.
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.

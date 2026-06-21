@@ -36,7 +36,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`AssistAt`** — HP% of the MA's target at which DPS engages. Also settable via `assistat` on the command line.
 - **`MeleeOn`** — whether this character melees at all.
 - **`StickHow`** — how MQ2MoveUtils positions you on the mob (front/behind/etc.).
-- **`TargetSwitchingOn`** — allow switching to a new assist target mid-fight.
+- **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target (roll to the next mob on a kill, accept a new target mid-fight). UI toggle: **Auto-Acquire Targets**. Pairs with Manual Target Swapping (`/katargetmode`) — see **[[Combat and DPS]]**.
 
 ### DPS / Burn / Aggro / Debuff lists
 - Entries follow the pipe format in **[[Slot Entry Formats]]**.

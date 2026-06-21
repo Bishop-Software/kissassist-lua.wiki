@@ -29,7 +29,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/backoff` | `[on\|off]` | Pause or resume DPS. |
 | `/switchnow` | `<targetID>` | Switch to a specific target (non-MA). |
 | `/kaswitchtarget` | `[targetID]` | Switch combat target; no arg clears it. |
-| `/katargetmode` | — | Toggle manual-target mode. |
+| `/katargetmode` | — | Toggle Manual Target Swapping (hand-pick your target). |
 | `/switchma` | `<name> [role] [broadcast]` | Change the main assist; broadcasts to group unless 3rd arg is 0. |
 | `/kisscast` | `<spell> [targetID] [forceInterrupt]` | Cast a spell by name on a target. |
 | `/kainterrupton` | — | Toggle interrupt-casting on/off. |

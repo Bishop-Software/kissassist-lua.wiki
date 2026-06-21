@@ -18,7 +18,7 @@ Controlled by `[Melee]`:
 - **`FaceMobOn`** — keep facing the target.
 - **`StickHow`** — how MQ2MoveUtils sticks to the mob (front/behind/etc.).
 - **`AutoFireOn`** — ranged auto-fire (also `/autofireon`).
-- **`TargetSwitchingOn`** — allow switching assist targets mid-fight.
+- **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target: roll to the next mob on a kill and accept a new target mid-fight. UI toggle: **Auto-Acquire Targets**.
 
 ## DPS rotation
 
@@ -39,8 +39,14 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 | `/backoff` | Pause/resume DPS. |
 | `/switchnow <id>` | Jump to a specific target. |
 | `/kaswitchtarget [id]` | Switch (or clear) the combat target. |
-| `/katargetmode` | Toggle manual-target mode. |
+| `/katargetmode` | Toggle Manual Target Swapping (hand-pick your target). |
 | `/kisscast <spell> [id]` | One-off cast on demand. |
+
+**Auto-Acquire Targets** (`TargetSwitchingOn`) and **Manual Target Swapping** (`/katargetmode`) work together:
+
+- **Manual Target Swapping on** — you hand-pick the target. The script DPSes whatever NPC you have selected and will not switch off it while it's alive, so you can freely click between live mobs mid-fight (e.g. to balance their HP). Re-targeting from DPS/mash/melee/add-checks all follow your pick.
+- **Auto-Acquire Targets on** — when your target dies, the MA automatically rolls to the next hostile (priority: named > alert-4 > closest).
+- **Both on** — manual picks always win while a mob is alive; the moment it dies, the next target is auto-acquired. You can still click any live mob to override at any time.
 
 ## Burn
 
