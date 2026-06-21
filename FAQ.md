@@ -22,7 +22,7 @@ No. Tank-type roles are their own MA. Everyone else points at the tank/MA with `
 Easiest is the in-game UI (`/kaui`). You can also edit the migrated `.lua` config or the original `.ini`. See **[[Configuration]]**.
 
 **How do I make a spell only fire in certain situations?**
-Use conditions — `[KConditions]` expressions referenced with `|condNNN`. See **[[Conditions]]**.
+Use conditions — `[KConditions]` expressions referenced with `|condN`. See **[[Conditions]]**.
 
 **What plugins are required?**
 MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse — plus MQ2Medley for Bards. See **[[Installation]]**.

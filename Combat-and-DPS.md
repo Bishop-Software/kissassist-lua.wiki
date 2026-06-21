@@ -26,7 +26,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 - Entries with HP threshold **≥ 101** act as debuffs (legacy); prefer the dedicated `[Debuff]` section — see **[[Debuffing]]**.
 - `|weave`, `|mash`, `|ambush` entries are handled outside the normal loop.
-- Entries can be gated on live game state with `|condNNN` — see **[[Conditions]]**.
+- Entries can be gated on live game state with `|condN` — see **[[Conditions]]**.
 
 ## Aggro / taunting
 

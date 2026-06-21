@@ -7,7 +7,7 @@ The first field is always the thing to cast/use (a spell name, AA, disc, or item
 ## DPS / Burn / Aggro / Debuff
 
 ```
-SpellName|HPThresh|TargetType|DAMod=±N|condNNN
+SpellName|HPThresh|TargetType|DAMod=±N|condN
 ```
 
 | Field | Meaning |
@@ -16,7 +16,7 @@ SpellName|HPThresh|TargetType|DAMod=±N|condNNN
 | `HPThresh` | Cast only when the target is at/below this HP%. **≥ 101 turns the entry into a debuff** rather than damage. |
 | `TargetType` | Who to target: empty = the mob; `me`, `feign`, `ma`, `maonce`, `group1`–`group5`. |
 | `DAMod=±N` | Adjust the effective distance/aggro modifier by N. |
-| `condNNN` | Only fire if condition `NNN` from `[KConditions]` is true. See **[[Conditions]]**. |
+| `condN` | Only fire if condition `N` from `[KConditions]` is true (e.g. `cond1`, `cond12`). See **[[Conditions]]**. |
 
 **Special tags** (skipped by the normal DPS loop, handled elsewhere):
 
@@ -27,7 +27,7 @@ SpellName|HPThresh|TargetType|DAMod=±N|condNNN
 ## Heals
 
 ```
-SpellName|HP%|TargetTag|condNNN
+SpellName|HP%|TargetTag|condN
 ```
 
 | Field | Meaning |
@@ -35,12 +35,12 @@ SpellName|HP%|TargetTag|condNNN
 | `SpellName` | Heal spell/AA/item. |
 | `HP%` | Cast when the heal target is at/below this HP%. |
 | `TargetTag` | Who to heal (group/self/extended target). |
-| `condNNN` | Gate on a `[KConditions]` expression. |
+| `condN` | Gate on a `[KConditions]` expression. |
 
 ## Buffs
 
 ```
-SpellName|TargetTag|condNNN
+SpellName|TargetTag|condN
 ```
 
 Target tags:
@@ -56,7 +56,7 @@ Target tags:
 | `\|mgb` | Cast with Mass Group Buff |
 | `\|dualmgb` | Double MGB |
 | `\|command:X` | Run command `X` as the "buff" |
-| `\|condNNN` | Gate on a `[KConditions]` expression |
+| `\|condN` | Gate on a `[KConditions]` expression |
 
 ## Examples
 
@@ -80,4 +80,4 @@ Speed of the Brood|mgb
 ## Related
 
 - **[[Configuration Reference]]** — which section each list belongs to.
-- **[[Conditions]]** — writing the `condNNN` expressions.
+- **[[Conditions]]** — writing the `condN` expressions.

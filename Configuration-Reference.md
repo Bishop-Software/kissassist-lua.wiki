@@ -26,7 +26,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | `[Charm]` | crowd control | Charm config (class-gated DRU/ENC/NEC/BRD) |
 | `[Pull]` | pulling | `PullWith`, `PullRange`, `MaxRadius`, `ChainPull`, arc, level filter |
 | `[PullAdvanced]` | pulling | Waypoint pull locations `PullLocs1`–`5` |
-| `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `\|condNNN` in list entries |
+| `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `\|condN` in list entries |
 | `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions |
 | `[Merc]` | mercenary | `MercOn`, `MercAssistAt` |
 
@@ -63,7 +63,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`MezOn`** (0–3) and **`AEOn`** control single and AE mez. Class-gated. See **[[Crowd Control]]**.
 
 ### Conditions
-- `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condNNN`. See **[[Conditions]]**.
+- `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condN`. See **[[Conditions]]**.
 
 ## Related
 

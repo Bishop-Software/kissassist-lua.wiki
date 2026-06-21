@@ -21,7 +21,7 @@ KissAssist tries to auto-load **MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse** (a
 
 - Verify it's spelled exactly as in-game and is memorized/known.
 - Check its **HP threshold** in the entry — it may be waiting for the target to drop.
-- Check any `|condNNN` — test the expression with `/parse`. See **[[Conditions]]**.
+- Check any `|condN` — test the expression with `/parse`. See **[[Conditions]]**.
 - Remember `[DPS]` entries with threshold **≥ 101** are treated as debuffs. See **[[Debuffing]]**.
 
 ## Pulling does nothing

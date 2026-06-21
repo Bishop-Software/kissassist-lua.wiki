@@ -26,19 +26,22 @@ Always shown at the top:
 
 | Tab | Sub-tabs | Highlights |
 |---|---|---|
-| **Combat** | Melee · Target · Aggro · Debuff · DPS · Burn · AE · CC | All combat rotations and toggles; spell/ability list editors with add/remove. |
+| **Combat** | Melee · DPS · Debuff · Burn · Aggro · AE | All combat rotations and toggles; spell/ability list editors with add/remove. |
 | **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. |
-| **Spells** | Spells · Conditions | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons, and the condition builder (16 slots). |
-| **Support** | Pet · Merc · Bard* | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off) and lists; merc settings; bard medley sets. |
-| **Config** | Settings · Camps | General settings and camp management. |
+| **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
+| **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off) and lists; merc settings. |
+| **Pull** | — | Pull settings (pull method, ranges, arc, level filter). |
+| **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. |
+| **Config** | Settings · Conditions · AFK Tools | General settings; the condition builder; AFK / GM-detection tools. |
+| **Bard** ‡ | — | Bard medley sets and per-set song lists. |
 
-\* The **Bard** sub-tab appears only for the Bard class.
+† The **CC** tab appears only for mez/charm classes. ‡ The **Bard** tab appears only for the Bard class.
 
 ## Common controls
 
 - **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee, AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
-- **Support → Bard:** Melee / Burn / OOC medley buttons, per-set editable song lists, Start/Stop.
+- **Bard tab** (bard class): Melee / Burn / OOC medley buttons, per-set editable song lists, Start/Stop.
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
 - **Numeric fields:** Camp Radius (1–1000), Med Start % (1–100), Med Stop % (1–100).

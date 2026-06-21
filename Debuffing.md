@@ -7,7 +7,7 @@ KissAssist runs debuffs from a dedicated **`[Debuff]`** section, separate from t
 Add debuff entries to `[Debuff]` using the **[[Slot Entry Formats]]** pipe syntax:
 
 ```
-SpellName|HPThresh|TargetType|condNNN
+SpellName|HPThresh|TargetType|condN
 ```
 
 Typical debuffs target the mob and fire early in the fight (high HP threshold). Examples:
@@ -23,7 +23,7 @@ Historically, `[DPS]` entries with an HP threshold **≥ 101** were treated as d
 
 ## Conditions
 
-Gate a debuff on live state (e.g. "only if the mob isn't already slowed") with `|condNNN` — see **[[Conditions]]**.
+Gate a debuff on live state (e.g. "only if the mob isn't already slowed") with `|condN` — see **[[Conditions]]**.
 
 ## Related
 

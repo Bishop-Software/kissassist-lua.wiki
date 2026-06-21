@@ -10,7 +10,7 @@ Configured under `[Heals]`:
 - **`AutoRezOn`** — accept and handle resurrections (needs MQ2Rez).
 - **`XTarHeal`** — also heal extended-target entries (e.g. an off-group tank).
 
-Heal entries use the **[[Slot Entry Formats]]** heal syntax: `SpellName|HP%|TargetTag|condNNN`. KissAssist heals the most-hurt valid target whose HP has dropped to an entry's `HP%`.
+Heal entries use the **[[Slot Entry Formats]]** heal syntax: `SpellName|HP%|TargetTag|condN`. KissAssist heals the most-hurt valid target whose HP has dropped to an entry's `HP%`.
 
 Med thresholds (when to sit and recover mana) are exposed in the UI as **Med Start %** / **Med Stop %**.
 
@@ -29,7 +29,7 @@ Configured under `[Cures]`:
 ## Tips
 
 - Healers commonly run the **assist** or **manual** role with `HealsOn` set — they still benefit from assist/targeting logic while prioritizing heals.
-- Gate emergency heals/AAs on conditions with `|condNNN` (see **[[Conditions]]**).
+- Gate emergency heals/AAs on conditions with `|condN` (see **[[Conditions]]**).
 
 ## Related
 

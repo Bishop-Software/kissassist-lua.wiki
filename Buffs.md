@@ -10,7 +10,7 @@ Self, group, pet, and merc buffing, with rebuffing and group buff-begging.
 - **`RebuffOn`** — recast buffs that have worn off.
 - **`CheckBuffsTimer`** — how often to re-check buffs.
 
-Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTag|condNNN`.
+Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTag|condN`.
 
 ## Target tags
 
