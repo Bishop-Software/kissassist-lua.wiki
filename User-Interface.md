@@ -33,7 +33,7 @@ Always shown at the top:
 | **Pull** | — | Pull settings (pull method, ranges, arc, level filter). |
 | **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. |
 | **Config** | Settings · Conditions · AFK Tools | General settings; the condition builder; AFK / GM-detection tools. |
-| **Bard** ‡ | — | Bard medley sets and per-set song lists. |
+| **Bard** ‡ | OOC · Melee · Burn · GoM | Bard medley sets and per-set song lists. |
 
 † The **CC** tab appears only for mez/charm classes. ‡ The **Bard** tab appears only for the Bard class.
 
@@ -41,7 +41,7 @@ Always shown at the top:
 
 - **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee, AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
-- **Bard tab** (bard class): Melee / Burn / OOC medley buttons, per-set editable song lists, Start/Stop.
+- **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
 - **Numeric fields:** Camp Radius (1–1000), Med Start % (1–100), Med Stop % (1–100).

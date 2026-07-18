@@ -9,7 +9,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | Section | Feature | Controls |
 |---|---|---|
 | `[General]` | global | Role, camp, movement, comms, med, loot, and misc toggles |
-| `[SpellS]` | spell loadout | Misc-gem slots, spell-set loading |
+| `[SpellSets]` | spell loadout | Misc-gem slot (`MiscGem`), spell-set loading |
 | `[Spells]` | casting | Gem loadout (`Gem1`…`GemN`), `CastingInterruptOn`, `CheckStuckGem` |
 | `[Melee]` | combat | `AssistAt`, `MeleeOn`, `FaceMobOn`, `StickHow`, `AutoFireOn`, `TargetSwitchingOn` |
 | `[DPS]` | combat | DPS rotation list (see threshold rule below) |

@@ -1,6 +1,6 @@
 # Bard
 
-Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2Twist. KissAssist switches song sets based on context (out-of-combat, melee, burn) and queues one-shot songs on events.
+Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2Twist. KissAssist switches song sets based on context (out-of-combat, melee, burn, Gift-of-Mana) and queues one-shot songs on events.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2
 
 ## Song sets
 
-Define your melee, burn, and OOC song lists on the **Support → Bard** UI tab (the tab only appears for Bards). Each set has an editable song list and Start/Stop controls.
+Define your song lists on the top-level **Bard** UI tab (the tab only appears for Bards). It has four song-set sub-tabs — **OOC**, **Melee**, **Burn**, and **GoM** (Gift of Mana) — each with an editable song list and Start/Stop controls.
 
 Songs use MQ2Medley's `name^dur^cond` format.
 
