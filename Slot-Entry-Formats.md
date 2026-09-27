@@ -4,7 +4,7 @@ Spell, ability, and item entries in your config lists (DPS, Burn, Aggro, Debuff,
 
 The first field is always the thing to cast/use (a spell name, AA, disc, or item). Following fields are optional modifiers separated by `|`.
 
-## DPS / Burn / Aggro / Debuff
+## DPS / Aggro / Debuff
 
 ```
 SpellName|HPThresh|TargetType|DAMod=±N|condN
@@ -23,6 +23,22 @@ SpellName|HPThresh|TargetType|DAMod=±N|condN
 - `|weave` — weave between other casts.
 - `|mash` — mash repeatedly when ready.
 - `|ambush` — opener/positional use.
+
+## Burn
+
+Burn entries use their own, shorter layout (same as the original `.mac`) — there is no HP threshold or DAMod:
+
+```
+SpellName|Target|condN
+```
+
+| Field | Meaning |
+|---|---|
+| `SpellName` | Spell, AA, disc, or item to fire during a burn. |
+| `Target` | `Mob` (default), `Me`, `MA`, or `Pet`. |
+| `condN` | Optional — only fire if condition `N` is true. See **[[Conditions]]**. |
+
+The **Combat → Burn** tab edits these with Spell / Target / Cond columns. Entries saved by older builds in the DPS layout (`SpellName|HP%|Target`) are still read correctly.
 
 ## Heals
 
@@ -69,6 +85,10 @@ Malosenia|101|maonce
 
 ; AA on self when condition 5 is true
 Fundament: Third Spire of Enchantment|0|me|cond5
+
+; Burn: self-buff spire, then a mob-targeted AA gated on condition 2
+Fundament: Third Spire of Enchantment|Me
+Glyph of Destruction|Mob|cond2
 
 ; Group heal at 70%
 Word of Restoration|70|group
