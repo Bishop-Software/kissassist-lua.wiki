@@ -6,7 +6,8 @@ Triage healing, cures, auto-rez, and corpse recovery.
 
 Configured under `[Heals]`:
 
-- **`HealsOn`** — integer **1–4** selecting how aggressive/wide healing is.
+- **`HealsOn`** — integer **1–4** selecting how aggressive/wide healing is. With `HealsOn=2` the group scan leaves the main assist (and the main assist's pet) out, so the MA is healed only by the MA heal check.
+- **`HealGroupPetsOn`** — also heal group members' pets. Cleric and wizard "pets" (hammers and swords) are never healed.
 - **`AutoRezOn`** — accept and handle resurrections (needs MQ2Rez).
 - **`XTarHeal`** — also heal extended-target entries (e.g. an off-group tank).
 

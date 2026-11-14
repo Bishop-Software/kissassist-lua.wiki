@@ -50,8 +50,21 @@ SpellName|HP%|TargetTag|condN
 |---|---|
 | `SpellName` | Heal spell/AA/item. |
 | `HP%` | Cast when the heal target is at/below this HP%. |
-| `TargetTag` | Who to heal (group/self/extended target). |
+| `TargetTag` | Optional. Limits who the heal is used on (see below). |
 | `condN` | Gate on a `[KConditions]` expression. |
+
+**Target tags** (same as the `.mac`):
+
+| Tag | Used on |
+|---|---|
+| *(none)* | Anyone being healed |
+| `MA` / `!MA` | Only the main assist / anyone except the main assist |
+| `Me` / `!Me` | Only yourself / anyone except yourself |
+| `Pet` | Only pets, and only when `HealGroupPetsOn` is on |
+| `Class\|WAR,PAL` / `!Class\|WAR,PAL` | Only / never these classes (comma-separated, 4th field) |
+| `Tap`, `Mob` | Life taps and nuke-heals; not used as a heal on the friendly target |
+
+Heals are also skipped when the target is out of the spell's range, and group-only lines (Group v1 spells, Divine Arbitration, Aegis of Superior Divinity, Harmony of the Soul, druid/shaman Intervention and Survival) are only used on group members.
 
 ## Buffs
 
