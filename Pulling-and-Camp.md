@@ -24,6 +24,14 @@ Instead of a fixed camp, the group can follow a player:
 | `/chaseme` | Tell the group to chase you. |
 | `/trackmedown [name]` | Chase a named player; no arg disables chase. |
 
+Chase settings in `[General]`:
+
+- **`ChaseAssist`** — `0` off, `1` chase but stop moving while fighting near the chase target, `2` keep chasing during fights.
+- **`ChaseDistance`** — how close to stay to the chase target (default 25). Also on the Settings tab.
+- **`WhoToChase`** — who to follow. If empty, KissAssist chases the main assist, as the `.mac` does.
+
+Camp, stay and chase commands from `/makecamphere`, `/stayhere` and `/chaseme` are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
+
 ## Pulling
 
 Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) bring mobs to camp. **A camp must be set first** — KissAssist reminds you at startup if it isn't.

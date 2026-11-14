@@ -44,7 +44,7 @@ Always shown at the top:
 - **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
-- **Numeric fields:** Camp Radius (1–1000), Med Start % (1–100), Med Stop % (1–100).
+- **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 
 The UI stays in sync with the `/ka*` chat commands — toggling in the panel runs the same underlying command, so either interface works.
 
