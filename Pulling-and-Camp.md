@@ -38,7 +38,8 @@ Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`
 
 Configured under `[Pull]`:
 
-- **`PullWith`** — the spell/ability/ranged method to pull with.
+- **`PullWith`** — the spell/ability/ranged method to pull with. A melee pull keeps closing in and swinging until the mob aggros or takes damage; if it never engages before the pull times out, the puller gives up and returns.
+- **`PullMeleeStick`** (Pull tab: **Melee Pull Stick**) — melee pulls use `/stick` to close in as well as `/moveto`.
 - **`PullRange`** / **`MaxRadius`** — search distance for pull targets.
 - **`ChainPull`** — keep a steady stream of incoming mobs.
 - Pull **arc** and **ranking** tune which direction and which mobs to prefer.

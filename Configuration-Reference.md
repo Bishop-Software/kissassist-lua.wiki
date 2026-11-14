@@ -56,6 +56,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 
 ### Pulling
 - **`PullWith`** — spell/ability/ranged method used to pull.
+- **`PullMeleeStick`** — `1` makes melee pulls `/stick` to the mob (default `0`).
 - **`PullRange`** / **`MaxRadius`** — how far to look for pulls.
 - **`ChainPull`** — keep a steady stream of mobs incoming.
 - Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
