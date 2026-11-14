@@ -55,9 +55,10 @@ Every config section, what it controls, and the feature that reads it. For the s
 - Buff entries use target tags like `|me`, `|pet`, `|ma`, `|mgb`. See **[[Slot Entry Formats]]**.
 
 ### Pulling
-- **`PullWith`** — spell/ability/ranged method used to pull.
+- **`PullWith`** — `Melee`, `Pet`, a spell/disc/AA/clicky item name, or `Bow|Arrow` for ranged. Sets the pull range (see **[[Pulling and Camp]]**).
+- **`PullRadiusToUse`** — percent of the pull method's range to use (default `90`).
 - **`PullMeleeStick`** — `1` makes melee pulls `/stick` to the mob (default `0`).
-- **`PullRange`** / **`MaxRadius`** — how far to look for pulls.
+- **`MaxRadius`** — how far from camp to look for pulls. (`PullRange` is worked out from `PullWith`; a saved value is only a fallback.)
 - **`ChainPull`** — keep a steady stream of mobs incoming.
 - Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
 

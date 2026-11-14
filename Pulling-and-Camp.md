@@ -38,9 +38,10 @@ Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`
 
 Configured under `[Pull]`:
 
-- **`PullWith`** — the spell/ability/ranged method to pull with. A melee pull keeps closing in and swinging until the mob aggros or takes damage; if it never engages before the pull times out, the puller gives up and returns.
+- **`PullWith`** — the method to pull with: `Melee`, `Pet`, a spell, disc, AA or clicky item name, or a ranged weapon and its ammo as `Bow|Arrow` (a throwing item works too, e.g. `Dagger|Dagger`). The pull range is worked out from it: 15 for Melee, 185 for Pet, otherwise the spell/AA/item range (bow + arrow range for bows). The Pull tab shows the current range next to Pull With. A melee pull keeps closing in and swinging until the mob aggros or takes damage; if it never engages before the pull times out, the puller gives up and returns.
 - **`PullMeleeStick`** (Pull tab: **Melee Pull Stick**) — melee pulls use `/stick` to close in as well as `/moveto`.
-- **`PullRange`** / **`MaxRadius`** — search distance for pull targets.
+- **`PullRadiusToUse`** (Pull tab: **Pull Range %**) — percent of the spell/AA/item range to pull from (default `90`).
+- **`MaxRadius`** — search distance for pull targets around camp.
 - **`ChainPull`** — keep a steady stream of incoming mobs.
 - **`PullWait`** — seconds to wait for respawns when nothing is left to pull (`0` = keep looking). The puller sits to med during the wait if `MedOn` is set; heals, buffs and combat keep running, and a mob aggroing ends the wait early. A pull is only started once the `PullWith` spell/AA/disc/item (or ranged attack) is ready.
 - Pull **arc** and **ranking** tune which direction and which mobs to prefer.
