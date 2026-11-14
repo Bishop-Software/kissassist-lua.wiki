@@ -60,6 +60,9 @@ Configured under `[Pull]`:
 
 Pull/ignore/named lists are stored per-zone in `KissAssist_Info.ini` (kept as `.ini`, written at runtime — see **[[Configuration]]**).
 
+- Each zone's section is named like the `.mac` names it: the long zone name, or the short name if the long one has a comma or apostrophe, with `_I` added in instances. Lists written by `.mac` characters are shared.
+- The lists are reloaded whenever you zone.
+
 ## Related
 
 - **[[Roles]]** · **[[Crowd Control]]** (mez incoming pulls) · **[[Configuration Reference]]**

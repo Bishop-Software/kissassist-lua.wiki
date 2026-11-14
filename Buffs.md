@@ -36,12 +36,16 @@ Buff state shared across characters is stored in `KissAssist_Buffs.ini` (kept as
 
 ## Managing the "too-buff" list
 
-Some buffs you never want auto-applied (clickies, conflicting effects). Manage exclusions with:
+The too-buff list holds the names of characters **outside your group** to also buff (up to 50), as in the `.mac`. It lasts for the session only and isn't saved.
 
 ```
-/tbmanager add <spell>
-/tbmanager remove <spell>
+/tbmanager add [id]      add the target (or the spawn with that ID)
+/tbmanager remove [id]   remove the target (or that ID)
+/tbmanager reset         drop names that are no longer in the zone
+/tbmanager clear         empty the list
 ```
+
+> Buffing the characters on this list isn't ported yet; the command only maintains the list for now.
 
 ## Related
 

@@ -69,7 +69,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 |---|---|---|
 | `/buffgroup` | — | Force an immediate buff check. |
 | `/campfire` | — | Place a Fellowship Campfire at camp. |
-| `/tbmanager` | `[add\|remove] <spell>` | Manage the "too-buff" exclusion list. |
+| `/tbmanager` | `add\|remove [id]`, `reset`, `clear` | Manage the session's "too-buff" list of out-of-group characters (target or spawn ID). |
 | `/addfriend` | — | Add current PC target to the Posse list. |
 | `/mycmd` | `[args]` | Run your custom command (`[General] MyCmd`). |
 | `/togglevariable` | `<var>` | Toggle a state variable on/off. |
