@@ -16,7 +16,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 
 | Command | Args | Description |
 |---|---|---|
-| `/debug` | `[all\|buffs\|combat\|cast\|chainp\|heals\|mez\|move\|pet\|pull\|rk] [on\|off] [log]` | Toggle debug output for a subsystem; `all` toggles everything. |
+| `/debug` | `[all\|bard\|buffs\|cast\|chainp\|charm\|combat\|comms\|debuff\|heals\|merc\|mez\|move\|pet\|pull\|rk] [on\|off] [log]` | Toggle debug output for a subsystem; `all` toggles everything. |
 | `/parse` | `<expression>` | Evaluate and print an MQ data expression. |
 | `/zoneinfo` | — | Show this zone's pull, ignore, and burn lists. |
 | `/aggroinfo` | — | Show XTarget, main assist, and group targeting info. |

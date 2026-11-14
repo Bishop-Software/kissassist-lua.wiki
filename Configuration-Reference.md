@@ -40,7 +40,8 @@ Every config section, what it controls, and the feature that reads it. For the s
 
 ### DPS / Burn / Aggro / Debuff lists
 - Entries follow the pipe format in **[[Slot Entry Formats]]**.
-- In `[DPS]`, an entry with an **HP threshold ≥ 101** is treated as a **debuff** rather than damage (a legacy convention; the dedicated `[Debuff]` section is preferred — see **[[Debuffing]]**).
+- Debuffs live in the dedicated `[Debuff]` section — see **[[Debuffing]]**. The old convention of marking a `[DPS]` entry as a debuff with an **HP threshold ≥ 101** is migrated: on first load those entries are moved from `[DPS]` to `[Debuff]`.
+- A `[DPS]` entry with an HP threshold of `0` (or none) is skipped; the rest of the list still runs.
 - **`BurnAllNamed`** — `0` off, `1`/`2` escalate burn behavior on named mobs.
 
 ### Healing
