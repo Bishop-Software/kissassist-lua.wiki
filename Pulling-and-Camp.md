@@ -42,6 +42,7 @@ Configured under `[Pull]`:
 - **`PullMeleeStick`** (Pull tab: **Melee Pull Stick**) — melee pulls use `/stick` to close in as well as `/moveto`.
 - **`PullRange`** / **`MaxRadius`** — search distance for pull targets.
 - **`ChainPull`** — keep a steady stream of incoming mobs.
+- **`PullWait`** — seconds to wait for respawns when nothing is left to pull (`0` = keep looking). The puller sits to med during the wait if `MedOn` is set; heals, buffs and combat keep running, and a mob aggroing ends the wait early. A pull is only started once the `PullWith` spell/AA/disc/item (or ranged attack) is ready.
 - Pull **arc** and **ranking** tune which direction and which mobs to prefer.
 - **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/setpullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
 
