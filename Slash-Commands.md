@@ -44,7 +44,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/campoff` | — | Disable camp and clear the location. |
 | `/chaseme` | — | Tell the group to chase you. |
 | `/trackmedown` | `[name]` | Chase a specific player; no arg disables chase. |
-| `/setpullarc` | `<width>` | Set pull arc width in degrees. |
+| `/setpullarc` | `<width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
 | `/setpullranking` | `<0-9>` | Set mob ranking preference for pulling. |
 
 ## Pull list management

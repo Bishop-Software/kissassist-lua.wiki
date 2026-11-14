@@ -43,10 +43,11 @@ Configured under `[Pull]`:
 - **`PullRange`** / **`MaxRadius`** — search distance for pull targets.
 - **`ChainPull`** — keep a steady stream of incoming mobs.
 - Pull **arc** and **ranking** tune which direction and which mobs to prefer.
+- **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/setpullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
 
 | Command | Action |
 |---|---|
-| `/setpullarc <deg>` | Limit pulling to an arc. |
+| `/setpullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
 | `/setpullranking <0-9>` | Set mob ranking preference. |
 | `/addpull [mob]` | Add a mob to the zone pull list. |
 | `/addignore [mob]` | Add a mob to the zone ignore list. |
