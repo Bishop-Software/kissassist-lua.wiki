@@ -58,6 +58,10 @@ Configured under `[Pull]`:
 | `/addburn [mob]` | Mark a mob for burn on pull. |
 | `/zoneinfo` | Show the current zone's pull/ignore/burn lists. |
 
+### Map circles
+
+With the **MQ2Map** plugin loaded, a puller draws its radii on the map the first time it is in camp: **PullRadius** and **SpellRadius** show `MaxRadius` (the search area), **CampRadius** the camp radius, and **CastRadius** (which moves with you) the pull range. `/makecamphere` redraws them around the new camp. MQ2Map saves these filters, so to hide one set it to 0, e.g. `/mapfilter PullRadius 0`.
+
 ### Waypoint pulling
 
 `[PullAdvanced]` defines pull waypoints `PullLocs1`–`5` for pulling along a set path rather than a radius.
