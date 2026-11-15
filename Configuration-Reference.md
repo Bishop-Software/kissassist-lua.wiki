@@ -60,6 +60,8 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`PullMeleeStick`** — `1` makes melee pulls `/stick` to the mob (default `0`).
 - **`MaxRadius`** — how far from camp to look for pulls. (`PullRange` is worked out from `PullWith`; a saved value is only a fallback.)
 - **`ChainPull`** — keep a steady stream of mobs incoming.
+- **`ChainPullHP`** (Pull tab: **Chain Pull HP %**, shown when Chain Pull is on) — while chain pulling, the next mob is pulled once the current one is below this HP % (default `90`).
+- **`PullLevel`** (Pull tab: **Pull Level**) — which mob levels to pull: `min|max` (fixed), `min|max|linked` (moves up one level each time you level), `auto` (your level -5 to +2, recalculated on level up), or `0|0` for any level (default). An invalid range resets to any level.
 - Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
 
 ### Crowd control
