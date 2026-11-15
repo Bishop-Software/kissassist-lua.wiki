@@ -8,8 +8,22 @@ Configured under `[Heals]`:
 
 - **`HealsOn`** — integer **1–4** selecting how aggressive/wide healing is. With `HealsOn=2` the group scan leaves the main assist (and the main assist's pet) out, so the MA is healed only by the MA heal check.
 - **`HealGroupPetsOn`** — also heal group members' pets. Cleric and wizard "pets" (hammers and swords) are never healed.
+- **Your own pet** — with `PetOn` set, heal entries tagged `pet` (e.g. `Mend Companion|60|pet`) heal your own pet when its HP drops to that percent. This works for any class, including pet classes that aren't healers, and doesn't need `HealGroupPetsOn`.
+- After a heal lands, KissAssist checks everyone's health again right away, up to 5 times in a row, rather than waiting for its next pass.
 - **`AutoRezOn`** — accept and handle resurrections (needs MQ2Rez).
-- **`XTarHeal`** — also heal extended-target entries (e.g. an off-group tank).
+- **`XTarHeal`** (Healing tab: **XTarget Heals**) — also heal the people in chosen Extended Target slots, e.g. a tank in another group:
+  - `0` (**Off**): no XTarget healing.
+  - `1` (**Group + XTarget**): the group and the XTarget slots.
+  - `2` (**XTarget only**): just the XTarget slots, not the group. Yourself and the main assist are still healed.
+
+  The most hurt person across them is healed first. The same `SingleHealPointRange` applies, and the Auto Hater slot, which holds mobs, is always skipped.
+- **`XTarHealList`** (Healing tab: **XTarget Slots**, shown when XTarget Heals is on) — which slots to watch:
+  - `5|6|7`: those slots. A `0` ends the list.
+  - `all`: every slot not set to Auto Hater, with a warning for each Auto Hater slot.
+  - `auto`: the same, without the warnings.
+  - `autopc`: only slots set to **Specific PC**.
+
+  Put the people you want healed into those XTarget slots in game, as Specific PC targets. The Healing tab lists the slots being watched.
 
 Heal entries use the **[[Slot Entry Formats]]** heal syntax: `SpellName|HP%|TargetTag|condN`. KissAssist heals the most-hurt valid target whose HP has dropped to an entry's `HP%`.
 

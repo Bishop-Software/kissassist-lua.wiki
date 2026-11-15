@@ -27,7 +27,7 @@ Always shown at the top:
 | Tab | Sub-tabs | Highlights |
 |---|---|---|
 | **Combat** | Melee · DPS · Debuff · Burn · Aggro · AE | All combat rotations and toggles; spell/ability list editors with add/remove. |
-| **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. |
+| **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. **XTarget Heals** (Off / Group + XTarget / XTarget only) and **XTarget Slots** set up healing people in Extended Target slots. |
 | **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
 | **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off) and lists; merc settings. |
 | **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/addpull` and `/addignore`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |

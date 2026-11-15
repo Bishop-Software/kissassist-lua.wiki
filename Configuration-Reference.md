@@ -47,7 +47,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 ### Healing
 - **`HealsOn`** — integer 1–4 selecting healing aggressiveness/scope.
 - **`CuresOn`** — integer 0–3 selecting cure scope.
-- **`XTarHeal`** — heal extended-target entries (off-group tanks, etc.).
+- **`XTarHeal`** (Healing tab: **XTarget Heals**) — `0` off, `1` heal the group and the XTarget slots, `2` heal the XTarget slots only (default `0`). **`XTarHealList`** picks the slots: `5|6|7`, `all`/`auto` (every slot not set to Auto Hater) or `autopc` (Specific PC slots). See **[[Healing and Cures]]**.
 - **`AutoRezOn`** — accept/handle rezzes (needs MQ2Rez).
 
 ### Buffs

@@ -60,7 +60,7 @@ SpellName|HP%|TargetTag|condN
 | *(none)* | Anyone being healed |
 | `MA` / `!MA` | Only the main assist / anyone except the main assist |
 | `Me` / `!Me` | Only yourself / anyone except yourself |
-| `Pet` | Only pets, and only when `HealGroupPetsOn` is on |
+| `Pet` | Only pets. Your own pet is healed with it whenever `PetOn` is on, by any class. Group members' pets only when `HealGroupPetsOn` is on. |
 | `Class\|WAR,PAL` / `!Class\|WAR,PAL` | Only / never these classes (comma-separated, 4th field) |
 | `Tap`, `Mob` | Life taps and nuke-heals; not used as a heal on the friendly target |
 
