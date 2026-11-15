@@ -21,12 +21,12 @@ If no role is given, the default is **assist**.
 | `puller` | Pulls mobs to camp with a ranged/pull method; relies on a tank to hold them. |
 | `pullertank` | Pulls **and** tanks — combines `puller` + `tank`. |
 | `pullerpettank` | Pulls while the **pet** tanks the incoming mobs. |
-| `hunter` | Hunts named/target mobs; disables melee-distance gating so it engages designated targets anywhere in camp. |
-| `hunterpettank` | Pet tanks while the character hunts named mobs. |
+| `hunter` | Solo hunter: pulls mobs within `MaxRadius` and fights them where they're pulled, without bringing them back to camp. Its own main assist, and engages at 100%. See **Hunter roles** below. |
+| `hunterpettank` | Like `hunter`, but the **pet** tanks. Also turns off ChaseAssist and mounting, and sends the pet in at 100% (PetAssistAt). |
 
 ## Main-assist behavior
 
-- **Tank-type roles** (`tank`, `pullertank`, `pettank`, `pullerpettank`, `hunterpettank`) are automatically their own **Main Assist** — you don't pass `ma`.
+- **Tank-type roles** (`tank`, `pullertank`, `pettank`, `pullerpettank`) and the hunter roles (`hunter`, `hunterpettank`) are automatically their own **Main Assist** — you don't pass `ma`.
 - All other roles assist whoever you set with `ma <name>` (or a bare name). A character whose own name matches the MA also becomes the MA.
 
 Change the MA live with `/switchma <name>` (see **[[Slash Commands]]**).
@@ -34,6 +34,12 @@ Change the MA live with `/switchma <name>` (see **[[Slash Commands]]**).
 ## Puller roles & camp
 
 Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) need a camp before they pull. If you start one without a camp set, KissAssist reminds you to run `/makecamphere`. See **[[Pulling and Camp]]**.
+
+### Hunter roles
+
+At startup, a hunter's `ReturnToCamp` setting chooses how it moves between kills:
+- **`ReturnToCamp=1`:** it's turned off for the session. The hunter fights each mob where it pulled it, keeps hunting from there, and walks back to camp only when no mobs are left in range.
+- **`ReturnToCamp=0`:** the hunter stays put when no mobs are left, waiting for respawns. **Pull On Return** is turned on, so after a failed pull it picks up another mob on the way back.
 
 ## Class-gated behavior
 
