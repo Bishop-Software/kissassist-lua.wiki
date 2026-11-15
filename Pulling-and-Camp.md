@@ -46,13 +46,13 @@ Configured under `[Pull]`:
 - **`MaxRadius`** — search distance for pull targets around camp.
 - **`ChainPull`** — keep a steady stream of incoming mobs.
 - **`PullWait`** — seconds to wait for respawns when nothing is left to pull (`0` = keep looking). The puller sits to med during the wait if `MedOn` is set; heals, buffs and combat keep running, and a mob aggroing ends the wait early. A pull is only started once the `PullWith` spell/AA/disc/item (or ranged attack) is ready.
-- Pull **arc** and **ranking** tune which direction and which mobs to prefer.
+- **Pull ranking** (`/setpullranking on`, Pull tab: **Pull Ranking**) — pull the zone's `MobsToPull` entries marked with `:` first (e.g. `MobsToPull=:a gnoll shaman,a gnoll pup`). A marked mob anywhere in `MaxRadius` is pulled before closer unmarked ones; the unmarked entries are pulled after them, or any mob if every entry is marked. Ranking is per session and always starts off, as in the `.mac`; with it off the `:` marks are ignored. It won't turn on if no entry is marked.
 - **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/setpullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
 
 | Command | Action |
 |---|---|
 | `/setpullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
-| `/setpullranking <0-9>` | Set mob ranking preference. |
+| `/setpullranking on\|off` | Pull `:`-marked `MobsToPull` entries first (also `1`/`0`). Puller roles only; not saved. |
 | `/addpull [mob]` | Add a mob to the zone pull list. |
 | `/addignore [mob]` | Add a mob to the zone ignore list. |
 | `/addburn [mob]` | Mark a mob for burn on pull. |
