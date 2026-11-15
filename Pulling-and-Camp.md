@@ -67,9 +67,16 @@ Configured under `[Pull]`:
 
 With the **MQ2Map** plugin loaded, a puller draws its radii on the map the first time it is in camp: **PullRadius** and **SpellRadius** show `MaxRadius` (the search area), **CampRadius** the camp radius, and **CastRadius** (which moves with you) the pull range. `/makecamphere` redraws them around the new camp. MQ2Map saves these filters, so to hide one set it to 0, e.g. `/mapfilter PullRadius 0`.
 
-### Waypoint pulling
+### No-pull areas
 
-`[PullAdvanced]` defines pull waypoints `PullLocs1`–`5` for pulling along a set path rather than a radius.
+Each zone can have up to five spots where mobs are never pulled. This is handy for a guard post, a named's spawn point, or a spot that always links. They're stored per zone in `KissAssist_Info.ini` as `PullLocs1`–`PullLocs5`, each written `Y,X|Range`. A mob within `Range` of `Y,X` is skipped. For example, `120,-450|60` skips mobs within 60 of loc 120, -450.
+
+Turn them on with the Pull tab's **No-Pull Areas** checkbox (`[PullAdvanced] PullLocsOn`, a per-character setting). Set them in the Pull tab's **No-Pull Areas** section, which has five slots:
+- type an entry into a slot; it's checked and saved when you click away
+- **My Loc** centres that slot on where you're standing, keeping its range (50 if the slot was empty)
+- **Clear** empties the slot
+
+The section warns you if you're standing inside an area. The areas reload when you zone, and configs written for the `.mac` work as they are.
 
 ## Zone-scoped lists
 

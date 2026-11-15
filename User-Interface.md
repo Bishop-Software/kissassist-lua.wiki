@@ -30,7 +30,7 @@ Always shown at the top:
 | **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. |
 | **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
 | **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off) and lists; merc settings. |
-| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/addpull` and `/addignore`). |
+| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/addpull` and `/addignore`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |
 | **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. |
 | **Config** | Settings · Conditions · AFK Tools | General settings; the condition builder; AFK / GM-detection tools. |
 | **Bard** ‡ | OOC · Melee · Burn · GoM | Bard medley sets and per-set song lists. |

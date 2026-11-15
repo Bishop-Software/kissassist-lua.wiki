@@ -14,7 +14,7 @@ One script drives every class and role: tanks taunt and hold, DPS assists and bu
 - **Smart combat** — assist-at thresholds, target switching, melee positioning, auto-fire, and a configurable DPS rotation. See **[[Combat and DPS]]**.
 - **Healing & cures** — group/extended-target healing tiers, cure rotations, auto-rez, and corpse recovery. See **[[Healing and Cures]]**.
 - **Buffs** — self/group/pet/merc buffs, rebuffing, MGB, buff-begging across the group. See **[[Buffs]]**.
-- **Pulling & camp** — chain pulling, pull arcs, ranking, waypoints, and camp/return logic. See **[[Pulling and Camp]]**.
+- **Pulling & camp** — chain pulling, pull arcs, ranking, no-pull areas, and camp/return logic. See **[[Pulling and Camp]]**.
 - **Pet management** — summon, buff, toys, suspend, taunt control. See **[[Pet]]**.
 - **Bard support** — driven by MQ2Medley for melee/burn/OOC song sets. See **[[Bard]]**.
 - **Crowd control** — mez and charm rotations with immune lists. See **[[Crowd Control]]**.

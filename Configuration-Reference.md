@@ -25,7 +25,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | `[Mez]` | crowd control | `MezOn` (0–3), level range, stop-HP, mez spells |
 | `[Charm]` | crowd control | Charm config (class-gated DRU/ENC/NEC/BRD) |
 | `[Pull]` | pulling | `PullWith`, `PullRange`, `MaxRadius`, `ChainPull`, arc, level filter |
-| `[PullAdvanced]` | pulling | Waypoint pull locations `PullLocs1`–`5` |
+| `[PullAdvanced]` | pulling | `PullLocsOn` (no-pull areas on/off; the areas are per zone in `KissAssist_Info.ini`) |
 | `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `\|condN` in list entries |
 | `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions |
 | `[Merc]` | mercenary | `MercOn`, `MercAssistAt` |
@@ -65,7 +65,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`PullPause`** (Pull tab: **Pull Pause**) — `X|Y`: pull for X minutes, then stop pulling for Y minutes (sitting to med if `MedOn`); the X-minute count restarts if nothing is pulled for Y minutes. Add `|condN` (e.g. `30|2|cond5`, or `0|0|cond5` for the condition alone) to hold pulls while condition N is true. `0` turns it off. Configs carried over from the `.mac` often have its default `30|2`. The Pull tab counts down a rest.
 - **`PullWait`** (Pull tab: **Pull Wait (s)**) — seconds to wait for respawns when nothing is left to pull (`0` = keep looking, default). Heals, buffs and combat keep running during the wait, and a mob aggroing ends it early. The Pull tab counts down the wait.
 - **`PullRoleToggle`** (Pull tab: **Group Puller Role**, pullerpettank only) — `1`: while you lead the group and have a merc in it, take the EQ group Puller role for a pull of a mob outside camp, and drop it again back in camp. If you aren't the group leader at startup, a warning is printed and the option is turned off.
-- Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
+- **`PullLocsOn`** (`[PullAdvanced]`, Pull tab: **No-Pull Areas**) — `1` skips mobs inside this zone's no-pull areas: `PullLocs1`–`5` in the zone section of `KissAssist_Info.ini`, each `Y,X|Range`. Edit them in the Pull tab's **No-Pull Areas** section. See **[[Pulling and Camp]]**.
 
 ### Crowd control
 - **`MezOn`** (0–3) and **`AEOn`** control single and AE mez. Class-gated. See **[[Crowd Control]]**.
