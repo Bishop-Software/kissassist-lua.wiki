@@ -62,6 +62,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`ChainPull`** — keep a steady stream of mobs incoming.
 - **`ChainPullHP`** (Pull tab: **Chain Pull HP %**, shown when Chain Pull is on) — while chain pulling, the next mob is pulled once the current one is below this HP % (default `90`).
 - **`PullLevel`** (Pull tab: **Pull Level**) — which mob levels to pull: `min|max` (fixed), `min|max|linked` (moves up one level each time you level), `auto` (your level -5 to +2, recalculated on level up), or `0|0` for any level (default). An invalid range resets to any level.
+- **`PullPause`** (Pull tab: **Pull Pause**) — `X|Y`: pull for X minutes, then stop pulling for Y minutes (sitting to med if `MedOn`); the X-minute count restarts if nothing is pulled for Y minutes. Add `|condN` (e.g. `30|2|cond5`, or `0|0|cond5` for the condition alone) to hold pulls while condition N is true. `0` turns it off. Configs carried over from the `.mac` often have its default `30|2`. The Pull tab counts down a rest.
 - Waypoint pulling uses `[PullAdvanced]` `PullLocs1`–`5`. See **[[Pulling and Camp]]**.
 
 ### Crowd control
