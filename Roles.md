@@ -35,6 +35,17 @@ Change the MA live with `/switchma <name>` (see **[[Slash Commands]]**).
 
 Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) need a camp before they pull. If you start one without a camp set, KissAssist reminds you to run `/makecamphere`. See **[[Pulling and Camp]]**.
 
+### Puller roles
+
+At startup, KissAssist sets these for `puller`, `pullertank` and `pullerpettank`, whatever the INI says:
+- **All three:**
+  - **ReturnToCamp** is turned on, so the puller brings each mob back and waits for it in camp.
+  - **ChaseAssist** is turned off.
+  - **CampRadiusExceed** is set to `MaxRadius` + 200, so the leash only turns ReturnToCamp off when you're dragged well past your pull range.
+  - A pet close by is told to **guard**; one farther away is told to **follow**.
+- **`pullertank`:** its own main assist, engages at 100%.
+- **`pullerpettank`:** its own main assist, engages at 100%, doesn't melee (the pet tanks), doesn't mount, and sends the pet in at 100%.
+
 ### Hunter roles
 
 At startup, a hunter's `ReturnToCamp` setting chooses how it moves between kills:

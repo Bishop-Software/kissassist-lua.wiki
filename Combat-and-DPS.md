@@ -16,7 +16,13 @@ Controlled by `[Melee]`:
 
 - **`MeleeOn`** — whether to melee at all.
 - **`FaceMobOn`** — keep facing the target.
-- **`StickHow`** — how MQ2MoveUtils sticks to the mob (front/behind/etc.).
+- **`StickHow`** (Combat tab: **Stick How**) — how MQ2MoveUtils sticks to the mob. The default is `snaproll`. With `auto` (or `0`), the stick depends on your role:
+  - `assist`, `offtank`, `puller`: `snaproll`
+  - `tank`, `pullertank`: `snaproll front moveback`
+  - `hunter`: `moveback`
+  - any other role: a plain stick
+
+  `I` turns sticking off. Any other value is passed to `/stick` as written. With **UseMQ2Melee** on, MQ2Melee does the sticking. Hover over the Stick How box to see the stick in use.
 - **`AutoFireOn`** — ranged auto-fire (also `/autofireon`).
 - **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target: roll to the next mob on a kill and accept a new target mid-fight. UI toggle: **Auto-Acquire Targets**.
 
