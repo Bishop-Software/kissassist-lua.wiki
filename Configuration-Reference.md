@@ -59,7 +59,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`PullRadiusToUse`** — percent of the pull method's range to use (default `90`).
 - **`PullMeleeStick`** — `1` makes melee pulls `/stick` to the mob (default `0`).
 - **`MaxRadius`** — how far from camp to look for pulls. (`PullRange` is worked out from `PullWith`; a saved value is only a fallback.)
-- **`ChainPull`** — keep a steady stream of mobs incoming.
+- **`ChainPull`** (`puller` role only) — keep a steady stream of incoming mobs: while the group fights a mob, once it drops below `ChainPullHP` the puller goes for the next one, as long as the main assist is in camp, no other mob is in camp or incoming, the current mob isn't named or on the puller, and the puller has under 50% aggro. Between checks the puller DPSes as normal. Other roles ignore this setting.
 - **`ChainPullHP`** (Pull tab: **Chain Pull HP %**, shown when Chain Pull is on) — while chain pulling, the next mob is pulled once the current one is below this HP % (default `90`).
 - **`PullLevel`** (Pull tab: **Pull Level**) — which mob levels to pull: `min|max` (fixed), `min|max|linked` (moves up one level each time you level), `auto` (your level -5 to +2, recalculated on level up), or `0|0` for any level (default). An invalid range resets to any level.
 - **`PullPause`** (Pull tab: **Pull Pause**) — `X|Y`: pull for X minutes, then stop pulling for Y minutes (sitting to med if `MedOn`); the X-minute count restarts if nothing is pulled for Y minutes. Add `|condN` (e.g. `30|2|cond5`, or `0|0|cond5` for the condition alone) to hold pulls while condition N is true. `0` turns it off. Configs carried over from the `.mac` often have its default `30|2`. The Pull tab counts down a rest.
