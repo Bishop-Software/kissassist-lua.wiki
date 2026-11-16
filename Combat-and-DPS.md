@@ -15,7 +15,7 @@ Set the MA at startup (`ma <name>`) or live with `/switchma`. See **[[Roles]]** 
 Controlled by `[Melee]`:
 
 - **`MeleeOn`** — whether to melee at all.
-- **`FaceMobOn`** — keep facing the target.
+- **`FaceMobOn`** — turn to face the target when you start attacking it (`1` fast, `2` turn normally). After that the stick keeps you facing it, as in the `.mac`.
 - **`StickHow`** (Combat tab: **Stick How**) — how MQ2MoveUtils sticks to the mob. The default is `snaproll`. With `auto` (or `0`), the stick depends on your role:
   - `assist`, `offtank`, `puller`: `snaproll`
   - `tank`, `pullertank`: `snaproll front moveback`
