@@ -73,6 +73,9 @@ Every config section, what it controls, and the feature that reads it. For the s
 ### Conditions
 - `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condN`. See **[[Conditions]]**.
 
+### Chat relay
+- **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.
+
 ## Related
 
 - **[[Slot Entry Formats]]** — the pipe syntax for list entries.
