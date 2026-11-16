@@ -52,7 +52,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | Command | Args | Description |
 |---|---|---|
 | `/addpull` | `[mobname]` | Add a mob to the zone pull list. |
-| `/addignore` | `[mobname]` | Add a mob to the zone ignore list. |
+| `/addignore` | `[mobname]` or `<id> 1` | Add a mob to the zone ignore list (by name, or your target if none given). `/addignore <spawnID> 1` instead ignores just that one spawn for this session. |
 | `/addburn` | `[mobname]` | Add a mob to the zone burn list. |
 | `/addimmune` | — | Add current NPC target to the mez-immune list. |
 

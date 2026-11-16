@@ -15,7 +15,7 @@ Pet behavior is configured under `[Pet]` and on the **Support → Pet** UI tab.
 
 - **Summon** — (re)summon the pet if missing.
 - **Pet buffs** — keep your pet-buff list applied.
-- **Toys / equipment** — hand the pet its items (pet toys), and beg pet buffs from other casters.
+- **Toys / equipment** — hand the pet its items (pet toys), and beg pet buffs from other casters. A toy entry ending in `|condN` is only handed over while condition N is true (see **[[Conditions]]**).
 - **Shrink** — shrink the pet.
 - **Suspend** — suspend/unsuspend the pet as needed.
 - **Combat** — send the pet to attack, with hold and taunt-off options.
