@@ -31,6 +31,8 @@ Some mobs can't be mezzed. Mark the current NPC target immune with:
 | `/resetcharmed` | Clear the recorded charmed pet. |
 | `/addcimmune` | Add the current NPC target to the charm-immune list. |
 
+The **CC → Charm** tab has **Charm On** and **Charm Keep** toggles, which are saved to `[Charm] CharmOn` / `CharmKeep`; `/charmon` and `/charmkeep` change them for the session only. The tab also sets the charm radius, level range and charm spell.
+
 The charmed pet's name shows in the UI status panel.
 
 ## Related
