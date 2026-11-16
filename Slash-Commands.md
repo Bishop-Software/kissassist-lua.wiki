@@ -8,7 +8,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 |---|---|---|
 | `/kastop` | — | Stop KissAssist immediately. |
 | `/kaui` | `[mini]` | Open/close the control panel. `mini` toggles compact mode. |
-| `/kisscheck` | — | Print current config (role, MA, heals, DPS, pet, camp, …). |
+| `/kisscheck` | `[sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kisscheck Heals DPS`) to check just those. The same check runs at startup. |
 | `/kasettings` | — | Open the settings UI. |
 | `/iniwrite` | — | Save current runtime state to the config file. |
 
