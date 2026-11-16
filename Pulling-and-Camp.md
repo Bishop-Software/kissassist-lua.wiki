@@ -67,6 +67,8 @@ Configured under `[Pull]`:
 
 With the **MQ2Map** plugin loaded, a puller draws its radii on the map the first time it is in camp: **PullRadius** and **SpellRadius** show `MaxRadius` (the search area), **CampRadius** the camp radius, and **CastRadius** (which moves with you) the pull range. `/makecamphere` redraws them around the new camp. MQ2Map saves these filters, so to hide one set it to 0, e.g. `/mapfilter PullRadius 0`.
 
+With a pull arc set (`PullArcWidth` above 0), a puller also marks the arc's two edges on the map: a dotted line of four small orange markers from the camp out to `MaxRadius` along each edge, the outer ones labelled **Pull arc L** and **Pull arc R**. With the PullRadius circle they outline the area mobs are pulled from. They're redrawn when you re-aim the arc (`/setpullarc`, **Aim Here**, the Arc Width setting) or set a new camp, and removed when the arc is turned off or KissAssist stops. Only these markers are removed; other `/maploc` markers are left alone.
+
 ### No-pull areas
 
 Each zone can have up to five spots where mobs are never pulled. This is handy for a guard post, a named's spawn point, or a spot that always links. They're stored per zone in `KissAssist_Info.ini` as `PullLocs1`–`PullLocs5`, each written `Y,X|Range`. A mob within `Range` of `Y,X` is skipped. For example, `120,-450|60` skips mobs within 60 of loc 120, -450.
