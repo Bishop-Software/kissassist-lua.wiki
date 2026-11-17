@@ -73,7 +73,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/addfriend` | — | Add current PC target to the Posse list. |
 | `/mycmd` | `[args]` | Run your custom command (`[General] MyCmd`). |
 | `/togglevariable` | `<Name> [on\|off\|value] [who]` | Set a setting for this session, using the `.mac`'s names (e.g. `MeleeOn`, `ChaseAssist`, `ReturnToCamp`, `PetOn`). `on`/`1` turns it on; `off`/`0` **or no value** turns it off, as in the `.mac`; a number is used as is. Side effects match the `.mac`: `ChaseAssist on [who]` stops returning to camp (and chases `who` if given); `ReturnToCamp on` sets a new camp where you stand; `TargetSwitchingOn` only stays on for the main assist. `/togglevariable waithere` stops chasing and returning to camp. Not saved. |
-| `/changevarint` | `<Section> <Name> <value>` | Set a setting **and save it** to your config, e.g. `/changevarint Melee AssistAt 90`. `/changevarint <Name> <value>` sets it without saving. |
+| `/changevarint` | `<Section> <Name> <value>` | Set a setting **and save it** to your config, e.g. `/changevarint Melee AssistAt 90`. `/changevarint <Name> <value>` sets it without saving. Group Watch takes `GroupWatchOn 1|20` (mode and percent), `GroupWatchPct 30` or `GroupWatchCheck cond3` / `FALSE`. |
 
 Aliases left over from `kissassist.mac` (`/chase`, `/camphere`, `/meleeon`, `/assistat`, `/maxradius`, ...) go through these two commands, so they work the same way.
 
