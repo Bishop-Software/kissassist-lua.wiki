@@ -18,9 +18,9 @@ SpellName|HPThresh|TargetType|DAMod=±N|condN
 | `DAMod=±N` | Adjust the effective distance/aggro modifier by N. |
 | `condN` | Only fire if condition `N` from `[KConditions]` is true (e.g. `cond1`, `cond12`). See **[[Conditions]]**. |
 
-**Special tags** (skipped by the normal DPS loop, handled elsewhere):
+**Special tags** (skipped by the normal DPS loop, handled elsewhere). Tags are case-insensitive, so `|Weave` and `|weave` are the same:
 
-- `|weave` — weave between other casts.
+- `|weave` — fired while your spells are on the global cooldown, so clickies and discs go off between spell casts. Only AAs, items and discs are woven (not gem spells); the HP% and `condN` fields still apply. Example: `Unified Phoenix Feather|93|weave|cond4`.
 - `|mash` — mash repeatedly when ready.
 - `|ambush` — opener/positional use.
 
