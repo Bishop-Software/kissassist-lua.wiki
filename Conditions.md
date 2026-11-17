@@ -54,6 +54,29 @@ A condition can reference another condition slot with `${Cond[N]}` (where `N` is
 
 `${Cond[N]}` is a KissAssist construct (not a real MQ TLO); it is resolved to the referenced slot's true/false value before the rest of the expression is parsed.
 
+## KissAssist variables
+
+As in the `.mac`, a condition can read these KissAssist variables. They aren't MQ TLOs, so they're filled in from the assistant's live state before the expression is parsed. Names ignore case.
+
+| Variable | Value |
+|---|---|
+| `${BurnOn}` | `1` while burns are enabled (`/burn on`), `0` after `/burn off` |
+| `${BurnActive}` | `1` while a burn is running |
+| `${CombatStart}` | `1` once combat has started |
+| `${DPSPaused}` | `1` while DPS is paused |
+| `${IAmMA}` | `1` if this character is the main assist |
+| `${MyTargetID}` | Spawn ID of the current combat target (`0` if none) |
+| `${AggroTargetID}` | Spawn ID of the mob on you (`0` if none) |
+| `${Role}` | Current role, e.g. `tank`, `pullertank` |
+| `${MainAssist}` | Main assist's name |
+
+String members work on any of them: `.Equal[x]`, `.NotEqual[x]` (both ignore case), `.Find[x]` (position or `NULL`) and `.Length`. Examples:
+
+```
+${BurnOn} > 0                                   ; "always burn" entries, toggled with /burn on|off
+${Target.PctHPs} > 85 && ${Role.NotEqual[pullertank]}
+```
+
 ## Building conditions in the UI
 
 Open **Config → Conditions**. The tab has a **Conditions On** toggle and a row per slot:
