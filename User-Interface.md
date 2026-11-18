@@ -45,7 +45,7 @@ Always shown at the top:
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
-- **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (condition number, 0 = off) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
+- **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 
 The UI stays in sync with the `/ka*` chat commands — toggling in the panel runs the same underlying command, so either interface works.
 
