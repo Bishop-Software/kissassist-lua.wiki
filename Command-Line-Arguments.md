@@ -19,7 +19,7 @@ Arguments override the corresponding values in your INI/config for this session.
 | `debug` | — | off | Enable general debug logging. |
 | `debugall` | — | off | Enable debug logging for all subsystems. |
 | `autoload` | — | off | Load full configuration from the INI on startup. |
-| `forcealias` | — | on | Force alias loading mode. |
+| `forcealias` | — | on | Accepted for `.mac` compatibility. Aliases are checked on every start anyway; see the Aliases section of **[[Slash Commands]]**. |
 
 ## Positional shorthand
 

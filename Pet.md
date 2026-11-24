@@ -6,8 +6,10 @@ Summoning, buffing, equipping, and managing a pet — including pet-tank roles.
 
 | Command | Action |
 |---|---|
-| `/peton` | Enable pet handling. |
-| `/petoff` | Disable pet handling. |
+| `/peton on` | Enable pet handling. |
+| `/peton off` | Disable pet handling. |
+
+`/peton` is an alias for `/togglevariable PetOn` (see **[[Slash Commands]]**). With no value it turns pet handling **off**, and it isn't saved. The **Pet** checkbox on the **Support → Pet** tab switches it and saves `[Pet] PetOn`.
 
 Pet behavior is configured under `[Pet]` and on the **Support → Pet** UI tab.
 

@@ -33,7 +33,6 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/switchma` | `<name> [role] [broadcast]` | Change the main assist; broadcasts to group unless 3rd arg is 0. |
 | `/kisscast` | `<spell> [targetID] [forceInterrupt]` | Cast a spell by name on a target. |
 | `/kainterrupton` | — | Toggle interrupt-casting on/off. |
-| `/autofireon` | — | Toggle auto-fire (ranged). |
 
 ## Camp & movement
 
@@ -60,8 +59,9 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 
 | Command | Args | Description |
 |---|---|---|
-| `/peton` / `/petoff` | — | Enable/disable the pet system. |
 | `/mounton` / `/mountoff` | — | Enable/disable the mount system. |
+
+Pets are switched on and off with the `/peton on` / `/peton off` alias (see [Aliases](#aliases)) or the **Pet** checkbox on the Pet tab.
 
 ## Buffs & utility
 
@@ -75,7 +75,61 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/togglevariable` | `<Name> [on\|off\|value] [who]` | Set a setting for this session, using the `.mac`'s names (e.g. `MeleeOn`, `ChaseAssist`, `ReturnToCamp`, `PetOn`). `on`/`1` turns it on; `off`/`0` **or no value** turns it off, as in the `.mac`; a number is used as is. Side effects match the `.mac`: `ChaseAssist on [who]` stops returning to camp (and chases `who` if given); `ReturnToCamp on` sets a new camp where you stand; `TargetSwitchingOn` only stays on for the main assist. `/togglevariable waithere` stops chasing and returning to camp. Not saved. |
 | `/changevarint` | `<Section> <Name> <value>` | Set a setting **and save it** to your config, e.g. `/changevarint Melee AssistAt 90`. `/changevarint <Name> <value>` sets it without saving. Group Watch takes `GroupWatchOn 1|20` (mode and percent), `GroupWatchPct 30` or `GroupWatchCheck cond3` / `FALSE`. |
 
-Aliases left over from `kissassist.mac` (`/chase`, `/camphere`, `/meleeon`, `/assistat`, `/maxradius`, ...) go through these two commands, so they work the same way.
+## Aliases
+
+At startup KissAssist creates the same `/alias` shortcuts as `kissassist.mac`, so they work on a fresh install too. Aliases are stored in `MacroQuest.ini` (`[Aliases]`) for the whole install, and they stay after KissAssist stops, as with the `.mac`. Only missing aliases, or ones whose text differs from the `.mac`'s, are written. Startup also removes the `.mac`'s old aliases (`/debug`, `/debugbuffs`, `/debugcombat`, `/debugcast`, `/debugchainpull`, `/debugheal`, `/debugmez`, `/debugmove`, `/debugpull`, `/debugrk`, `/dpsspam`). Other aliases you've made are left alone.
+
+Whatever you type after an alias is added to the end of the command, so `/assistat 95` runs `/changevarint Melee AssistAt 95`. Aliases that go through `/togglevariable` follow its rules: `on`/`1` turns the setting on, while `off`/`0` **or no value** turns it off. They are not saved. Aliases that go through `/changevarint <Section> <Name>` save to your config.
+
+> **`/peton` and `/autofireon` with no value turn the setting OFF.** Use `/peton on` / `/peton off` and `/autofireon on` / `/autofireon off`. `/petoff` no longer exists. The **Pet** and **AutoFire** checkboxes switch these on and off and save them.
+
+| Alias | Runs | Notes |
+|---|---|---|
+| `/afktoolson` | `/changevarint AFKTools AFKToolsOn` | |
+| `/assistat` | `/changevarint Melee AssistAt` | e.g. `/assistat 95` |
+| `/autofireon` | `/togglevariable AutoFireOn` | |
+| `/autorezon` | `/togglevariable AutoRezOn` | |
+| `/buffson` | `/togglevariable BuffsOn` | |
+| `/camphere` | `/togglevariable ReturnToCamp` | `on` sets a new camp where you stand |
+| `/campradius` | `/changevarint General CampRadius` | |
+| `/chase` | `/togglevariable ChaseAssist` | `/chase on [who]` |
+| `/chasedistance` | `/changevarint General ChaseDistance` | |
+| `/chaseoff` | `/changevarint General ChaseAssist 0` | |
+| `/chaseon` | `/changevarint General ChaseAssist 1` | |
+| `/debugall` | `/debug all on log` | |
+| `/dpsinterval` | `/changevarint DPS DPSInterval` | |
+| `/dpsmeter` | `/togglevariable DPSMeter` | Not supported in the Lua port |
+| `/dpson` | `/changevarint DPS DPSOn` | |
+| `/dpsskip` | `/changevarint DPS DPSSkip` | |
+| `/dpswrite` | `/togglevariable DPSWriteOn` | Not supported in the Lua port |
+| `/healson` | `/changevarint Heals HealsOn` | |
+| `/interrupton` | `/togglevariable CastingInterruptOn` | |
+| `/katwistpause` | `/togglevariable TwistHold 1` | Bards: hold the twist |
+| `/katwistresume` | `/togglevariable TwistHold 0` | Bards: resume the twist |
+| `/ktdismount`, `/ktdoor`, `/kthail`, `/ktinvite`, `/ktsay`, `/kttarget` | `/echo KT...` | Echo only; the `.mac`'s KT events aren't ported |
+| `/looton` | `/changevarint General LootOn` | Loot isn't ported; no effect |
+| `/maxradius` | `/changevarint Pull MaxRadius` | |
+| `/maxzrange` | `/changevarint Pull MaxZRange` | |
+| `/medcombat` | `/togglevariable MedCombat` | |
+| `/medstart` | `/changevarint General MedStart` | |
+| `/meleedistance` | `/changevarint Melee MeleeDistance` | |
+| `/meleeon` | `/togglevariable MeleeOn` | |
+| `/mercassistat` | `/changevarint Merc MercAssistAt` | |
+| `/mezon` | `/changevarint Mez MezOn` | |
+| `/movewhenhit` | `/togglevariable MoveWhenHit` | Not supported in the Lua port |
+| `/pethold` | `/togglevariable PetHold` | |
+| `/peton` | `/togglevariable PetOn` | |
+| `/pettoyson` | `/togglevariable PetToysOn` | |
+| `/pettoysplz` | `/echo PetToysPlease` | `/pettoysplz <petname>` asks for pet toys |
+| `/rebuffon` | `/togglevariable RebuffOn` | |
+| `/returntocamp` | `/togglevariable ReturnToCamp` | |
+| `/rezallon` / `/rezalloff` | `/togglevariable AutoRezAll 1` / `0` | |
+| `/scatteron` | `/togglevariable ScatterOn` | |
+| `/setae`, `/setaggro`, `/setbuffs`, `/setburn`, `/setcure`, `/setdps`, `/setheals` | `/iniwrite <Section>` | |
+| `/setbackoff` | `/backoff` | |
+| `/targetswitch` | `/togglevariable TargetSwitchingOn` | MA only |
+| `/trackme` | `/trackmedown` | |
+| `/waithere` | `/togglevariable waithere` | Stop chasing and returning to camp |
 
 ## Spells
 

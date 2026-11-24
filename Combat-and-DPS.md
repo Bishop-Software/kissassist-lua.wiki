@@ -23,7 +23,7 @@ Controlled by `[Melee]`:
   - any other role: a plain stick
 
   `I` turns sticking off. Any other value is passed to `/stick` as written. With **UseMQ2Melee** on, MQ2Melee does the sticking. Hover over the Stick How box to see the stick in use.
-- **`AutoFireOn`** — ranged auto-fire (also `/autofireon`).
+- **`AutoFireOn`** — ranged auto-fire. UI toggle: **AutoFire** (saved). `/autofireon on` / `/autofireon off` sets it for the session; a bare `/autofireon` turns it **off**.
 - **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target: roll to the next mob on a kill and accept a new target mid-fight. UI toggle: **Auto-Acquire Targets**.
 
 ## DPS rotation
