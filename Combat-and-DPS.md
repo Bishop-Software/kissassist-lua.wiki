@@ -40,7 +40,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 |---|---|---|
 | `0` | Off | No DPS rotation. |
 | `1` | On (each entry from its HP%) | Each entry fires once the mob is at or below that entry's HP threshold. A gem spell that's on the global spell cooldown is skipped for now, so AAs, discs and items further down the list can fire meanwhile. |
-| `2` | On, any HP (wait for spell cooldown) | Entries fire at any mob HP (the HP threshold is ignored), and the rotation waits out the global spell cooldown (up to 3 s) and then casts the gem spell, keeping strict priority order. `|weave` entries still fire during the cooldown. |
+| `2` | On, any HP (wait for spell cooldown) | Entries fire at any mob HP (the HP threshold is ignored), and the rotation waits out the global spell cooldown (up to 3 s) and then casts the gem spell, keeping strict priority order. `\|weave` entries still fire during the cooldown. |
 
 `/dpson 0|1|2` (or `/changevarint DPS DPSOn 2`) changes it and saves it; `/togglevariable DPSOn 2` changes it for the session only.
 
