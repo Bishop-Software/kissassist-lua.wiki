@@ -58,6 +58,18 @@ When the role changes, the settings the role setup touches (AssistAt, melee, DPS
 
 `/switchma` is sent to the rest of the group unless the 3rd argument is `1`. Each character that gets it does the same switch on its next pass. The new target is picked up on the next pass too, rather than straight away.
 
+## Tank between fights
+
+After each fight, a `tank` or `pullertank`:
+
+- keeps up with the character it's chasing, if it's in chase mode following a puller;
+- with ReturnToCamp, goes back to camp when no mobs are left and it's more than 15 away, or when one mob has aggro and it's more than 75 away (it walks back to meet it). With two or more mobs it stays put and tanks;
+- once no mob in camp has aggro, uses any `|End` entries in its `[Buffs]` list whose endurance threshold it's at or below (see **[[Buffs]]**).
+
+## Offtank taking over
+
+An `offtank` becomes the tank (`/switchma <me> tank`) when mobs are in camp and the main assist is dead, or alive but more than 200 away.
+
 ## Puller roles & camp
 
 Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) need a camp before they pull. If you start one without a camp set, KissAssist reminds you to run `/makecamphere`. See **[[Pulling and Camp]]**.

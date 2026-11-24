@@ -20,7 +20,7 @@ Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTa
 | `\|pet` | Your pet |
 | `\|ma` | The main assist |
 | `\|Mana\|<pct>` | Self, when your mana is at or below `<pct>` (e.g. `Unified Phoenix Feather\|Mana\|80`) |
-| `\|End\|<pct>` | Self, when your endurance is at or below `<pct>` and the disc/AA is ready |
+| `\|End\|<pct>` | Self, when your endurance is at or below `<pct>` and the disc/AA is ready. A `tank` or `pullertank` also checks these between fights, without waiting for the full buff pass. |
 | `\|Dual\|<buff>\|Mana\|<pct>` | Like `\|Mana`, but skipped while `<buff>` is on you (e.g. `Unified Phoenix Feather\|Dual\|Grace of Unity\|Mana\|80`). Not in the `.mac`. |
 | `\|Dual\|<buff>\|End\|<pct>` | Like `\|End`, but skipped while `<buff>` is on you. Not in the `.mac`. |
 | `\|Mount` | Mount buff |
