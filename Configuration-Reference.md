@@ -27,6 +27,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | `[Pull]` | pulling | `PullWith`, `PullRange`, `MaxRadius`, `ChainPull`, arc, level filter |
 | `[PullAdvanced]` | pulling | `PullLocsOn` (no-pull areas on/off; the areas are per zone in `KissAssist_Info.ini`) |
 | `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `\|condN` in list entries |
+| `[StartupCommands]` | startup | `CommandSize`, `Command1`…`CommandN`: commands run once at startup; also sets the window title |
 | `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions |
 | `[Merc]` | mercenary | `MercOn`, `MercAssistAt` |
 
@@ -74,6 +75,20 @@ Every config section, what it controls, and the feature that reads it. For the s
 
 ### Conditions
 - `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condN`. See **[[Conditions]]**.
+
+### Startup commands and window title
+- **`[StartupCommands]`** — commands run once when KissAssist starts, in order, half a second apart. They run after KissAssist's own commands are registered, so lines like `/burn off` or `/togglevariable MeleeOn 0` work. `CommandSize` is how many lines to read. Empty and `null` lines are skipped. Section and keys are the same as the `.mac`'s, and a `.mac` INI's section is brought across when it's migrated (characters already migrated get it copied in once from the INI or its `.ini.bak`).
+  ```ini
+  [StartupCommands]
+  CommandSize=3
+  Command1=/plugin mq2melee
+  Command2=/burn off|cond3
+  Command3=/noparse /varset WinTitleText ${Me.Name} (${Me.Class.ShortName})
+  ```
+  In the migrated `.lua` file the lines are a list: `StartupCommands = { CommandSize = '3', Command = { '/plugin mq2melee', ... } }`.
+- **`|condN`** at the end of a line runs it only while condition N is true (needs Conditions on). The suffix is removed before the command runs. See **[[Conditions]]**.
+- **Window title** — KissAssist sets the EverQuest window title at startup and after every zone, as the `.mac` does. The default is `${Me.Name} (Lvl:${Me.Level} ${Zone.ShortName})`, e.g. `Name (Lvl:115 poknowledge)`. To change it, add a startup line `/noparse /varset WinTitleText <expression>`; it applies straight away. `/varset WinTitleText null` leaves the window title alone.
+- Other `/varset <Name> <value>` lines set that `.mac` variable for the session through `/togglevariable` (`/varset` itself only works while a macro is running).
 
 ### Chat relay
 - **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.

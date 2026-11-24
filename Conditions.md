@@ -38,7 +38,7 @@ Turgur's Virulent Swarm|100||cond2
 
 The reference is **case-insensitive** and the number is **unpadded** (`|cond1`, `|cond10`, `|cond100`). Older configs that used zero-padded references (`|cond001`) still load — both forms are accepted — but newly saved entries are written unpadded.
 
-See **[[Slot Entry Formats]]** for where the condition field sits in each list type.
+See **[[Slot Entry Formats]]** for where the condition field sits in each list type. A `[StartupCommands]` line can end in `|condN` too: it then only runs at startup if the condition is true (see **[[Configuration Reference]]**).
 
 ## Composing conditions
 

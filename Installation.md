@@ -52,6 +52,8 @@ KissAssist 1.0.0 starting... Role: assist
 KissAssist ready. Entering main loop.
 ```
 
+The EverQuest window title also changes to `Name (Lvl:N zone)` so you can tell your boxes apart. Change or turn this off in `[StartupCommands]`; see **[[Configuration Reference]]**.
+
 To stop it at any time:
 
 ```
