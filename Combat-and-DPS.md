@@ -61,12 +61,12 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 **Auto-Acquire Targets** (`TargetSwitchingOn`) and **Manual Target Swapping** (`/katargetmode`) work together:
 
 - **Manual Target Swapping on** — you hand-pick the target. The script DPSes whatever NPC you have selected and will not switch off it while it's alive, so you can freely click between live mobs mid-fight (e.g. to balance their HP). Re-targeting from DPS/mash/melee/add-checks all follow your pick.
-- **Auto-Acquire Targets on** — when your target dies, the MA automatically rolls to the next hostile (priority: named > alert-4 > closest).
+- **Auto-Acquire Targets on** — when your target dies, the MA automatically rolls to the next hostile (priority: named > alert-4 > closest). Mid-fight, if you target a different mob yourself, the MA takes it as its new fight target (picked up before its next mash abilities).
 - **Both on** — manual picks always win while a mob is alive; the moment it dies, the next target is auto-acquired. You can still click any live mob to override at any time.
 
 ## Burn
 
-`/burn` toggles burn mode; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. The UI exposes a **Burn Now** button.
+`/burn` toggles burn mode; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. The UI exposes a **Burn Now** button. When a burn starts, "BURN ACTIVATED => Autobots Transform <=" is sent to your other characters over DanNet (or echoed locally without it).
 
 ## Related
 
