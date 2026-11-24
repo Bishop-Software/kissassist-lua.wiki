@@ -64,7 +64,7 @@ Combat rotations, heals, buffs, and pulls are driven by your per-character confi
 |---|---|
 | `/makecamphere` | Set camp at your current spot |
 | `/burn` | Toggle burn mode (use all cooldowns) |
-| `/backoff` | Pause/resume DPS |
+| `/backoff` | Back off (`on`) / resume (`off`); no argument toggles |
 | `/peton on` `/peton off` | Enable/disable pet handling |
 | `/chaseme` | Tell the group to follow you |
 | `/kaui` | Open/close the control panel |

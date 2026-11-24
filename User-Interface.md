@@ -16,7 +16,7 @@ The window (**"KissAssist Lua"**) opens automatically at startup. It's dockable;
 
 Always shown at the top:
 
-- Combat state — **DEAD / FIGHTING / RESTING / IDLE** (color-coded).
+- Combat state — **DEAD / BACKED OFF / FIGHTING / PULLING / RETURNING / MEDDING / HEALING PET / CHASING / IDLE** (color-coded).
 - Experience and AA progress.
 - Mana / Endurance percentages.
 - Group member health.
@@ -39,11 +39,12 @@ Always shown at the top:
 
 ## Common controls
 
-- **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee, AutoFire, LOS Check, Auto Hide (Rogue).
+- **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee (with **MQ2Melee Stick**: Automatic / MQ2Melee INI stickcmd), AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
 - **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
+- **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 

@@ -22,7 +22,7 @@ Controlled by `[Melee]`:
   - `hunter`: `moveback`
   - any other role: a plain stick
 
-  `I` turns sticking off. Any other value is passed to `/stick` as written. With **UseMQ2Melee** on, MQ2Melee does the sticking. Hover over the Stick How box to see the stick in use.
+  `I` turns sticking off. Any other value is passed to `/stick` as written. With **UseMQ2Melee** on, MQ2Melee does the sticking: on its own (`UseMQ2Melee=1`) or with the stickcmd from your MQ2Melee INI (`UseMQ2Melee=2`, Combat tab **MQ2Melee Stick**). Hover over the Stick How box to see the stick in use.
 - **`AutoFireOn`** — ranged auto-fire. UI toggle: **AutoFire** (saved). `/autofireon on` / `/autofireon off` sets it for the session; a bare `/autofireon` turns it **off**.
 - **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target: roll to the next mob on a kill and accept a new target mid-fight. UI toggle: **Auto-Acquire Targets**.
 
@@ -52,7 +52,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 | Command | Use |
 |---|---|
-| `/backoff` | Pause/resume DPS. |
+| `/backoff` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
 | `/switchnow <id>` | Jump to a specific target. |
 | `/kaswitchtarget [id]` | Switch (or clear) the combat target. |
 | `/katargetmode` | Toggle Manual Target Swapping (hand-pick your target). |

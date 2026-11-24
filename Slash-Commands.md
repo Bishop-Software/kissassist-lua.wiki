@@ -26,7 +26,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | Command | Args | Description |
 |---|---|---|
 | `/burn` | `[on\|off] [doburn\|<targetID>]` | Toggle burn mode, or trigger a burn on a target. |
-| `/backoff` | `[on\|off]` | Pause or resume DPS. |
+| `/backoff` | `[on\|off] [1]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
 | `/switchnow` | `<targetID>` | Switch to a specific target (non-MA). |
 | `/kaswitchtarget` | `[targetID]` | Switch combat target; no arg clears it. |
 | `/katargetmode` | — | Toggle Manual Target Swapping (hand-pick your target). |

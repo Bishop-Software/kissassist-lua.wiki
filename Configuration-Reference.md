@@ -36,6 +36,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 ### Combat
 - **`AssistAt`** — HP% of the MA's target at which DPS engages. Also settable via `assistat` on the command line.
 - **`MeleeOn`** — whether this character melees at all.
+- **`UseMQ2Melee`** (Combat tab: **Use MQ2Melee**, **MQ2Melee Stick**) — `0` off, `1` let MQ2Melee fight and stick on its own, `2` MQ2Melee with the stickcmd from its INI. Needs the MQ2Melee plugin loaded (KissAssist doesn't load it). With `0` and the plugin loaded, KissAssist turns MQ2Melee's melee off so it doesn't fight on its own.
 - **`StickHow`** (Combat tab: **Stick How**) — how MQ2MoveUtils positions you on the mob (default `snaproll`). `auto` or `0` picks a stick by role; `I` turns sticking off. See **[[Combat and DPS]]**.
 - **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target (roll to the next mob on a kill, accept a new target mid-fight). UI toggle: **Auto-Acquire Targets**. Pairs with Manual Target Swapping (`/katargetmode`) — see **[[Combat and DPS]]**.
 
