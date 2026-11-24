@@ -77,7 +77,7 @@ Pets are switched on and off with the `/peton on` / `/peton off` alias (see [Ali
 
 ## Aliases
 
-At startup KissAssist creates the same `/alias` shortcuts as `kissassist.mac`, so they work on a fresh install too. Aliases are stored in `MacroQuest.ini` (`[Aliases]`) for the whole install, and they stay after KissAssist stops, as with the `.mac`. Only missing aliases, or ones whose text differs from the `.mac`'s, are written. Startup also removes the `.mac`'s old aliases (`/debug`, `/debugbuffs`, `/debugcombat`, `/debugcast`, `/debugchainpull`, `/debugheal`, `/debugmez`, `/debugmove`, `/debugpull`, `/debugrk`, `/dpsspam`). Other aliases you've made are left alone.
+At startup KissAssist creates the same `/alias` shortcuts as `kissassist.mac`, so they work on a fresh install too. Aliases are stored in `MacroQuest.ini` (`[Aliases]`) for the whole install, and they stay after KissAssist stops, as with the `.mac`. Only missing aliases, or ones whose text differs from the `.mac`'s, are written. Startup also removes the `.mac`'s old aliases (`/debug`, `/debugbuffs`, `/debugcombat`, `/debugcast`, `/debugchainpull`, `/debugheal`, `/debugmez`, `/debugmove`, `/debugpull`, `/debugrk`, `/dpsspam`), plus the `.mac`'s KissTell task-helper aliases (`/ktdoor`, `/kthail`, `/ktinvite`, `/ktsay`, `/kttarget`), which the Lua port doesn't support. Other aliases you've made are left alone.
 
 Whatever you type after an alias is added to the end of the command, so `/assistat 95` runs `/changevarint Melee AssistAt 95`. Aliases that go through `/togglevariable` follow its rules: `on`/`1` turns the setting on, while `off`/`0` **or no value** turns it off. They are not saved. Aliases that go through `/changevarint <Section> <Name>` save to your config.
 
@@ -106,7 +106,7 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 | `/interrupton` | `/togglevariable CastingInterruptOn` | |
 | `/katwistpause` | `/togglevariable TwistHold 1` | Bards: hold the twist |
 | `/katwistresume` | `/togglevariable TwistHold 0` | Bards: resume the twist |
-| `/ktdismount`, `/ktdoor`, `/kthail`, `/ktinvite`, `/ktsay`, `/kttarget` | `/echo KT...` | Echo only; the `.mac`'s KT events aren't ported |
+| `/ktdismount` | `/echo KTDismount` | Dismount and turn MountOn off |
 | `/looton` | `/changevarint General LootOn` | Loot isn't ported; no effect |
 | `/maxradius` | `/changevarint Pull MaxRadius` | |
 | `/maxzrange` | `/changevarint Pull MaxZRange` | |
