@@ -43,6 +43,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - Entries follow the pipe format in **[[Slot Entry Formats]]**.
 - Debuffs live in the dedicated `[Debuff]` section — see **[[Debuffing]]**. The old convention of marking a `[DPS]` entry as a debuff with an **HP threshold ≥ 101** is migrated: on first load those entries are moved from `[DPS]` to `[Debuff]`.
 - A `[DPS]` entry with an HP threshold of `0` (or none) is skipped; the rest of the list still runs.
+- **`DPSOn`** (`[DPS]`, Combat tab: **DPS** combo) — `0` off; `1` each entry from its HP threshold, gem spells on the global cooldown skipped for now; `2` any HP, and wait out the global spell cooldown to keep strict priority order. See **[[Combat and DPS]]**.
 - **`BurnAllNamed`** — `0` off, `1`/`2` escalate burn behavior on named mobs.
 
 ### Healing

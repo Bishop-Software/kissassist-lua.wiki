@@ -99,7 +99,7 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 | `/debugall` | `/debug all on log` | |
 | `/dpsinterval` | `/changevarint DPS DPSInterval` | |
 | `/dpsmeter` | `/togglevariable DPSMeter` | Not supported in the Lua port |
-| `/dpson` | `/changevarint DPS DPSOn` | |
+| `/dpson` | `/changevarint DPS DPSOn` | `0` off, `1` on, `2` any HP + wait for the spell cooldown; saved |
 | `/dpsskip` | `/changevarint DPS DPSSkip` | |
 | `/dpswrite` | `/togglevariable DPSWriteOn` | Not supported in the Lua port |
 | `/healson` | `/changevarint Heals HealsOn` | |
