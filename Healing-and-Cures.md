@@ -39,6 +39,8 @@ Configured under `[Cures]`:
 ## Auto-rez & corpse recovery
 
 - With `AutoRezOn`, KissAssist rezzes dead group members' corpses with your rez entries.
+- Out of combat it also rezzes nearby corpses of **guild** and **fellowship** members, and corpses on the XTarget slots you heal with **XTarget Heals** (`XTarHeal`). Each corpse is tried at most every 3 minutes. A Call of the Wild style rez skips players who are already in the zone. Turn off the guild and fellowship part with the Heals tab's **Rez Guild/Fellowship** toggle (`[Heals] RezGuildFellowship=0`); XTarget corpses still follow `XTarHeal`.
+- `AutoRezAll` (`/rezallon`) rezzes any nearby player corpse out of combat, up to 3 times each.
 - Accepting rezzes cast on you is handled by MQ2Rez, which KissAssist sets up at startup from `RezAcceptOn` (`[General]`, default `1|90`: accept rezzes of 90% or more). See **[[Configuration Reference]]**.
 - Corpse recovery runs in the main loop to help dead/returning members regroup.
 

@@ -51,10 +51,14 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`CuresOn`** — integer 0–3 selecting cure scope.
 - **`XTarHeal`** (Healing tab: **XTarget Heals**) — `0` off, `1` heal the group and the XTarget slots, `2` heal the XTarget slots only (default `0`). **`XTarHealList`** picks the slots: `5|6|7`, `all`/`auto` (every slot not set to Auto Hater) or `autopc` (Specific PC slots). See **[[Healing and Cures]]**.
 - **`AutoRezOn`** — rez dead group members with your `[Heals]` rez entries: `0` off, `1` on, `2` only out of combat. Accepting rezzes cast on *you* is `RezAcceptOn` (`[General]`, below).
+- **`RezGuildFellowship`** (Heals tab: **Rez Guild/Fellowship**) — out of combat, also rez nearby guild and fellowship members' corpses (default `1`). Lua-only; the mac always does this. See **[[Healing and Cures]]**.
 
 ### Buffs
 - **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check.
 - Buff entries use target tags like `|me`, `|pet`, `|ma`, `|mgb`. See **[[Slot Entry Formats]]**.
+
+### Pet
+- **`PetForceHealOnMed`** (Pet tab: **Heal on Med**) — a `pullerpettank` / `hunterpettank` heals its pet up to `MedStop` before every pull, not only when it drops to 50% (default `0`). See **[[Pet]]**.
 
 ### Pulling
 - **`PullWith`** — `Melee`, `Pet`, a spell/disc/AA/clicky item name, or `Bow|Arrow` for ranged. Sets the pull range (see **[[Pulling and Camp]]**).

@@ -26,9 +26,15 @@ Pet behavior is configured under `[Pet]` and on the **Support → Pet** UI tab.
 
 `pettank`, `pullerpettank`, and `hunterpettank` let the **pet** hold aggro instead of the character. The pet taunts and tanks while the character assists or hunts. See **[[Roles]]**.
 
+### Healing the pet before the next pull
+
+A `pullerpettank` or `hunterpettank` whose pet is at or below 50% health waits before pulling again: it prints "Waiting on pet to full health before next pull" and heals the pet with the `|pet` entries in your heal list until the pet reaches `MedStop`. The Pull tab shows "healing pet" and the status line shows HEALING PET while it waits. The wait ends early if the pet dies or a mob gets aggro. Needs `MedOn`.
+
+With **Heal on Med** on (`[Pet] PetForceHealOnMed=1`), it heals the pet up to `MedStop` before every pull, not only at 50%.
+
 ## UI toggles
 
-The Support → Pet tab exposes: Pet, Pet Buffs, Shrink, Toys, Suspend, Hold, Taunt Off — plus editable pet-buff and toy lists.
+The Support → Pet tab exposes: Pet, Pet Buffs, Shrink, Toys, Suspend, Hold, Taunt Off, Heal on Med — plus editable pet-buff and toy lists.
 
 ## Related
 
