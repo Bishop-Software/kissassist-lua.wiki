@@ -49,7 +49,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`HealsOn`** — integer 1–4 selecting healing aggressiveness/scope.
 - **`CuresOn`** — integer 0–3 selecting cure scope.
 - **`XTarHeal`** (Healing tab: **XTarget Heals**) — `0` off, `1` heal the group and the XTarget slots, `2` heal the XTarget slots only (default `0`). **`XTarHealList`** picks the slots: `5|6|7`, `all`/`auto` (every slot not set to Auto Hater) or `autopc` (Specific PC slots). See **[[Healing and Cures]]**.
-- **`AutoRezOn`** — accept/handle rezzes (needs MQ2Rez).
+- **`AutoRezOn`** — rez dead group members with your `[Heals]` rez entries: `0` off, `1` on, `2` only out of combat. Accepting rezzes cast on *you* is `RezAcceptOn` (`[General]`, below).
 
 ### Buffs
 - **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check.
@@ -89,6 +89,12 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`|condN`** at the end of a line runs it only while condition N is true (needs Conditions on). The suffix is removed before the command runs. See **[[Conditions]]**.
 - **Window title** — KissAssist sets the EverQuest window title at startup and after every zone, as the `.mac` does. The default is `${Me.Name} (Lvl:${Me.Level} ${Zone.ShortName})`, e.g. `Name (Lvl:115 poknowledge)`. To change it, add a startup line `/noparse /varset WinTitleText <expression>`; it applies straight away. `/varset WinTitleText null` leaves the window title alone.
 - Other `/varset <Name> <value>` lines set that `.mac` variable for the session through `/togglevariable` (`/varset` itself only works while a macro is running).
+
+### Rez accept, invites, trades
+- **`RezAcceptOn`** (`[General]`, default `1|90`) — at startup KissAssist sets up MQ2Rez to accept rezzes cast on you, as the `.mac` does. `1|90` turns accepting on, turns rez looting off, and only accepts rezzes of 90% or more. `1` alone accepts without changing the percent. `0` turns accepting off. These are MQ2Rez's own settings, so they stay after KissAssist stops. If MQ2Rez isn't loaded, a warning is printed instead.
+- **`AcceptInvitesOn`** (`[General]`, default `1`) — accept group invites from anyone. Change it for the session with `/togglevariable AcceptInvitesOn 0`.
+- **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
+- Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.
 
 ### Chat relay
 - **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.
