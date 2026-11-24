@@ -27,7 +27,7 @@ Configured under `[Heals]`:
 
 Heal entries use the **[[Slot Entry Formats]]** heal syntax: `SpellName|HP%|TargetTag|condN`. KissAssist heals the most-hurt valid target whose HP has dropped to an entry's `HP%`.
 
-Med thresholds (when to sit and recover mana) are exposed in the UI as **Med Start %** / **Med Stop %**.
+Med thresholds (when to sit and recover mana) are exposed in the UI as **Med Start %** / **Med Stop %**. Below Med Start the character sits and announces "My Mana is N% time to med." to the group (or echoes it without DanNet), then meds until Med Stop. A mob ends the med; after the fight it sits again and meds the rest of the way to Med Stop, even if it's now above Med Start ("Medding Interrupted. My Mana is N% time to Resume."). Endurance classes do the same with endurance.
 
 ## Cures
 
