@@ -68,7 +68,7 @@ Pets are switched on and off with the `/peton on` / `/peton off` alias (see [Ali
 | Command | Args | Description |
 |---|---|---|
 | `/buffgroup` | — | Force an immediate buff check. |
-| `/campfire` | — | Place a Fellowship Campfire at camp. |
+| `/campfire` | — | Place a fellowship campfire here through the Fellowship window (moves back to camp first with `ReturnToCamp`; kit `CampfireOn`, or 1 if off). See **[[AFK Tools]]**. |
 | `/tbmanager` | `add\|remove [id]`, `reset`, `clear` | Manage the session's "too-buff" list of out-of-group characters (target or spawn ID). |
 | `/addfriend` | — | Add current PC target to the Posse list. |
 | `/mycmd` | `[args]` | Run your custom command (`[General] MyCmd`). |

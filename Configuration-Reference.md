@@ -28,7 +28,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | `[PullAdvanced]` | pulling | `PullLocsOn` (no-pull areas on/off; the areas are per zone in `KissAssist_Info.ini`) |
 | `[KConditions]` | conditions | TLO expression strings `Cond1`…`CondN` referenced by `\|condN` in list entries |
 | `[StartupCommands]` | startup | `CommandSize`, `Command1`…`CommandN`: commands run once at startup; also sets the window title |
-| `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions |
+| `[AFKTools]` | AFK safety | GM detection, stranger watch, death actions, `ClickBacktoCamp` (see **[[AFK Tools]]**) |
 | `[Merc]` | mercenary | `MercOn`, `MercAssistAt` |
 
 ## Notes on key settings
@@ -93,6 +93,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 
 ### Rez accept, invites, trades
 - **`RezAcceptOn`** (`[General]`, default `1|90`) — at startup KissAssist sets up MQ2Rez to accept rezzes cast on you, as the `.mac` does. `1|90` turns accepting on, turns rez looting off, and only accepts rezzes of 90% or more. `1` alone accepts without changing the percent. `0` turns accepting off. These are MQ2Rez's own settings, so they stay after KissAssist stops. If MQ2Rez isn't loaded, a warning is printed instead.
+- **`CampfireOn`** (`[General]`, Config → AFK Tools: **Place Campfire at Camp**) — out of combat and in camp, place a fellowship campfire when 3+ fellowship members are within 50; the value is the campsite kit entry (`1` = first). `0` off (default). See **[[AFK Tools]]**.
 - **`AcceptInvitesOn`** (`[General]`, default `1`) — accept group invites from anyone. Change it for the session with `/togglevariable AcceptInvitesOn 0`.
 - **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
 - Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.

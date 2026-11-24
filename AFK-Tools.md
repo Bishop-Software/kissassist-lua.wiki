@@ -18,6 +18,14 @@ Configured under `[AFKTools]`:
 
 The AFK monitor runs in the main loop whenever AFK tools are enabled. Outside the camp zone only `CampOnDeath` runs; the GM and stranger checks are skipped, as in the `.mac`.
 
+## Fellowship campfire
+
+These need a fellowship. The settings are in the UI under **Config → AFK Tools → Fellowship Campfire**.
+
+- **`ClickBacktoCamp`** (`[AFKTools]`, **Click Back to Camp**) — `1`: when you've died (Revival Sickness) and are out of the camp zone, click the **Fellowship Registration Insignia** back to the campfire once it's ready and you're out of combat. It prints a message if there's no campfire up or you don't have an Insignia, and tries again every minute. A puller role that dies more than 150 from camp with `ReturnToCamp` on respawns at its bind point once the Insignia is ready, so it can click back from there. Unlike `CampOnDeath`, it doesn't need `AFKToolsOn`.
+- **`CampfireOn`** (`[General]`, **Place Campfire at Camp**) — out of combat and in camp, place a fellowship campfire when 3 or more fellowship members are within 50; with fewer, it prints `Not enough fellowship members` and tries again in 5 minutes. A campfire already up in this zone, or in a guild hall, is kept; one in another zone is replaced. The value picks the entry in the Fellowship window's campsite kit list (`1` = the first; higher entries need Fellowship Campfire Materials, and it falls back to `1` without them). The UI toggle turns it on and off; pick another kit in the INI. "The ground here is too steep to camp" turns it off.
+- **`/campfire`**, or the **Place Campfire Now** button, places one right away (kit `1` if `CampfireOn` is off).
+
 ## Housekeeping
 
 On every main loop pass, KissAssist also does these, as the `.mac` does. They're skipped during combat, unless you're chain pulling.
