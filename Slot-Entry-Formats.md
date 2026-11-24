@@ -22,7 +22,7 @@ SpellName|HPThresh|TargetType|DAMod=±N|condN
 
 - `|weave` — fired while your spells are on the global cooldown, so clickies and discs go off between spell casts. Only AAs, items and discs are woven (not gem spells); the HP% and `condN` fields still apply. Example: `Unified Phoenix Feather|93|weave|cond4`.
 - `|mash` — mash repeatedly when ready.
-- `|ambush` — opener/positional use.
+- `|ambush` — fired once before the first swing of a fight (an opener). An ambush entry can be an item, AA, disc, skill, or `command:<cmd>` to run a command, e.g. `command:/pet attack|99|ambush`.
 
 ## Burn
 

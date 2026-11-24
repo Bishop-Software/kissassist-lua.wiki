@@ -20,7 +20,7 @@ Pet behavior is configured under `[Pet]` and on the **Support → Pet** UI tab.
 - **Toys / equipment** — hand the pet its items (pet toys), and beg pet buffs from other casters. A toy entry ending in `|condN` is only handed over while condition N is true (see **[[Conditions]]**).
 - **Shrink** — shrink the pet.
 - **Suspend** — suspend/unsuspend the pet as needed.
-- **Combat** — send the pet to attack, with hold and taunt-off options.
+- **Combat** — send the pet to attack, with hold and taunt-off options. With **Hold** on (`PetHoldOn`), the pet is put back on hold after each fight; it gets greater hold (`/pet ghold`) if you have Companion's Discipline rank 2 or higher, otherwise `/pet hold`.
 
 ## Pet-tank roles
 
