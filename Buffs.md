@@ -6,7 +6,7 @@ Self, group, pet, and merc buffing, with rebuffing and group buff-begging.
 
 `[Buffs]` controls the buff system:
 
-- **`BuffsOn`** — enable buffing.
+- **`BuffsOn`** — `0` off, `1` on, `2` on and also buff group members' pets (Spells tab: **Buffs On**, and **Buff Group Pets** under it).
 - **`RebuffOn`** — recast buffs that have worn off.
 - **`CheckBuffsTimer`** — how often to re-check buffs.
 
@@ -28,6 +28,16 @@ Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTa
 | `\|mgb` | Cast with Mass Group Buff |
 | `\|dualmgb` | Double MGB |
 | `\|command:X` | Run command `X` in place of a buff |
+
+## Group members' pets
+
+With `BuffsOn=2`, after a group member gets a group buff (or is checked for it), their pet is checked too, and gets the buff if it doesn't have it, it isn't blocked on the pet, and it stacks. Pets of clerics, paladins, wizards, bards, berserkers, monks, rogues, rangers and warriors are skipped, as in the `.mac`.
+
+- **Your own pet** is checked directly.
+- **Owners running KissAssist Lua** are asked over the Lua actor messages; no plugin needed.
+- **Owners running the `.mac`** are asked over DanNet, which needs `DanNetOn=1` and MQ2DanNet on both characters.
+
+Pets have no buff timer of their own: they're checked whenever their owner's buff is.
 
 ## Buff-begging across the group
 

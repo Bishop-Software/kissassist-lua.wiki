@@ -55,7 +55,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`RezGuildFellowship`** (Heals tab: **Rez Guild/Fellowship**) — out of combat, also rez nearby guild and fellowship members' corpses (default `1`). Lua-only; the mac always does this. See **[[Healing and Cures]]**.
 
 ### Buffs
-- **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check.
+- **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check. `BuffsOn=2` also buffs group members' pets (see **[[Buffs]]**).
 - Buff entries use target tags like `|me`, `|pet`, `|ma`, `|mgb`. See **[[Slot Entry Formats]]**.
 
 ### Pet
