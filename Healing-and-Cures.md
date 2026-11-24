@@ -10,7 +10,7 @@ Configured under `[Heals]`:
 - **`HealGroupPetsOn`** — also heal group members' pets. Cleric and wizard "pets" (hammers and swords) are never healed.
 - **Your own pet** — with `PetOn` set, heal entries tagged `pet` (e.g. `Mend Companion|60|pet`) heal your own pet when its HP drops to that percent. This works for any class, including pet classes that aren't healers, and doesn't need `HealGroupPetsOn`.
 - After a heal lands, KissAssist checks everyone's health again right away, up to 5 times in a row, rather than waiting for its next pass.
-- **`AutoRezOn`** — accept and handle resurrections (needs MQ2Rez).
+- **`AutoRezOn`** — rez dead group members using your `[Heals]` rez entries: `0` off, `1` on, `2` only out of combat.
 - **`XTarHeal`** (Healing tab: **XTarget Heals**) — also heal the people in chosen Extended Target slots, e.g. a tank in another group:
   - `0` (**Off**): no XTarget healing.
   - `1` (**Group + XTarget**): the group and the XTarget slots.
@@ -38,7 +38,8 @@ Configured under `[Cures]`:
 
 ## Auto-rez & corpse recovery
 
-- With `AutoRezOn`, KissAssist accepts incoming rezzes automatically.
+- With `AutoRezOn`, KissAssist rezzes dead group members' corpses with your rez entries.
+- Accepting rezzes cast on you is handled by MQ2Rez, which KissAssist sets up at startup from `RezAcceptOn` (`[General]`, default `1|90`: accept rezzes of 90% or more). See **[[Configuration Reference]]**.
 - Corpse recovery runs in the main loop to help dead/returning members regroup.
 
 ## Tips
