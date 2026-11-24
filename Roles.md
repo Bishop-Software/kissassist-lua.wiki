@@ -13,11 +13,11 @@ If no role is given, the default is **assist**.
 | Role | What it does |
 |---|---|
 | `assist` | Attacks the main assist's current target. The standard DPS/support role. |
-| `manual` | No automatic target acquisition — you pick every target yourself. Heals/buffs still run. |
+| `manual` | You do everything yourself: no automatic targeting, melee, DPS, buffs, heals, mez, debuffs, chasing or camp return. |
 | `petassist` | Pet assists the MA's target; the character itself does not melee. |
-| `tank` | Main tank. Is its own main assist, taunts, holds mobs, full melee combat. |
+| `tank` | Main tank. Is its own main assist, engages at 100%, taunts, holds mobs, full melee combat. |
 | `offtank` | Secondary tank — supports the main tank with taunts and positioning. |
-| `pettank` | The character's **pet** tanks and holds aggro; the character assists the MA. |
+| `pettank` | The character's **pet** tanks and holds aggro. The character is its own main assist and sends the pet in at 100%. |
 | `puller` | Pulls mobs to camp with a ranged/pull method; relies on a tank to hold them. |
 | `pullertank` | Pulls **and** tanks — combines `puller` + `tank`. |
 | `pullerpettank` | Pulls while the **pet** tanks the incoming mobs. |
@@ -29,7 +29,34 @@ If no role is given, the default is **assist**.
 - **Tank-type roles** (`tank`, `pullertank`, `pettank`, `pullerpettank`) and the hunter roles (`hunter`, `hunterpettank`) are automatically their own **Main Assist** — you don't pass `ma`.
 - All other roles assist whoever you set with `ma <name>` (or a bare name). A character whose own name matches the MA also becomes the MA.
 
-Change the MA live with `/switchma <name>` (see **[[Slash Commands]]**).
+Change the MA live with `/switchma <name>`; see **Switching the main assist** below.
+
+## Startup setup by role
+
+Once every setting is loaded, KissAssist adjusts some of them for the role, whatever the INI says, as the `.mac` does:
+
+| Role | Settings changed | MQ2Melee / stick |
+|---|---|---|
+| `assist`, `offtank` | — | with MQ2Melee: aggro off; `/stick mod 0` |
+| `tank` | engages at 100% (AssistAt) | with MQ2Melee: aggro on; otherwise `/stick mod -2` |
+| `pettank` | engages at 100%; pet sent in at 100% (PetAssistAt); no mounting; leash (`CampRadiusExceed`) = `MaxRadius` + 200; a pet near camp is told to **guard**, otherwise to **follow** | with MQ2Melee: aggro off |
+| `petassist` | no melee | with MQ2Melee: aggro off |
+| `manual` | melee, DPS, buffs, heals, mez, debuffs, ChaseAssist and ReturnToCamp all off | with MQ2Melee: aggro off |
+| puller and hunter roles | see the two sections below | |
+
+For every role, `MezDebuffOnResist` is turned off with a message at startup if `MezDebuffSpell` isn't an AA, item or spell in your book.
+
+## Switching the main assist
+
+`/switchma <name> [role] [1]` changes the main assist and, as in the `.mac`, your role:
+
+- **`<name>` is you** — you become the MA with `[role]` (default `tank`), set up as above.
+- **`<name>` is your pet** — you become the MA as `pettank`.
+- **anyone else** — they become the MA, and you go back to the role you started with.
+
+When the role changes, the settings the role setup touches (AssistAt, melee, DPS, buffs, heals, mez, debuffs, PetAssistAt, mounting, the leash) go back to your INI values first. So an `assist` made `tank` by `/switchma` and switched back assists at its own AssistAt again, not 100%. (The `.mac` keeps 100.) Your live ReturnToCamp and ChaseAssist are left as they are.
+
+`/switchma` is sent to the rest of the group unless the 3rd argument is `1`. Each character that gets it does the same switch on its next pass. The new target is picked up on the next pass too, rather than straight away.
 
 ## Puller roles & camp
 

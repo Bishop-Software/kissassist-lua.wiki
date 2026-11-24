@@ -30,7 +30,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/switchnow` | `<targetID>` | Switch to a specific target (non-MA). |
 | `/kaswitchtarget` | `[targetID]` | Switch combat target; no arg clears it. |
 | `/katargetmode` | — | Toggle Manual Target Swapping (hand-pick your target). |
-| `/switchma` | `<name> [role] [broadcast]` | Change the main assist; broadcasts to group unless 3rd arg is 0. |
+| `/switchma` | `<name> [role] [1]` | Change the main assist and your role: yourself → `[role]` (default `tank`), your pet → `pettank`, anyone else → back to your starting role, with your INI settings restored. Sent to the group unless the 3rd arg is `1`. See **[[Roles]]**. |
 | `/kisscast` | `<spell> [targetID] [forceInterrupt]` | Cast a spell by name on a target. |
 | `/kainterrupton` | — | Toggle interrupt-casting on/off. |
 
@@ -160,4 +160,4 @@ See **[[Bard]]** for medley details.
 
 | Command | Args | Description |
 |---|---|---|
-| `/katest` | `<debug_cmds\|toggle_cmds\|camp_cmds\|switchma\|charm_cmds\|all>` | Run integration tests. |
+| `/katest` | `<debug_cmds\|toggle_cmds\|camp_cmds\|switchma\|charm_cmds\|switchtarget\|all>` | Run integration tests. |

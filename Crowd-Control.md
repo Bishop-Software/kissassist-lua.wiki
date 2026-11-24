@@ -12,11 +12,20 @@ KissAssist mezzes incoming adds so the group can focus the kill target. Use it t
 
 ### Mez immune list
 
-Some mobs can't be mezzed. Mark the current NPC target immune with:
+Some mobs can't be mezzed. Each zone has its own list, the `MezImmune` key in that zone's section of `KissAssist_Info.ini`: mob names separated by commas, e.g. `a fire snake,a lava crawler`. A name with `*` matches any mob whose name contains the rest, e.g. `*crawler*`. The list is loaded at startup and again after every zone.
 
-```
-/addimmune
-```
+- Listed mobs are **never mezzed**. You'll see `MEZ Immune Detected -> <name>` at most once a minute per mob.
+- A **tank** facing several mobs picks a listed mob first, since it's the one that can't be put to sleep.
+- Add the current NPC target to the list with:
+
+  ```
+  /addimmune
+  ```
+
+  It's saved to the zone's list and takes effect at once.
+- **`AAMezImmune=1`** (same zone section) adds a mob to the list automatically when your mez comes back immune.
+
+The list is shared with `.mac` characters, who use the same file and keys.
 
 ## Charm
 
