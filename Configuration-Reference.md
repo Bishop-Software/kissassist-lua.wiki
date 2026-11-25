@@ -104,6 +104,12 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
 - Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.
 
+### Pause (`/kapause`)
+Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off (default) or `1` on, and are also on **Config → Settings → While Paused**. See `/kapause` in **[[Slash Commands]]**.
+- **`HealWhilePaused`** — keep curing and healing while paused.
+- **`MoveWhilePaused`** — keep returning to camp (with ReturnToCamp) and chasing (with ChaseAssist) while paused. It won't start a pull on the way back.
+- **`WarnAggroWhilePaused`** — while paused, print a warning and `/beep` when something is on your XTarget as a hater, at most every 10 seconds.
+
 ### Chat relay
 - **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.
 

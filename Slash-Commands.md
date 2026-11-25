@@ -7,6 +7,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | Command | Args | Description |
 |---|---|---|
 | `/kastop` | — | Stop KissAssist immediately. |
+| `/kapause` | `[on\|off]` | Pause all automation while the script keeps running: `on`/`1` pauses, `off`/`0` resumes, no argument toggles. Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Macros and plugins such as MQ2Boxr can read `${KissAssist.Paused}`. Also the **Pause** / **Unpause** button in the status area, and the `paused` **[[Command Line Arguments]]** start paused. |
 | `/kaui` | `[mini]` | Open/close the control panel. `mini` toggles compact mode. |
 | `/kisscheck` | `[sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kisscheck Heals DPS`) to check just those. The same check runs at startup. |
 | `/kasettings` | — | Open the settings UI. |

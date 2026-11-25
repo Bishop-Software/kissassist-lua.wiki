@@ -19,6 +19,7 @@ Arguments override the corresponding values in your INI/config for this session.
 | `debug` | — | off | Enable general debug logging. |
 | `debugall` | — | off | Enable debug logging for all subsystems. |
 | `autoload` | — | off | Load full configuration from the INI on startup. |
+| `paused` | — | off | Start paused: nothing runs until `/kapause off` (see **[[Slash Commands]]**). |
 | `forcealias` | — | on | Accepted for `.mac` compatibility. Aliases are checked on every start anyway; see the Aliases section of **[[Slash Commands]]**. |
 
 ## Positional shorthand
@@ -44,6 +45,7 @@ So these are equivalent:
 | `/lua run kissassist-lua puller Tankname 85` | Puller role, MA = Tankname, assist-at 85%. |
 | `/lua run kissassist-lua assist ma Tank assistat 70 debug` | Explicit flags + debug logging. |
 | `/lua run kissassist-lua assist ini KissAssist_Alt.ini` | Use a specific config file. |
+| `/lua run kissassist-lua assist Tankname paused` | Assist Tankname, but start paused until `/kapause off`. |
 
 ## Related
 

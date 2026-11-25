@@ -16,12 +16,12 @@ The window (**"KissAssist Lua"**) opens automatically at startup. It's dockable;
 
 Always shown at the top:
 
-- Combat state — **DEAD / BACKED OFF / FIGHTING / PULLING / RETURNING / MEDDING / HEALING PET / CHASING / IDLE** (color-coded).
+- Combat state — **DEAD / PAUSED / BACKED OFF / FIGHTING / PULLING / RETURNING / MEDDING / HEALING PET / CHASING / IDLE** (color-coded).
 - Experience and AA progress.
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
-- A row of buttons: **Camp Here**, **Camp Off**, **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) and **Back Off** / **Resume** (`/backoff`).
+- A row of buttons: **Camp Here**, **Camp Off**, **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kapause`).
 
 ## Tabs
 
@@ -46,6 +46,8 @@ Always shown at the top:
 - **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
 - **Burn Now** button — trigger the burn sequence.
 - **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
+- **Pause** button — `/kapause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kapause off`), and the combat state shows **PAUSED**.
+- **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 
