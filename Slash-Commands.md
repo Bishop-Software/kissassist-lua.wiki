@@ -116,7 +116,7 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 | `/meleeon` | `/togglevariable MeleeOn` | |
 | `/mercassistat` | `/changevarint Merc MercAssistAt` | |
 | `/mezon` | `/changevarint Mez MezOn` | |
-| `/movewhenhit` | `/togglevariable MoveWhenHit` | Not supported in the Lua port |
+| `/movewhenhit` | `/togglevariable MoveWhenHit` | Pet-tank roles: move away or back to camp when hit (see [[Pet]]) |
 | `/pethold` | `/togglevariable PetHold` | |
 | `/peton` | `/togglevariable PetOn` | |
 | `/pettoyson` | `/togglevariable PetToysOn` | |

@@ -35,6 +35,8 @@ On every main loop pass, KissAssist also does these, as the `.mac` does. They're
 - **Wizard familiar** — a wizard's familiar is dismissed, even with pets off.
 - **Stuck cursor** — an item left on your cursor prints `<item> is stuck on my cursor. Dropping it into inventory in 20s.` and goes to your inventory 20 seconds later. With a full inventory you get `HEY YOUR INVENTORY IS FULL!` instead, and it's dropped once a slot frees up.
 
+**Busy in someone else's fight.** While you're in combat (the game's combat state) but not fighting anything yourself, KissAssist skips its pet, merc, buff, bard, med and pull work while you're moving, feigned, stunned, ducking, binding wounds, invisible (unless chasing, or a rogue), or have a merchant, give, bank, guild bank, tribute or spellbook window open. It picks them up again once that ends. A bard's medley stops while invisible. Healing and your own fights aren't affected.
+
 Rezzes cast on you are accepted by MQ2Rez, which is set up at startup from `RezAcceptOn`; see **[[Configuration Reference]]**.
 
 ## Why use it

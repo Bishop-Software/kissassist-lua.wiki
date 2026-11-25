@@ -32,9 +32,20 @@ A `pullerpettank` or `hunterpettank` whose pet is at or below 50% health waits b
 
 With **Heal on Med** on (`[Pet] PetForceHealOnMed=1`), it heals the pet up to `MedStop` before every pull, not only at 50%.
 
+### When a mob hits you
+
+When a mob hits a `pettank`, `pullerpettank` or `hunterpettank` character, KissAssist targets the attacker ("I got hit by >>mob<< ID:N!") and:
+
+- **In camp** (or with Return to Camp off, or as a `hunterpettank`): sends the pet in with `/pet attack` if the mob is within `PetAttackDistance` of the pet, and turns pet taunt on unless **Taunt Off** is set.
+- **Out of camp with Return to Camp on:** leaves the pet alone.
+
+Then it faces the mob if `FaceMobOn` is set.
+
+**Move When Hit** (`[Pet] MoveWhenHit=1`, Pet tab, or `/movewhenhit on|off`) also moves you: in camp, you step about 10 feet away from the mob when it's on top of you ("Trying to get away from >>mob<<."); out of camp with Return to Camp on, you head back to camp ("Moving back to camp!"). A `hunterpettank` never goes back to camp. Off by default.
+
 ## UI toggles
 
-The Support → Pet tab exposes: Pet, Pet Buffs, Shrink, Toys, Suspend, Hold, Taunt Off, Heal on Med — plus editable pet-buff and toy lists.
+The Support → Pet tab exposes: Pet, Pet Buffs, Shrink, Toys, Suspend, Hold, Taunt Off, Heal on Med, Move When Hit — plus editable pet-buff and toy lists.
 
 ## Related
 

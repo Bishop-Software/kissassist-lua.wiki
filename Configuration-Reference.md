@@ -60,6 +60,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 
 ### Pet
 - **`PetForceHealOnMed`** (Pet tab: **Heal on Med**) — a `pullerpettank` / `hunterpettank` heals its pet up to `MedStop` before every pull, not only when it drops to 50% (default `0`). See **[[Pet]]**.
+- **`MoveWhenHit`** (Pet tab: **Move When Hit**) — a pet-tank role that gets hit steps away from the mob, or goes back to camp when it's out of camp with Return to Camp on (default `0`). See **[[Pet]]**.
 
 ### Pulling
 - **`PullWith`** — `Melee`, `Pet`, a spell/disc/AA/clicky item name, or `Bow|Arrow` for ranged. Sets the pull range (see **[[Pulling and Camp]]**).
