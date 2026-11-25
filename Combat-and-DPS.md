@@ -26,6 +26,15 @@ Controlled by `[Melee]`:
 - **`AutoFireOn`** — ranged auto-fire. UI toggle: **AutoFire** (saved). `/autofireon on` / `/autofireon off` sets it for the session; a bare `/autofireon` turns it **off**.
 - **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target: roll to the next mob on a kill and accept a new target mid-fight. UI toggle: **Auto-Acquire Targets**.
 
+### Losing sight of the target
+
+On "You cannot see your target." while attacking, KissAssist stands if you're sitting, faces the mob (`FaceMobOn`) and levels your view. Without MQ2Melee it also moves you:
+
+- **Out of sight** (around a corner): with a nav mesh for the zone, it navigates toward the mob for up to 5 seconds, until it's in range and in sight.
+- **In sight** (a ledge, or facing the wrong way): it moves to 2 feet inside `MeleeDistance`.
+
+Then it sticks to the mob again: with a `StickHow` set, it moves to melee range and sticks with `moveback` (and `behindonce` unless you're the main assist); with `StickHow` `0` and `MeleeOn`, a plain `moveback` stick (`!front` unless you're the main assist). Underwater it uses `StickDistUW`. `StickHow` `I` doesn't re-stick. With MQ2Melee on, MQ2Melee repositions you itself. When you're not attacking, it only faces the target. A burst of the same message is handled once.
+
 ## DPS rotation
 
 Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot Entry Formats]]** pipe syntax (`SpellName|HPThresh|TargetType|...`). KissAssist walks the list each combat pass and fires the first ready, in-condition entry that matches the target's HP threshold.
