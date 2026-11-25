@@ -58,6 +58,8 @@ When the role changes, the settings the role setup touches (AssistAt, melee, DPS
 
 `/switchma` is sent to the rest of the group unless the 3rd argument is `1`. Each character that gets it does the same switch on its next pass. The new target is picked up on the next pass too, rather than straight away.
 
+**From the UI:** Combat > Melee shows the current main assist and your role. Pick the new MA (you, a group member, a merc or your pet), a role for them (`tank` by default, as with `/switchma`), leave **Broadcast** on to switch the whole group, and click **Switch MA**. It sends the same `/switchma` command.
+
 ## Tank between fights
 
 After each fight, a `tank` or `pullertank`:

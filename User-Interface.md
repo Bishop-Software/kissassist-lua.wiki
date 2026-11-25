@@ -21,12 +21,13 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
+- A row of buttons: **Camp Here**, **Camp Off**, **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) and **Back Off** / **Resume** (`/backoff`).
 
 ## Tabs
 
 | Tab | Sub-tabs | Highlights |
 |---|---|---|
-| **Combat** | Melee · DPS · Debuff · Burn · Aggro · AE | All combat rotations and toggles; spell/ability list editors with add/remove. |
+| **Combat** | Melee · DPS · Debuff · Burn · Aggro · AE | All combat rotations and toggles; spell/ability list editors with add/remove. The bottom of **Melee** shows the current **Main Assist** and your role, with a **Switch MA** control (pick a group member or your pet and a role; **Broadcast** sends it to the group), see **[[Roles]]**. |
 | **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. **Rez Guild/Fellowship** rezzes guild and fellowship corpses out of combat. **XTarget Heals** (Off / Group + XTarget / XTarget only) and **XTarget Slots** set up healing people in Extended Target slots. |
 | **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
 | **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off, heal on med) and lists; merc settings. |
