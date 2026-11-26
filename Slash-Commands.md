@@ -39,9 +39,10 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 
 | Command | Args | Description |
 |---|---|---|
-| `/makecamphere` | — | Set camp at your current location. |
+| `/makecamphere` | — | Set camp at your current location, for you and every kissassist-lua character in your group (they all camp at your spot). The status row's **Camp Here** button. |
 | `/stayhere` | — | Set camp and lock down (alias of makecamphere). |
-| `/campoff` | — | Disable camp and clear the location. |
+| `/campoff` | `[group]` | Stop returning to camp, this character only; the camp spot is kept for `/campon`. With `group`: break camp for you and every kissassist-lua character in your group or raid (camp off, spot cleared). The status row's **Camp Off** / **Break Camp** buttons. |
+| `/campon` | — | Go back to the camp you had before `/campoff`, this character only (chase off). Does nothing if there's no camp. The status row's **Camp On** button. |
 | `/chaseme` | — | Tell the group to chase you. |
 | `/trackmedown` | `[name]` | Chase a specific player; no arg disables chase. |
 | `/setpullarc` | `<width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |

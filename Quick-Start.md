@@ -40,7 +40,7 @@ Move to where you want the group to fight and run:
 /makecamphere
 ```
 
-Characters return to camp after combat and pullers pull back to this spot. Use `/campoff` to release camp.
+Characters return to camp after combat and pullers pull back to this spot. Use `/campoff` to stop returning to camp on one character (`/campon` goes back to it), or `/campoff group` to break camp for the whole group.
 
 ## 4. Confirm settings
 

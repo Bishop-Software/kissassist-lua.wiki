@@ -8,12 +8,15 @@ A camp is the anchor point the group fights at and returns to.
 
 | Command | Action |
 |---|---|
-| `/makecamphere` | Set camp at your current spot. |
+| `/makecamphere` | Set camp at your current spot, for you and every kissassist-lua character in your group (they all camp at your spot). |
 | `/stayhere` | Set camp and lock down. |
-| `/campoff` | Clear the camp. |
+| `/campoff` | Stop returning to camp, this character only. The camp spot is kept, so `/campon` can go back to it. |
+| `/campoff group` | Break camp for the group: camp off and the spot cleared on you and every kissassist-lua character in your group or raid. |
+| `/campon` | Go back to the camp you had before `/campoff` (this character only). Does nothing if there's no camp. |
 
 - **Camp radius** (how far you'll chase before returning) is set in the UI / `[General]`.
 - After combat, characters walk back to camp. Pullers pull mobs back to it.
+- A puller that turns its own camp off with `/campoff` keeps pulling around the old camp but no longer walks back to it. To stop pulling, use `/campoff group` (no camp means no pulls) or switch Pull off.
 
 ## Chase
 
@@ -30,7 +33,7 @@ Chase settings in `[General]`:
 - **`ChaseDistance`** — how close to stay to the chase target (default 25). Also on the Settings tab.
 - **`WhoToChase`** — who to follow. If empty, KissAssist chases the main assist, as the `.mac` does.
 
-Camp, stay and chase commands from `/makecamphere`, `/stayhere` and `/chaseme` are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
+Camp, stay and chase commands from `/makecamphere`, `/campoff group`, `/stayhere` and `/chaseme` are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
 
 ## Pulling
 

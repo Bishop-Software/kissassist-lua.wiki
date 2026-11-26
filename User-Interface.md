@@ -21,7 +21,7 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
-- A row of buttons: **Camp Here**, **Camp Off**, **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kapause`).
+- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kapause`).
 
 ## Tabs
 
@@ -43,7 +43,10 @@ Always shown at the top:
 - **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee (with **MQ2Melee Stick**: Automatic / MQ2Melee INI stickcmd), AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
 - **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
-- **Camp buttons:** Camp Here, Camp Off, Chase Me, Stay Here.
+- **Camp buttons:** two toggles that follow this character's Return to Camp.
+  - **Group:** **Camp Here** (`/makecamphere`: the whole group camps at your spot); while camping it reads **Break Camp** (`/campoff group`: camp off and cleared for the whole group).
+  - **This character:** **Camp Off** (`/campoff`: stop returning to camp, keep the spot); while not camping it reads **Camp On** (`/campon`: go back to that camp), greyed out when there's no camp to go back to.
+  - Also **Chase Me** and **Stay Here**.
 - **Burn Now** button — trigger the burn sequence.
 - **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
 - **Pause** button — `/kapause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kapause off`), and the combat state shows **PAUSED**.
