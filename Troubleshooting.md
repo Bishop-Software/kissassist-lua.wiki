@@ -32,7 +32,7 @@ KissAssist tries to auto-load **MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse** (a
 ## Config changes don't take effect
 
 - If you edited the **`.ini`** after first run, KissAssist is using the migrated **`.lua`** file. Delete/rename the migrated file under `<MacroQuest config dir>/kissassist-lua/` (or restore the `.ini.bak`) to force a fresh migration. See **[[Configuration]]**.
-- Or edit the migrated `.lua` directly, or use the UI (`/kaui`).
+- Or edit the migrated `.lua` directly, or use the UI (`/kactl ui on`).
 
 ## Bard songs don't play
 

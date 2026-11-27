@@ -24,7 +24,7 @@ Songs use MQ2Medley's `name^dur^cond` format.
 
 | Command | Action |
 |---|---|
-| `/kamedleyquiet` | Toggle quiet-medley mode. |
+| `/kactl medley quiet on\|off\|toggle` | Quiet-medley mode. |
 
 Instant AAs and items are passed through, and out-of-combat vs. melee song switching is automatic.
 

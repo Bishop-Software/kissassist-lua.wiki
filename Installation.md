@@ -57,7 +57,7 @@ The EverQuest window title also changes to `Name (Lvl:N zone)` so you can tell y
 To stop it at any time:
 
 ```
-/kastop
+/kactl stop
 ```
 
 (`/lua stop kissassist-lua` also works.)

@@ -38,7 +38,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`MeleeOn`** — whether this character melees at all.
 - **`UseMQ2Melee`** (Combat tab: **Use MQ2Melee**, **MQ2Melee Stick**) — `0` off, `1` let MQ2Melee fight and stick on its own, `2` MQ2Melee with the stickcmd from its INI. Needs the MQ2Melee plugin loaded (KissAssist doesn't load it). With `0` and the plugin loaded, KissAssist turns MQ2Melee's melee off so it doesn't fight on its own.
 - **`StickHow`** (Combat tab: **Stick How**) — how MQ2MoveUtils positions you on the mob (default `snaproll`). `auto` or `0` picks a stick by role; `I` turns sticking off. See **[[Combat and DPS]]**.
-- **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target (roll to the next mob on a kill, accept a new target mid-fight). UI toggle: **Auto-Acquire Targets**. Pairs with Manual Target Swapping (`/katargetmode`) — see **[[Combat and DPS]]**.
+- **`TargetSwitchingOn`** — let the MA auto-acquire the next/new hostile target (roll to the next mob on a kill, accept a new target mid-fight). UI toggle: **Auto-Acquire Targets**. Pairs with Manual Target Swapping (`/kactl set ManualTargetMode`) — see **[[Combat and DPS]]**.
 
 ### DPS / Burn / Aggro / Debuff lists
 - Entries follow the pipe format in **[[Slot Entry Formats]]**.
@@ -104,8 +104,8 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
 - Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.
 
-### Pause (`/kapause`)
-Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off (default) or `1` on, and are also on **Config → Settings → While Paused**. See `/kapause` in **[[Slash Commands]]**.
+### Pause (`/kactl pause`)
+Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off (default) or `1` on, and are also on **Config → Settings → While Paused**. See `/kactl pause` in **[[Slash Commands]]**.
 - **`HealWhilePaused`** — keep curing and healing while paused.
 - **`MoveWhilePaused`** — keep returning to camp (with ReturnToCamp) and chasing (with ChaseAssist) while paused. It won't start a pull on the way back.
 - **`WarnAggroWhilePaused`** — while paused, print a warning and `/beep` when something is on your XTarget as a hater, at most every 10 seconds.

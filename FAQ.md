@@ -10,7 +10,7 @@ No — KissAssist reads your existing `KissAssist_<Character>.ini` on first run 
 `/lua run kissassist-lua <role> ...` — see **[[Quick Start]]** and **[[Command-Line Arguments]]**.
 
 **How do I stop it?**
-`/kastop` (or `/lua stop kissassist-lua`).
+`/kactl stop` (or `/lua stop kissassist-lua`).
 
 **One config for all my characters?**
 Each character has its own config file (auto-named after the character, or set with `ini <file>`). Roles differ per character; the main assist ties the group together.
@@ -19,7 +19,7 @@ Each character has its own config file (auto-named after the character, or set w
 No. Tank-type roles are their own MA. Everyone else points at the tank/MA with `ma <name>` or `/switchma`.
 
 **Where do I edit settings?**
-Easiest is the in-game UI (`/kaui`). You can also edit the migrated `.lua` config or the original `.ini`. See **[[Configuration]]**.
+Easiest is the in-game UI (`/kactl ui on`). You can also edit the migrated `.lua` config or the original `.ini`. See **[[Configuration]]**.
 
 **How do I make a spell only fire in certain situations?**
 Use conditions — `[KConditions]` expressions referenced with `|condN`. See **[[Conditions]]**.

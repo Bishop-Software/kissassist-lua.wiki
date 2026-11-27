@@ -66,7 +66,7 @@ Configured under `[Pull]`:
 | `/setpullranking on\|off` | Pull `:`-marked `MobsToPull` entries first (also `1`/`0`). Puller roles only; not saved. |
 | `/addpull [mob]` | Add a mob to the zone pull list. |
 | `/addignore [mob]` | Add a mob to the zone ignore list. `/addignore <spawnID> 1` ignores one spawn for this session. |
-| `/addburn [mob]` | Mark a mob for burn on pull. |
+| `/kactl list burn add [mob]` | Mark a mob for burn on pull. |
 | `/zoneinfo` | Show the current zone's pull/ignore/burn lists. |
 
 ### Map circles

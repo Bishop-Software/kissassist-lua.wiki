@@ -6,8 +6,8 @@ KissAssist Lua includes an in-game ImGui control panel for almost every setting,
 
 | Command | Action |
 |---|---|
-| `/kaui` | Toggle the window on/off. |
-| `/kaui mini` | Toggle between full and compact (mini) mode. |
+| `/kactl ui on\|off\|toggle` | Show or hide the window. |
+| `/kactl ui mini on\|off\|toggle` | Switch between full and compact (mini) mode. |
 | `/kasettings` | Open the settings UI. |
 
 The window (**"KissAssist Lua"**) opens automatically at startup. It's dockable; click the **X** in the title bar to hide it. The `[-]` / `[+]` button in the corner toggles full vs. mini mode.
@@ -21,7 +21,7 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
-- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kapause`).
+- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kactl pause`).
 
 ## Tabs
 
@@ -50,7 +50,7 @@ Always shown at the top:
 - **Config → Settings → Return to Camp:** on goes back to the camp you had (`/kactl mode camp resume`), off stops returning to camp and keeps the spot; greyed out when there's no camp.
 - **Burn Now** button — trigger the burn sequence.
 - **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
-- **Pause** button — `/kapause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kapause off`), and the combat state shows **PAUSED**.
+- **Pause** button — `/kactl pause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kactl pause off`), and the combat state shows **PAUSED**.
 - **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.

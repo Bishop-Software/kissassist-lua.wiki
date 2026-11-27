@@ -34,13 +34,13 @@ The list is shared with `.mac` characters, who use the same file and keys.
 
 | Command | Action |
 |---|---|
-| `/charmon` | Toggle the charm system. |
-| `/charmkeep` | Toggle charm-keep mode (re-charm when it breaks). |
-| `/setcharmed` | Record the current pet as the tracked charmed pet. |
-| `/resetcharmed` | Clear the recorded charmed pet. |
-| `/addcimmune` | Add the current NPC target to the charm-immune list. |
+| `/kactl charm on\|off\|toggle` | The charm system. |
+| `/kactl charm keep on\|off\|toggle` | Charm-keep mode (re-charm when it breaks). |
+| `/kactl charm set` | Record the current pet as the tracked charmed pet. |
+| `/kactl charm reset` | Clear the recorded charmed pet. |
+| `/kactl list charmimmune add` | Add the current NPC target to the charm-immune list. |
 
-The **CC → Charm** tab has **Charm On** and **Charm Keep** toggles, which are saved to `[Charm] CharmOn` / `CharmKeep`; `/charmon` and `/charmkeep` change them for the session only. The tab also sets the charm radius, level range and charm spell.
+The **CC → Charm** tab has **Charm On** and **Charm Keep** toggles, which are saved to `[Charm] CharmOn` / `CharmKeep`; `/kactl charm on|off` and `/kactl charm keep on|off` change them for the session only (add `save` to keep the change). The tab also sets the charm radius, level range and charm spell.
 
 The charmed pet's name shows in the UI status panel.
 

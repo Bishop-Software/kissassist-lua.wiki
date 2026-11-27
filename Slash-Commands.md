@@ -6,10 +6,10 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 
 | Command | Args | Description |
 |---|---|---|
-| `/kastop` | — | Stop KissAssist immediately. |
-| `/kapause` | `[on\|off]` | Pause all automation while the script keeps running: `on`/`1` pauses, `off`/`0` resumes, no argument toggles. Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Macros and plugins such as MQ2Boxr can read `${KissAssist.Paused}`. Also the **Pause** / **Unpause** button in the status area, and the `paused` **[[Command Line Arguments]]** start paused. |
+| `/kactl stop` | — | Stop KissAssist immediately (was `/kastop`). |
+| `/kactl pause` | `on\|off\|toggle` |off]` | Pause all automation while the script keeps running: `on` pauses, `off` resumes, `toggle` flips it (was `/kapause`). Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Macros and plugins such as MQ2Boxr can read `${KissAssist.Paused}`. Also the **Pause** / **Unpause** button in the status area, and the `paused` **[[Command Line Arguments]]** start paused. |
 | `/kactl` | `<verb> [args]` | Script control: strict and quiet, for macros, plugins and scripts. See **`/kactl`** below. |
-| `/kaui` | `[mini]` | Open/close the control panel. `mini` toggles compact mode. |
+| `/kactl ui` | `on\|off\|toggle` / `mini on\|off\|toggle` | Show or hide the control panel; `mini` switches compact mode (was `/kaui [mini]`). |
 | `/kisscheck` | `[sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kisscheck Heals DPS`) to check just those. The same check runs at startup. |
 | `/kasettings` | — | Open the settings UI. |
 | `/iniwrite` | — | Save current runtime state to the config file. |
@@ -30,11 +30,11 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 | `/burn` | `[on\|off] [doburn\|<targetID>]` | Toggle burn mode, or trigger a burn on a target. |
 | `/backoff` | `[on\|off] [1]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
 | `/switchnow` | `<targetID>` | Switch to a specific target (non-MA). |
-| `/kaswitchtarget` | `[targetID]` | Switch combat target; no arg clears it. |
-| `/katargetmode` | — | Toggle Manual Target Swapping (hand-pick your target). |
+| `/kactl target` | `<targetID>\|clear` | Switch the combat target to that spawn now, or clear it (was `/kaswitchtarget`). A bad ID changes nothing. |
+| `/kactl set ManualTargetMode` | `on\|off\|toggle [save]` | Manual Target Swapping (hand-pick your target); was `/katargetmode`. |
 | `/switchma` | `<name> [role] [1]` | Change the main assist and your role: yourself → `[role]` (default `tank`), your pet → `pettank`, anyone else → back to your starting role, with your INI settings restored. Sent to the group unless the 3rd arg is `1`. See **[[Roles]]**. |
 | `/kisscast` | `<spell> [targetID] [forceInterrupt]` | Cast a spell by name on a target. |
-| `/kainterrupton` | — | Toggle interrupt-casting on/off. |
+| `/kactl set CastingInterruptOn` | `on\|off\|toggle [save]` | Interrupt casting on (62, all) or off; was `/kainterrupton`. |
 
 ## Camp & movement
 
@@ -51,6 +51,8 @@ This character's camp on/off and breaking camp for the group are `/kactl mode` f
 
 `/kactl <verb> [args]` is the script-safe way to drive KissAssist: every value is explicit, nothing is sent to the group unless you say `group` or `others`, and it prints nothing unless it fails or you add `verbose`.
 
+Every `on|off` setting also takes `toggle`; a command with no value is rejected rather than guessed. The verbs are `mode` (below), `set`, `pause`, `stop`, `ui`, `target`, `charm`, `medley`, `list` and `test` — see their rows in the tables on this page. `/kactl set <name> <value>|toggle [save]` takes any setting name `/togglevariable` knows; `save` writes it to the config.
+
 | Command | Description |
 |---|---|
 | `/kactl mode manual [clear]` | No chasing, no returning to camp. The camp spot is kept (`clear` clears it). |
@@ -60,7 +62,7 @@ This character's camp on/off and breaking camp for the group are `/kactl mode` f
 | … `others` | Only the rest of the group, not you (`manual others` is `/stayhere`, `chase me others` is `/chaseme`). |
 | … `verbose` | Print the new mode. |
 
-Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`.
+Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
 | `/setpullarc` | `<width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
 | `/setpullranking` | `on\|off\|1\|0` | Pull the zone's `:`-marked `MobsToPull` entries first. Puller roles only; per session (starts off). |
 
@@ -70,14 +72,14 @@ Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`ma
 |---|---|---|
 | `/addpull` | `[mobname]` | Add a mob to the zone pull list. |
 | `/addignore` | `[mobname]` or `<id> 1` | Add a mob to the zone ignore list (by name, or your target if none given). `/addignore <spawnID> 1` instead ignores just that one spawn for this session. |
-| `/addburn` | `[mobname]` | Add a mob to the zone burn list. |
+| `/kactl list burn add` | `[mobname]` | Add a mob (or your target) to the zone burn list (was `/addburn`). |
 | `/addimmune` | — | Add current NPC target to the mez-immune list. |
 
 ## Pet & mount
 
 | Command | Args | Description |
 |---|---|---|
-| `/mounton` / `/mountoff` | — | Enable/disable the mount system. |
+| `/kactl set MountOn` | `on\|off [save]` | Enable/disable the mount system (was `/mounton` / `/mountoff`). |
 
 Pets are switched on and off with the `/peton on` / `/peton off` alias (see [Aliases](#aliases)) or the **Pet** checkbox on the Pet tab.
 
@@ -160,17 +162,17 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 
 | Command | Args | Description |
 |---|---|---|
-| `/charmon` | — | Toggle the charm system. |
-| `/charmkeep` | — | Toggle charm-keep mode. |
-| `/setcharmed` | — | Record the current pet as the tracked charmed pet. |
-| `/resetcharmed` | — | Clear the recorded charmed pet. |
-| `/addcimmune` | — | Add current NPC target to the charm-immune list. |
+| `/kactl charm` | `on\|off\|toggle [save]` | The charm system (was `/charmon`). |
+| `/kactl charm keep` | `on\|off\|toggle [save]` | Charm-keep mode: re-charm when it breaks (was `/charmkeep`). |
+| `/kactl charm set` | — | Record the current pet as the tracked charmed pet (was `/setcharmed`). |
+| `/kactl charm reset` | — | Clear the recorded charmed pet (was `/resetcharmed`). |
+| `/kactl list charmimmune add` | — | Add the current NPC target to the charm-immune list (was `/addcimmune`). |
 
 ## Bard (bards only)
 
 | Command | Args | Description |
 |---|---|---|
-| `/kamedleyquiet` | — | Toggle quiet-medley mode. |
+| `/kactl medley quiet` | `on\|off\|toggle` | MQ2Medley quiet mode (was `/kamedleyquiet`). |
 
 See **[[Bard]]** for medley details.
 
@@ -178,4 +180,4 @@ See **[[Bard]]** for medley details.
 
 | Command | Args | Description |
 |---|---|---|
-| `/katest` | `<debug_cmds\|toggle_cmds\|camp_cmds\|switchma\|charm_cmds\|switchtarget\|all>` | Run integration tests. |
+| `/kactl test` | `<debug_cmds\|toggle_cmds\|camp_cmds\|switchma\|charm_cmds\|switchtarget\|recent\|all>` | Run integration tests (was `/katest`); the run starts on the next main-loop pass. |

@@ -51,7 +51,7 @@ Characters return to camp after combat and pullers pull back to this spot. Use `
 This prints the current role, main assist, assist-at, heals/DPS/pet status, and camp. Open the in-game control panel with:
 
 ```
-/kaui
+/kactl ui on
 ```
 
 ## 5. Tune your spell/ability lists
@@ -67,7 +67,7 @@ Combat rotations, heals, buffs, and pulls are driven by your per-character confi
 | `/backoff` | Back off (`on`) / resume (`off`); no argument toggles |
 | `/peton on` `/peton off` | Enable/disable pet handling |
 | `/chaseme` | Tell the rest of the group to follow you |
-| `/kaui` | Open/close the control panel |
-| `/kastop` | Stop the script |
+| `/kactl ui toggle` | Open/close the control panel |
+| `/kactl stop` | Stop the script |
 
 Full list: **[[Slash Commands]]**.

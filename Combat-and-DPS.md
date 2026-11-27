@@ -63,11 +63,11 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 |---|---|
 | `/backoff` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
 | `/switchnow <id>` | Jump to a specific target. |
-| `/kaswitchtarget [id]` | Switch (or clear) the combat target. |
-| `/katargetmode` | Toggle Manual Target Swapping (hand-pick your target). |
+| `/kactl target <id>\|clear` | Switch (or clear) the combat target. |
+| `/kactl set ManualTargetMode on\|off\|toggle` | Manual Target Swapping (hand-pick your target). |
 | `/kisscast <spell> [id]` | One-off cast on demand. |
 
-**Auto-Acquire Targets** (`TargetSwitchingOn`) and **Manual Target Swapping** (`/katargetmode`) work together:
+**Auto-Acquire Targets** (`TargetSwitchingOn`) and **Manual Target Swapping** (`/kactl set ManualTargetMode`) work together:
 
 - **Manual Target Swapping on** — you hand-pick the target. The script DPSes whatever NPC you have selected and will not switch off it while it's alive, so you can freely click between live mobs mid-fight (e.g. to balance their HP). Re-targeting from DPS/mash/melee/add-checks all follow your pick.
 - **Auto-Acquire Targets on** — when your target dies, the MA automatically rolls to the next hostile (priority: named > alert-4 > closest). Mid-fight, if you target a different mob yourself, the MA takes it as its new fight target (picked up before its next mash abilities).

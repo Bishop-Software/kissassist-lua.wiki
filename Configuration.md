@@ -18,7 +18,7 @@ Every character has its own configuration. KissAssist Lua keeps the familiar `Ki
 
 You have three options:
 
-- **In-game UI** (easiest) — `/kaui` opens a control panel for most settings, including combat, heals, buffs, pet, and spell lists. Changes apply live. See **[[User Interface]]**.
+- **In-game UI** (easiest) — `/kactl ui on` opens a control panel for most settings, including combat, heals, buffs, pet, and spell lists. Changes apply live. See **[[User Interface]]**.
 - **Edit the migrated `.lua` file** under `<MacroQuest config dir>/kissassist-lua/`.
 - **Edit the original `.ini`** — delete/rename the migrated `.lua` (or restore the `.ini.bak`) to force a fresh migration on next start.
 
