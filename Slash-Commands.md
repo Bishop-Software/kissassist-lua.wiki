@@ -8,6 +8,7 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 |---|---|---|
 | `/kastop` | — | Stop KissAssist immediately. |
 | `/kapause` | `[on\|off]` | Pause all automation while the script keeps running: `on`/`1` pauses, `off`/`0` resumes, no argument toggles. Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Macros and plugins such as MQ2Boxr can read `${KissAssist.Paused}`. Also the **Pause** / **Unpause** button in the status area, and the `paused` **[[Command Line Arguments]]** start paused. |
+| `/kactl` | `<verb> [args]` | Script control: strict and quiet, for macros, plugins and scripts. See **`/kactl`** below. |
 | `/kaui` | `[mini]` | Open/close the control panel. `mini` toggles compact mode. |
 | `/kisscheck` | `[sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kisscheck Heals DPS`) to check just those. The same check runs at startup. |
 | `/kasettings` | — | Open the settings UI. |
@@ -39,12 +40,27 @@ All commands KissAssist registers while running. Arguments in `[brackets]` are o
 
 | Command | Args | Description |
 |---|---|---|
-| `/makecamphere` | — | Set camp at your current location, for you and every kissassist-lua character in your group (they all camp at your spot). The status row's **Camp Here** button. |
-| `/stayhere` | — | Set camp and lock down (alias of makecamphere). |
-| `/campoff` | `[group]` | Stop returning to camp, this character only; the camp spot is kept for `/campon`. With `group`: break camp for you and every kissassist-lua character in your group or raid (camp off, spot cleared). The status row's **Camp Off** / **Break Camp** buttons. |
-| `/campon` | — | Go back to the camp you had before `/campoff`, this character only (chase off). Does nothing if there's no camp. The status row's **Camp On** button. |
-| `/chaseme` | — | Tell the group to chase you. |
-| `/trackmedown` | `[name]` | Chase a specific player; no arg disables chase. |
+| `/makecamphere` | — | Set camp at your current location, for you and every kissassist-lua character in your group (they all camp at your spot). The status row's **Camp Here** button. `/kactl mode camp here group` |
+| `/stayhere` | — | The rest of the group stops where it is (no chasing, no camp return); you aren't changed, as in the `.mac`. The status row's **Stay Here** button. `/kactl mode manual others` |
+| `/chaseme` | — | The rest of the group chases you; you aren't changed. The status row's **Chase Me** button. `/kactl mode chase me others` |
+| `/trackmedown` | `[name]` | Chase a specific player; no arg disables chase. `/kactl mode chase <name>` |
+
+This character's camp on/off and breaking camp for the group are `/kactl mode` forms (below); the status row's **Camp Off** / **Camp On** / **Break Camp** buttons do the same.
+
+## `/kactl`
+
+`/kactl <verb> [args]` is the script-safe way to drive KissAssist: every value is explicit, nothing is sent to the group unless you say `group` or `others`, and it prints nothing unless it fails or you add `verbose`.
+
+| Command | Description |
+|---|---|
+| `/kactl mode manual [clear]` | No chasing, no returning to camp. The camp spot is kept (`clear` clears it). |
+| `/kactl mode camp [here\|resume]` | Return to camp, no chasing. `here` (the default) sets a new camp at your spot; `resume` goes back to the camp you had (nothing if there's none). |
+| `/kactl mode chase [<name>\|me]` | Chase `<name>` (no name: whoever you were chasing, else the main assist), no camp return. |
+| … `group` | Also every kissassist-lua character in your group or raid (`camp here group`: they all camp at your spot). |
+| … `others` | Only the rest of the group, not you (`manual others` is `/stayhere`, `chase me others` is `/chaseme`). |
+| … `verbose` | Print the new mode. |
+
+Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`.
 | `/setpullarc` | `<width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
 | `/setpullranking` | `on\|off\|1\|0` | Pull the zone's `:`-marked `MobsToPull` entries first. Puller roles only; per session (starts off). |
 

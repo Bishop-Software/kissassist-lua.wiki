@@ -8,15 +8,16 @@ A camp is the anchor point the group fights at and returns to.
 
 | Command | Action |
 |---|---|
-| `/makecamphere` | Set camp at your current spot, for you and every kissassist-lua character in your group (they all camp at your spot). |
-| `/stayhere` | Set camp and lock down. |
-| `/campoff` | Stop returning to camp, this character only. The camp spot is kept, so `/campon` can go back to it. |
-| `/campoff group` | Break camp for the group: camp off and the spot cleared on you and every kissassist-lua character in your group or raid. |
-| `/campon` | Go back to the camp you had before `/campoff` (this character only). Does nothing if there's no camp. |
+| `/makecamphere` | Set camp at your current spot, for you and every kissassist-lua character in your group (they all camp at your spot). Same as `/kactl mode camp here group`. |
+| `/stayhere` | The rest of the group stops where it is: no chasing, no returning to camp. You aren't changed (as in the `.mac`). Same as `/kactl mode manual others`. |
+| `/kactl mode manual` | Stop returning to camp (and chasing), this character only. The camp spot is kept, so `/kactl mode camp resume` can go back to it. |
+| `/kactl mode manual clear group` | Break camp for the group: camp off and the spot cleared on you and every kissassist-lua character in your group or raid. |
+| `/kactl mode camp resume` | Go back to the camp you had (this character only). Does nothing if there's no camp. Add `group` to send every character back to its own camp. |
 
 - **Camp radius** (how far you'll chase before returning) is set in the UI / `[General]`.
 - After combat, characters walk back to camp. Pullers pull mobs back to it.
-- A puller that turns its own camp off with `/campoff` keeps pulling around the old camp but no longer walks back to it. To stop pulling, use `/campoff group` (no camp means no pulls) or switch Pull off.
+- A puller that turns its own camp off (`/kactl mode manual`, or **Camp Off**) keeps pulling around the old camp but no longer walks back to it. To stop pulling, break camp (`/kactl mode manual clear group`; no camp means no pulls) or switch Pull off.
+- See **[[Slash Commands]]** → `/kactl` for every mode form.
 
 ## Chase
 
@@ -24,8 +25,8 @@ Instead of a fixed camp, the group can follow a player:
 
 | Command | Action |
 |---|---|
-| `/chaseme` | Tell the group to chase you. |
-| `/trackmedown [name]` | Chase a named player; no arg disables chase. |
+| `/chaseme` | The rest of the group chases you (and stops returning to camp). You aren't changed. Same as `/kactl mode chase me others`. |
+| `/trackmedown [name]` | Chase a named player; no arg disables chase. Same as `/kactl mode chase <name>`. |
 
 Chase settings in `[General]`:
 
@@ -33,7 +34,7 @@ Chase settings in `[General]`:
 - **`ChaseDistance`** — how close to stay to the chase target (default 25). Also on the Settings tab.
 - **`WhoToChase`** — who to follow. If empty, KissAssist chases the main assist, as the `.mac` does.
 
-Camp, stay and chase commands from `/makecamphere`, `/campoff group`, `/stayhere` and `/chaseme` are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
+Camp, stay and chase commands sent to the group (`/makecamphere`, `/stayhere`, `/chaseme` and the `group` / `others` forms of `/kactl mode`) are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
 
 ## Pulling
 

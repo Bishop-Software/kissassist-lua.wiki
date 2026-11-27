@@ -40,7 +40,7 @@ Move to where you want the group to fight and run:
 /makecamphere
 ```
 
-Characters return to camp after combat and pullers pull back to this spot. Use `/campoff` to stop returning to camp on one character (`/campon` goes back to it), or `/campoff group` to break camp for the whole group.
+Characters return to camp after combat and pullers pull back to this spot. Use `/kactl mode manual` to stop returning to camp on one character (`/kactl mode camp resume` goes back to it), or `/kactl mode manual clear group` to break camp for the whole group. The status row's camp buttons do the same.
 
 ## 4. Confirm settings
 
@@ -66,7 +66,7 @@ Combat rotations, heals, buffs, and pulls are driven by your per-character confi
 | `/burn` | Toggle burn mode (use all cooldowns) |
 | `/backoff` | Back off (`on`) / resume (`off`); no argument toggles |
 | `/peton on` `/peton off` | Enable/disable pet handling |
-| `/chaseme` | Tell the group to follow you |
+| `/chaseme` | Tell the rest of the group to follow you |
 | `/kaui` | Open/close the control panel |
 | `/kastop` | Stop the script |
 

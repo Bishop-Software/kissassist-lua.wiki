@@ -44,9 +44,10 @@ Always shown at the top:
 - **Spells → Spells:** Write Current Gems, Mem Spells.
 - **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** two toggles that follow this character's Return to Camp.
-  - **Group:** **Camp Here** (`/makecamphere`: the whole group camps at your spot); while camping it reads **Break Camp** (`/campoff group`: camp off and cleared for the whole group).
-  - **This character:** **Camp Off** (`/campoff`: stop returning to camp, keep the spot); while not camping it reads **Camp On** (`/campon`: go back to that camp), greyed out when there's no camp to go back to.
-  - Also **Chase Me** and **Stay Here**.
+  - **Group:** **Camp Here** (`/makecamphere`: the whole group camps at your spot); while camping it reads **Break Camp** (`/kactl mode manual clear group`: camp off and cleared for the whole group).
+  - **This character:** **Camp Off** (`/kactl mode manual`: stop returning to camp, keep the spot); while not camping it reads **Camp On** (`/kactl mode camp resume`: go back to that camp), greyed out when there's no camp to go back to.
+  - Also **Chase Me** (`/chaseme`: the rest of the group chases you) and **Stay Here** (`/stayhere`: the rest of the group stops where it is). Neither moves you.
+- **Config → Settings → Return to Camp:** on goes back to the camp you had (`/kactl mode camp resume`), off stops returning to camp and keeps the spot; greyed out when there's no camp.
 - **Burn Now** button — trigger the burn sequence.
 - **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
 - **Pause** button — `/kapause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kapause off`), and the combat state shows **PAUSED**.
