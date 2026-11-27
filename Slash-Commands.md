@@ -12,7 +12,7 @@ KissAssist has one command of its own, **`/kactl`**, plus the commands of `kissa
 - Nothing is sent to the group unless you say `group` or `others`, and nothing is saved unless you say `save`.
 - It prints nothing unless it fails or you add `verbose`.
 
-Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
+Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, `.Target` (the forced target's spawn ID, `0` when none), `.Hold` (`TRUE` while holding), and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
 
 ### Control
 
@@ -43,9 +43,10 @@ The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **
 
 | Command | Description |
 |---|---|
+| `/kactl hold on\|off\|toggle` | Stay put but keep fighting, e.g. while a script moves you. None of KissAssist's own movement: no return to camp (a walk back already under way stops), no chasing, no stick or closing on the mob, no repositioning, no pulling (a pull under way is dropped). Attacks, casts, heals and buffs carry on from where you stand; a spell with a cast time waits until you stop moving instead of stopping you. Turning it on drops KissAssist's stick; a nav or moveto is left alone (it may be the script's). Not saved; off at startup. The status panel shows **HOLD**. |
 | `/kactl backoff on\|off\|toggle [wait]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `off wait` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp unless `wait`. Also the **Back Off** / **Resume** button. |
 | `/kactl burn [<id>]` | Burn now on that spawn, the fight target, or your NPC target. Turns Burn on for the session first. Also the **Burn Now** button. Burn mode itself: `/kactl set BurnOn on\|off`. |
-| `/kactl target <id>\|clear` | Switch the combat target to that spawn now, or clear it. A bad ID changes nothing. |
+| `/kactl target <id>\|clear` | Forced target: fight that NPC (or an NPC's pet) until it dies or despawns, you clear it, you zone or you die. It replaces your own pick (or the main assist's target) and isn't switched away from. The main assist engages it wherever it is, moving to it first (melee: to melee range; casters: only for line of sight), unless you're holding. Other characters still wait for **AssistAt**. No walk back to camp while it's alive. `clear` goes back to normal target picking. A PC, corpse or merc is refused; a bad ID changes nothing. The status panel shows **Forced target**. |
 | `/kactl switch <id>` | Non-MA: switch to the target the main assist called. |
 | `/kactl ma <name> [role] [group]` | Change the main assist and your role: yourself → `[role]` (default `tank`), your pet → `pettank`, anyone else → back to your starting role, with your INI settings restored. `group` sends it to the group too. See **[[Roles]]**. |
 | `/kactl ignore <id>\|clear` | Ignore one spawn for this session (or clear that list). |

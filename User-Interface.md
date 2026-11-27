@@ -21,6 +21,7 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
+- **HOLD** while holding position (`/kactl hold`) and **Forced target:** name (ID) while a forced target is set (`/kactl target`); shown only when set.
 - A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight) **Back Off** / **Resume** (`/kactl backoff on|off`) and **Pause** / **Unpause** (`/kactl pause`).
 
 ## Tabs
@@ -31,7 +32,7 @@ Always shown at the top:
 | **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. **Rez Guild/Fellowship** rezzes guild and fellowship corpses out of combat. **XTarget Heals** (Off / Group + XTarget / XTarget only) and **XTarget Slots** set up healing people in Extended Target slots. |
 | **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
 | **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off, heal on med) and lists; merc settings. |
-| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait) and **Group Watch**. A status line shows **Pulling** or **Pulls held:** with each reason (Pull switched off, medding, waiting for a group member to med, main assist not found, Pull Pause rest or condition, respawn wait, no camp, the pull ability not ready (with the recast seconds left, or "is not memorized" when the spell isn't in a gem), ...). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/kactl list pull add` and `/kactl list ignore add`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |
+| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait) and **Group Watch**. A status line shows **Pulling** or **Pulls held:** with each reason (Pull switched off, holding position (`/kactl hold`), medding, waiting for a group member to med, main assist not found, Pull Pause rest or condition, respawn wait, no camp, the pull ability not ready (with the recast seconds left, or "is not memorized" when the spell isn't in a gem), ...). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/kactl list pull add` and `/kactl list ignore add`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |
 | **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. |
 | **Config** | Settings · Conditions · AFK Tools | General settings; the condition builder; AFK / GM-detection tools. |
 | **Bard** ‡ | OOC · Melee · Burn · GoM | Bard medley sets and per-set song lists. |

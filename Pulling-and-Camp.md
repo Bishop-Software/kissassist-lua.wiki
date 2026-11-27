@@ -19,6 +19,12 @@ A camp is the anchor point the group fights at and returns to.
 - A puller that turns its own camp off (`/kactl mode manual`, or **Camp Off**) keeps pulling around the old camp but no longer walks back to it. To stop pulling, break camp (`/kactl mode manual clear group`; no camp means no pulls) or switch Pull off.
 - See **[[Slash Commands]]** → `/kactl` for every mode form.
 
+### Hold position
+
+`/kactl hold on` keeps a character where it is without pausing it: no walking back to camp (a walk back already under way stops, which the `.mac` never did), no chasing, no closing on the mob, no pulling. It still fights, casts and heals from where it stands, and a spell with a cast time waits until you stop moving rather than stopping you. Meant for scripts that move a character themselves (e.g. a scripted walk in a mission). `/kactl hold off` lets it move again; camp and chase settings are unchanged. See **[[Slash Commands]]**.
+
+A forced target (`/kactl target <id>`) also keeps a character from walking back to camp until that mob is dead or cleared.
+
 ## Chase
 
 Instead of a fixed camp, the group can follow a player:
