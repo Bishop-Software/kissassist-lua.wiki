@@ -29,7 +29,7 @@ If no role is given, the default is **assist**.
 - **Tank-type roles** (`tank`, `pullertank`, `pettank`, `pullerpettank`) and the hunter roles (`hunter`, `hunterpettank`) are automatically their own **Main Assist** — you don't pass `ma`.
 - All other roles assist whoever you set with `ma <name>` (or a bare name). A character whose own name matches the MA also becomes the MA.
 
-Change the MA live with `/switchma <name>`; see **Switching the main assist** below.
+Change the MA live with `/kactl ma <name>`; see **Switching the main assist** below.
 
 ## Startup setup by role
 
@@ -48,17 +48,17 @@ For every role, `MezDebuffOnResist` is turned off with a message at startup if `
 
 ## Switching the main assist
 
-`/switchma <name> [role] [1]` changes the main assist and, as in the `.mac`, your role:
+`/kactl ma <name> [role] [group]` changes the main assist and, as in the `.mac`, your role:
 
 - **`<name>` is you** — you become the MA with `[role]` (default `tank`), set up as above.
 - **`<name>` is your pet** — you become the MA as `pettank`.
 - **anyone else** — they become the MA, and you go back to the role you started with.
 
-When the role changes, the settings the role setup touches (AssistAt, melee, DPS, buffs, heals, mez, debuffs, PetAssistAt, mounting, the leash) go back to your INI values first. So an `assist` made `tank` by `/switchma` and switched back assists at its own AssistAt again, not 100%. (The `.mac` keeps 100.) Your live ReturnToCamp and ChaseAssist are left as they are.
+When the role changes, the settings the role setup touches (AssistAt, melee, DPS, buffs, heals, mez, debuffs, PetAssistAt, mounting, the leash) go back to your INI values first. So an `assist` made `tank` by `/kactl ma` and switched back assists at its own AssistAt again, not 100%. (The `.mac` keeps 100.) Your live ReturnToCamp and ChaseAssist are left as they are.
 
-`/switchma` is sent to the rest of the group unless the 3rd argument is `1`. Each character that gets it does the same switch on its next pass. The new target is picked up on the next pass too, rather than straight away.
+`/kactl ma` is sent to the rest of the group only with `group` (the `.mac`'s `/switchma` is sent unless its 3rd argument is `1`). Each character that gets it does the same switch on its next pass. The new target is picked up on the next pass too, rather than straight away.
 
-**From the UI:** Combat > Melee shows the current main assist and your role. Pick the new MA (you, a group member, a merc or your pet), a role for them (`tank` by default, as with `/switchma`), leave **Broadcast** on to switch the whole group, and click **Switch MA**. It sends the same `/switchma` command.
+**From the UI:** Combat > Melee shows the current main assist and your role. Pick the new MA (you, a group member, a merc or your pet), a role for them (`tank` by default, as with `/kactl ma`), leave **Broadcast** on to switch the whole group, and click **Switch MA**. It sends the same `/kactl ma` command.
 
 ## Tank between fights
 
@@ -70,11 +70,11 @@ After each fight, a `tank` or `pullertank`:
 
 ## Offtank taking over
 
-An `offtank` becomes the tank (`/switchma <me> tank`) when mobs are in camp and the main assist is dead, or alive but more than 200 away.
+An `offtank` becomes the tank (`/kactl ma <me> tank group`) when mobs are in camp and the main assist is dead, or alive but more than 200 away.
 
 ## Puller roles & camp
 
-Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) need a camp before they pull. If you start one without a camp set, KissAssist reminds you to run `/makecamphere`. See **[[Pulling and Camp]]**.
+Puller roles (`puller`, `pullertank`, `pullerpettank`, `hunter`, `hunterpettank`) need a camp before they pull. If you start one without a camp set, KissAssist reminds you to run `/kactl mode camp here group`. See **[[Pulling and Camp]]**.
 
 ### Puller roles
 

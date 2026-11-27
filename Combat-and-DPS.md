@@ -8,7 +8,7 @@ How KissAssist engages, picks targets, and runs its damage rotation.
 - In **tank** roles, the character is its own MA — it acquires and taunts mobs directly.
 - **manual** role never auto-acquires; you pick the target and KissAssist runs its rotation on it.
 
-Set the MA at startup (`ma <name>`) or live with `/switchma`. See **[[Roles]]** and **[[Command-Line Arguments]]**.
+Set the MA at startup (`ma <name>`) or live with `/kactl ma`. See **[[Roles]]** and **[[Command-Line Arguments]]**.
 
 ## Melee positioning
 
@@ -51,7 +51,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 | `1` | On (each entry from its HP%) | Each entry fires once the mob is at or below that entry's HP threshold. A gem spell that's on the global spell cooldown is skipped for now, so AAs, discs and items further down the list can fire meanwhile. |
 | `2` | On, any HP (wait for spell cooldown) | Entries fire at any mob HP (the HP threshold is ignored), and the rotation waits out the global spell cooldown (up to 3 s) and then casts the gem spell, keeping strict priority order. `\|weave` entries still fire during the cooldown. |
 
-`/dpson 0|1|2` (or `/changevarint DPS DPSOn 2`) changes it and saves it; `/togglevariable DPSOn 2` changes it for the session only.
+`/dpson 0|1|2` (or `/kactl set DPSOn 2 save`) changes it and saves it; `/kactl set DPSOn 2` changes it for the session only.
 
 ## Aggro / taunting
 
@@ -61,11 +61,11 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 | Command | Use |
 |---|---|
-| `/backoff` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
-| `/switchnow <id>` | Jump to a specific target. |
+| `/kactl backoff on\|off\|toggle [wait]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on` backs off, `off` resumes, `toggle` flips it. `/kactl backoff off wait` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
+| `/kactl switch <id>` | Jump to a specific target. |
 | `/kactl target <id>\|clear` | Switch (or clear) the combat target. |
 | `/kactl set ManualTargetMode on\|off\|toggle` | Manual Target Swapping (hand-pick your target). |
-| `/kisscast <spell> [id]` | One-off cast on demand. |
+| `/kactl cast <spell> [<id>]` | One-off cast on demand. |
 
 **Auto-Acquire Targets** (`TargetSwitchingOn`) and **Manual Target Swapping** (`/kactl set ManualTargetMode`) work together:
 
@@ -75,7 +75,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 ## Burn
 
-`/burn` toggles burn mode; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. The UI exposes a **Burn Now** button. When a burn starts, "BURN ACTIVATED => Autobots Transform <=" is sent to your other characters over DanNet (or echoed locally without it).
+`/kactl set BurnOn on|off` turns burn mode on or off, and `/kactl burn` (or the **Burn Now** button) burns now, turning burn mode on for the session first; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. When a burn starts, "BURN ACTIVATED => Autobots Transform <=" is sent to your other characters over DanNet (or echoed locally without it).
 
 ## Related
 

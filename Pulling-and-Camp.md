@@ -8,8 +8,8 @@ A camp is the anchor point the group fights at and returns to.
 
 | Command | Action |
 |---|---|
-| `/makecamphere` | Set camp at your current spot, for you and every kissassist-lua character in your group (they all camp at your spot). Same as `/kactl mode camp here group`. |
-| `/stayhere` | The rest of the group stops where it is: no chasing, no returning to camp. You aren't changed (as in the `.mac`). Same as `/kactl mode manual others`. |
+| `/kactl mode camp here group` | Set camp at your current spot, for you and every kissassist-lua character in your group (they all camp at your spot). Was `/makecamphere`. |
+| `/kactl mode manual others` | The rest of the group stops where it is: no chasing, no returning to camp. You aren't changed (as in the `.mac`). Was `/stayhere`. |
 | `/kactl mode manual` | Stop returning to camp (and chasing), this character only. The camp spot is kept, so `/kactl mode camp resume` can go back to it. |
 | `/kactl mode manual clear group` | Break camp for the group: camp off and the spot cleared on you and every kissassist-lua character in your group or raid. |
 | `/kactl mode camp resume` | Go back to the camp you had (this character only). Does nothing if there's no camp. Add `group` to send every character back to its own camp. |
@@ -25,8 +25,8 @@ Instead of a fixed camp, the group can follow a player:
 
 | Command | Action |
 |---|---|
-| `/chaseme` | The rest of the group chases you (and stops returning to camp). You aren't changed. Same as `/kactl mode chase me others`. |
-| `/trackmedown [name]` | Chase a named player; no arg disables chase. Same as `/kactl mode chase <name>`. |
+| `/kactl mode chase me others` | The rest of the group chases you (and stops returning to camp). You aren't changed. Was `/chaseme`. |
+| `/kactl mode chase <name>` | Chase a named player (`/kactl mode manual` stops). Was `/trackmedown`. |
 
 Chase settings in `[General]`:
 
@@ -34,7 +34,7 @@ Chase settings in `[General]`:
 - **`ChaseDistance`** — how close to stay to the chase target (default 25). Also on the Settings tab.
 - **`WhoToChase`** — who to follow. If empty, KissAssist chases the main assist, as the `.mac` does.
 
-Camp, stay and chase commands sent to the group (`/makecamphere`, `/stayhere`, `/chaseme` and the `group` / `others` forms of `/kactl mode`) are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
+Camp, stay and chase commands sent to the group (the `group` / `others` forms of `/kactl mode`, and the `.mac`'s `/makecamphere`, `/stayhere`, `/chaseme`) are only obeyed when they come from a member of your own group or raid, so separate groups boxed on one machine don't move each other.
 
 ## Pulling
 
@@ -57,23 +57,23 @@ Configured under `[Pull]`:
 - **Solo puller with a merc tank** (automatic, no setting) — a `puller` grouped only with its merc, started with the merc as main assist, takes the EQ group Puller role at the start of each pull so the merc stays in camp, and drops it when the mob reaches you (within `MeleeDistance`) so the merc tanks it.
 - **`PullWait`** (Pull tab: **Pull Wait (s)**) — seconds to wait for respawns when nothing is left to pull (default `5`; `0` = keep looking). The puller sits to med during the wait if `MedOn` is set; heals, buffs and combat keep running, and a mob aggroing ends the wait early. The Pull tab counts down the wait. A pull is only started once the `PullWith` spell/AA/disc/item (or ranged attack) is ready.
 - **Low health** — a `puller`, `pullerpettank`, `hunter` or `hunterpettank` at or below 50% health stops pulling and prints "Medding to 100% health". With ReturnToCamp it goes back to camp first, then sits until its health reaches `MedStop` (needs `MedOn`). The Pull tab shows "medding (HP x% -> 100%)". A mob attacking ends it.
-- **Pull ranking** (`/setpullranking on`, Pull tab: **Pull Ranking**) — pull the zone's `MobsToPull` entries marked with `:` first (e.g. `MobsToPull=:a gnoll shaman,a gnoll pup`). A marked mob anywhere in `MaxRadius` is pulled before closer unmarked ones; the unmarked entries are pulled after them, or any mob if every entry is marked. Ranking is per session and always starts off, as in the `.mac`; with it off the `:` marks are ignored. It won't turn on if no entry is marked.
-- **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/setpullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
+- **Pull ranking** (`/kactl set PullRanking on`, Pull tab: **Pull Ranking**) — pull the zone's `MobsToPull` entries marked with `:` first (e.g. `MobsToPull=:a gnoll shaman,a gnoll pup`). A marked mob anywhere in `MaxRadius` is pulled before closer unmarked ones; the unmarked entries are pulled after them, or any mob if every entry is marked. Ranking is per session and always starts off, as in the `.mac`; with it off the `:` marks are ignored. It won't turn on if no entry is marked.
+- **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/kactl pullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
 
 | Command | Action |
 |---|---|
-| `/setpullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
-| `/setpullranking on\|off` | Pull `:`-marked `MobsToPull` entries first (also `1`/`0`). Puller roles only; not saved. |
-| `/addpull [mob]` | Add a mob to the zone pull list. |
-| `/addignore [mob]` | Add a mob to the zone ignore list. `/addignore <spawnID> 1` ignores one spawn for this session. |
+| `/kactl pullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
+| `/kactl set PullRanking on\|off` | Pull `:`-marked `MobsToPull` entries first. Puller roles only; not saved. |
+| `/kactl list pull add [mob]` | Add a mob to the zone pull list. |
+| `/kactl list ignore add [mob]` | Add a mob to the zone ignore list. `/kactl ignore <spawnID>` ignores one spawn for this session. |
 | `/kactl list burn add [mob]` | Mark a mob for burn on pull. |
-| `/zoneinfo` | Show the current zone's pull/ignore/burn lists. |
+| `/kactl info zone` | Show the current zone's pull/ignore/burn lists. |
 
 ### Map circles
 
-With the **MQ2Map** plugin loaded, a puller draws its radii on the map the first time it is in camp: **PullRadius** and **SpellRadius** show `MaxRadius` (the search area), **CampRadius** the camp radius, and **CastRadius** (which moves with you) the pull range. `/makecamphere` redraws them around the new camp. MQ2Map saves these filters, so to hide one set it to 0, e.g. `/mapfilter PullRadius 0`.
+With the **MQ2Map** plugin loaded, a puller draws its radii on the map the first time it is in camp: **PullRadius** and **SpellRadius** show `MaxRadius` (the search area), **CampRadius** the camp radius, and **CastRadius** (which moves with you) the pull range. `/kactl mode camp here group` redraws them around the new camp. MQ2Map saves these filters, so to hide one set it to 0, e.g. `/mapfilter PullRadius 0`.
 
-With a pull arc set (`PullArcWidth` above 0), a puller also marks the arc's two edges on the map: a dotted line of four small orange markers from the camp out to `MaxRadius` along each edge, the outer ones labelled **Pull arc L** and **Pull arc R**. With the PullRadius circle they outline the area mobs are pulled from. They're redrawn when you re-aim the arc (`/setpullarc`, **Aim Here**, the Arc Width setting) or set a new camp, and removed when the arc is turned off or KissAssist stops. Only these markers are removed; other `/maploc` markers are left alone.
+With a pull arc set (`PullArcWidth` above 0), a puller also marks the arc's two edges on the map: a dotted line of four small orange markers from the camp out to `MaxRadius` along each edge, the outer ones labelled **Pull arc L** and **Pull arc R**. With the PullRadius circle they outline the area mobs are pulled from. They're redrawn when you re-aim the arc (`/kactl pullarc`, **Aim Here**, the Arc Width setting) or set a new camp, and removed when the arc is turned off or KissAssist stops. Only these markers are removed; other `/maploc` markers are left alone.
 
 ### No-pull areas
 

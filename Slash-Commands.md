@@ -2,56 +2,30 @@
 
 All commands KissAssist registers while running. Arguments in `[brackets]` are optional.
 
-## Control
-
-| Command | Args | Description |
-|---|---|---|
-| `/kactl stop` | — | Stop KissAssist immediately (was `/kastop`). |
-| `/kactl pause` | `on\|off\|toggle` |off]` | Pause all automation while the script keeps running: `on` pauses, `off` resumes, `toggle` flips it (was `/kapause`). Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Macros and plugins such as MQ2Boxr can read `${KissAssist.Paused}`. Also the **Pause** / **Unpause** button in the status area, and the `paused` **[[Command Line Arguments]]** start paused. |
-| `/kactl` | `<verb> [args]` | Script control: strict and quiet, for macros, plugins and scripts. See **`/kactl`** below. |
-| `/kactl ui` | `on\|off\|toggle` / `mini on\|off\|toggle` | Show or hide the control panel; `mini` switches compact mode (was `/kaui [mini]`). |
-| `/kisscheck` | `[sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kisscheck Heals DPS`) to check just those. The same check runs at startup. |
-| `/kasettings` | — | Open the settings UI. |
-| `/iniwrite` | — | Save current runtime state to the config file. |
-
-## Debug & info
-
-| Command | Args | Description |
-|---|---|---|
-| `/debug` | `[all\|bard\|buffs\|cast\|chainp\|charm\|combat\|comms\|debuff\|heals\|merc\|mez\|move\|pet\|pull\|rk] [on\|off] [log]` | Toggle debug output for a subsystem; `all` toggles everything. |
-| `/parse` | `<TLO>` | Print one MQ TLO's value; give it without `${}`, e.g. `/parse Me.PctMana`. Doesn't evaluate comparisons or KissAssist variables. |
-| `/zoneinfo` | — | Show this zone's pull, ignore, and burn lists. |
-| `/aggroinfo` | — | Show XTarget, main assist, and group targeting info. |
-
-## Combat
-
-| Command | Args | Description |
-|---|---|---|
-| `/burn` | `[on\|off] [doburn\|<targetID>]` | Toggle burn mode, or trigger a burn on a target. |
-| `/backoff` | `[on\|off] [1]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `on`/`1` backs off, `off`/`0` resumes, no argument toggles. `/backoff off 1` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp. Also the **Back Off** / **Resume** button in the status area. |
-| `/switchnow` | `<targetID>` | Switch to a specific target (non-MA). |
-| `/kactl target` | `<targetID>\|clear` | Switch the combat target to that spawn now, or clear it (was `/kaswitchtarget`). A bad ID changes nothing. |
-| `/kactl set ManualTargetMode` | `on\|off\|toggle [save]` | Manual Target Swapping (hand-pick your target); was `/katargetmode`. |
-| `/switchma` | `<name> [role] [1]` | Change the main assist and your role: yourself → `[role]` (default `tank`), your pet → `pettank`, anyone else → back to your starting role, with your INI settings restored. Sent to the group unless the 3rd arg is `1`. See **[[Roles]]**. |
-| `/kisscast` | `<spell> [targetID] [forceInterrupt]` | Cast a spell by name on a target. |
-| `/kactl set CastingInterruptOn` | `on\|off\|toggle [save]` | Interrupt casting on (62, all) or off; was `/kainterrupton`. |
-
-## Camp & movement
-
-| Command | Args | Description |
-|---|---|---|
-| `/makecamphere` | — | Set camp at your current location, for you and every kissassist-lua character in your group (they all camp at your spot). The status row's **Camp Here** button. `/kactl mode camp here group` |
-| `/stayhere` | — | The rest of the group stops where it is (no chasing, no camp return); you aren't changed, as in the `.mac`. The status row's **Stay Here** button. `/kactl mode manual others` |
-| `/chaseme` | — | The rest of the group chases you; you aren't changed. The status row's **Chase Me** button. `/kactl mode chase me others` |
-| `/trackmedown` | `[name]` | Chase a specific player; no arg disables chase. `/kactl mode chase <name>` |
-
-This character's camp on/off and breaking camp for the group are `/kactl mode` forms (below); the status row's **Camp Off** / **Camp On** / **Break Camp** buttons do the same.
+KissAssist has one command of its own, **`/kactl`**, plus the commands of `kissassist.mac`, which still work but are **deprecated**: the first time you use one in a session it prints a line naming its `/kactl` form. Turn those notices off with **Deprecated Command Notices** on the Settings tab (`[General] LegacyCmdNotice=0`), e.g. on boxes MQ2Boxr drives. See **[Deprecated](#deprecated-kissassistmac-compatibility)** for the full list.
 
 ## `/kactl`
 
-`/kactl <verb> [args]` is the script-safe way to drive KissAssist: every value is explicit, nothing is sent to the group unless you say `group` or `others`, and it prints nothing unless it fails or you add `verbose`.
+`/kactl <verb> [args]` is the script-safe way to drive KissAssist:
 
-Every `on|off` setting also takes `toggle`; a command with no value is rejected rather than guessed. The verbs are `mode` (below), `set`, `pause`, `stop`, `ui`, `target`, `charm`, `medley`, `list` and `test` — see their rows in the tables on this page. `/kactl set <name> <value>|toggle [save]` takes any setting name `/togglevariable` knows; `save` writes it to the config.
+- Every value is explicit: `on`, `off`, or `toggle` (flips it). A command with no value is rejected rather than guessed.
+- Nothing is sent to the group unless you say `group` or `others`, and nothing is saved unless you say `save`.
+- It prints nothing unless it fails or you add `verbose`.
+
+Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
+
+### Control
+
+| Command | Description |
+|---|---|
+| `/kactl pause on\|off\|toggle` | Pause all automation while the script keeps running. Pausing stops what's in progress (attack, MQ2Melee, stick, nav, moveto, the pet, the bard medley) and resets combat; while paused nothing fights, heals, buffs, pulls or moves, but commands, events and the window keep working. Pausing twice does nothing the second time. `HealWhilePaused`, `MoveWhilePaused` and `WarnAggroWhilePaused` in **[[Configuration Reference]]** keep parts running. Also the **Pause** / **Unpause** button, and the `paused` **[[Command Line Arguments]]** start paused. |
+| `/kactl stop` | Stop KissAssist. |
+| `/kactl ui on\|off\|toggle` | Show or hide the control panel. |
+| `/kactl ui mini on\|off\|toggle` | Compact (mini) window. |
+| `/kactl set <name> <value>\|toggle [save]` | Set any setting, by the `.mac`'s name or the INI key (e.g. `MeleeOn`, `AssistAt`, `ManualTargetMode`, `MountOn`, `CastingInterruptOn`, `PullRanking`); `save` writes it to your config. Side effects match the `.mac` (e.g. `TargetSwitchingOn` only stays on for the main assist). |
+| `/kactl ini write` | Save the config now. |
+
+### Camp & movement
 
 | Command | Description |
 |---|---|
@@ -59,47 +33,111 @@ Every `on|off` setting also takes `toggle`; a command with no value is rejected 
 | `/kactl mode camp [here\|resume]` | Return to camp, no chasing. `here` (the default) sets a new camp at your spot; `resume` goes back to the camp you had (nothing if there's none). |
 | `/kactl mode chase [<name>\|me]` | Chase `<name>` (no name: whoever you were chasing, else the main assist), no camp return. |
 | … `group` | Also every kissassist-lua character in your group or raid (`camp here group`: they all camp at your spot). |
-| … `others` | Only the rest of the group, not you (`manual others` is `/stayhere`, `chase me others` is `/chaseme`). |
-| … `verbose` | Print the new mode. |
+| … `others` | Only the rest of the group, not you (`manual others`: they stop where they are; `chase me others`: they chase you). |
+| `/kactl pullarc <width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
+| `/kactl campfire` | Place a fellowship campfire here through the Fellowship window (moves back to camp first with `ReturnToCamp`; kit `CampfireOn`, or 1 if off). See **[[AFK Tools]]**. |
 
-Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
-| `/setpullarc` | `<width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
-| `/setpullranking` | `on\|off\|1\|0` | Pull the zone's `:`-marked `MobsToPull` entries first. Puller roles only; per session (starts off). |
+The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **Camp On**, **Chase Me**, **Stay Here**) run these.
 
-## Pull list management
+### Combat
 
-| Command | Args | Description |
-|---|---|---|
-| `/addpull` | `[mobname]` | Add a mob to the zone pull list. |
-| `/addignore` | `[mobname]` or `<id> 1` | Add a mob to the zone ignore list (by name, or your target if none given). `/addignore <spawnID> 1` instead ignores just that one spawn for this session. |
-| `/kactl list burn add` | `[mobname]` | Add a mob (or your target) to the zone burn list (was `/addburn`). |
-| `/addimmune` | — | Add current NPC target to the mez-immune list. |
+| Command | Description |
+|---|---|
+| `/kactl backoff on\|off\|toggle [wait]` | Back off: stop fighting (attack, MQ2Melee and stick off, combat reset) until resumed. `off wait` (main assist) gives you 3 seconds to target a new mob, which becomes the fight target. With ReturnToCamp, heads back to camp unless `wait`. Also the **Back Off** / **Resume** button. |
+| `/kactl burn [<id>]` | Burn now on that spawn, the fight target, or your NPC target. Turns Burn on for the session first. Also the **Burn Now** button. Burn mode itself: `/kactl set BurnOn on\|off`. |
+| `/kactl target <id>\|clear` | Switch the combat target to that spawn now, or clear it. A bad ID changes nothing. |
+| `/kactl switch <id>` | Non-MA: switch to the target the main assist called. |
+| `/kactl ma <name> [role] [group]` | Change the main assist and your role: yourself → `[role]` (default `tank`), your pet → `pettank`, anyone else → back to your starting role, with your INI settings restored. `group` sends it to the group too. See **[[Roles]]**. |
+| `/kactl ignore <id>\|clear` | Ignore one spawn for this session (or clear that list). |
+| `/kactl cast <spell> [<id>]` | Cast a spell by name on a target. |
 
-## Pet & mount
+### Lists
 
-| Command | Args | Description |
-|---|---|---|
-| `/kactl set MountOn` | `on\|off [save]` | Enable/disable the mount system (was `/mounton` / `/mountoff`). |
+| Command | Description |
+|---|---|
+| `/kactl list pull add [mob]` | Add a mob (or your target) to the zone pull list. |
+| `/kactl list ignore add [mob]` | Add a mob (or your target) to the zone ignore list. |
+| `/kactl list burn add [mob]` | Add a mob (or your target) to the zone burn list. |
+| `/kactl list mezimmune add` | Add your NPC target to the mez-immune list. |
+| `/kactl list charmimmune add` | Add your NPC target to the charm-immune list. |
+| `/kactl list friend add` | Add your PC target to the Posse list. |
+| `/kactl list toobuff add\|remove [<id>]`, `clear`, `reset` | The session's "too-buff" list of out-of-group characters to also buff (target or spawn ID); `reset` drops names no longer in the zone. |
 
-Pets are switched on and off with the `/peton on` / `/peton off` alias (see [Aliases](#aliases)) or the **Pet** checkbox on the Pet tab.
+### Buffs & spells
 
-## Buffs & utility
+| Command | Description |
+|---|---|
+| `/kactl buff now` | Run a buff pass now (not during a fight). Also the **Buff Now** button. |
+| `/kactl spells write` | Save the currently memorized gems to your config. |
+| `/kactl spells mem [set]` | Memorize the spells from your config (or a named set) into the gems. |
 
-| Command | Args | Description |
-|---|---|---|
-| `/buffgroup` | — | Force an immediate buff check. |
-| `/campfire` | — | Place a fellowship campfire here through the Fellowship window (moves back to camp first with `ReturnToCamp`; kit `CampfireOn`, or 1 if off). See **[[AFK Tools]]**. |
-| `/tbmanager` | `add\|remove [id]`, `reset`, `clear` | Manage the session's "too-buff" list of out-of-group characters (target or spawn ID). |
-| `/addfriend` | — | Add current PC target to the Posse list. |
-| `/mycmd` | `[args]` | Run your custom command (`[General] MyCmd`). |
-| `/togglevariable` | `<Name> [on\|off\|value] [who]` | Set a setting for this session, using the `.mac`'s names (e.g. `MeleeOn`, `ChaseAssist`, `ReturnToCamp`, `PetOn`). `on`/`1` turns it on; `off`/`0` **or no value** turns it off, as in the `.mac`; a number is used as is. Side effects match the `.mac`: `ChaseAssist on [who]` stops returning to camp (and chases `who` if given); `ReturnToCamp on` sets a new camp where you stand; `TargetSwitchingOn` only stays on for the main assist. `/togglevariable waithere` stops chasing and returning to camp. Not saved. |
-| `/changevarint` | `<Section> <Name> <value>` | Set a setting **and save it** to your config, e.g. `/changevarint Melee AssistAt 90`. `/changevarint <Name> <value>` sets it without saving. Group Watch takes `GroupWatchOn 1|20` (mode and percent), `GroupWatchPct 30` or `GroupWatchCheck cond3` / `FALSE`. |
+### Charm (charm classes)
+
+| Command | Description |
+|---|---|
+| `/kactl charm on\|off\|toggle [save]` | The charm system. |
+| `/kactl charm keep on\|off\|toggle [save]` | Charm-keep mode: re-charm when it breaks. |
+| `/kactl charm set` | Record the current pet as the tracked charmed pet. |
+| `/kactl charm reset` | Clear the recorded charmed pet. |
+
+### Bard (bards only)
+
+| Command | Description |
+|---|---|
+| `/kactl medley quiet on\|off\|toggle` | MQ2Medley quiet mode. See **[[Bard]]**. |
+
+### Info & debug
+
+| Command | Description |
+|---|---|
+| `/kactl check [sections]` | Print the current config (role, MA, heals, DPS, pet, camp, …), then check the INI for spell, AA, disc, item and skill names this character can't use, as the `.mac` does. Checks `Buffs`, `DPS`, `Burn`, `Heals`, `AE`, `Cures`, `Pet`, `PetBuffs`, `GoM`, `Mez`, `Aggro` and `Pull` (PullWith); name some (e.g. `/kactl check Heals DPS`) to check just those. The same check runs at startup. |
+| `/kactl info zone` | Show this zone's pull, ignore, and burn lists. |
+| `/kactl info aggro` | Show XTarget, main assist, and group targeting info. |
+| `/kactl debug <area>\|all on\|off\|toggle [log]` | Debug output for a subsystem (`bard`, `buffs`, `cast`, `chainp`, `charm`, `combat`, `comms`, `debuff`, `heals`, `merc`, `mez`, `move`, `pet`, `pull`, `rk`) or `all`; `log` also toggles logging to a file. |
+| `/kactl parse <TLO>` | Print one MQ TLO's value; give it without `${}`, e.g. `/kactl parse Me.PctMana`. Doesn't evaluate comparisons or KissAssist variables. |
+| `/kactl mycmd [command]` | Run your custom command (`[General] MyCmd`), or the one given. |
+| `/kactl test <suite>\|all` | Developers: run the integration tests (`debug_cmds`, `toggle_cmds`, `camp_cmds`, `switchma`, `charm_cmds`, `switchtarget`, `recent`); the run starts on the next main-loop pass. |
+
+Pets are switched on and off with `/kactl set PetOn on|off` (or the `/peton on` / `/peton off` alias) or the **Pet** checkbox on the Pet tab.
+
+## Deprecated (kissassist.mac compatibility)
+
+These are `kissassist.mac`'s own commands. They work as they do in the `.mac` — mixed groups, MQ2Boxr and the `.mac`'s aliases rely on them — but each prints a one-line notice the first time it's used in a session.
+
+| Command | Use instead |
+|---|---|
+| `/togglevariable <Name> [on\|off\|value] [who]` | `/kactl set <Name> <value>` (camp and chase: `/kactl mode`). As in the `.mac`, **no value turns it off**, and it isn't saved; `/togglevariable waithere` stops chasing and returning to camp. |
+| `/changevarint <Section> <Name> <value>` | `/kactl set <Name> <value> save`. `/changevarint <Name> <value>` sets without saving. Group Watch takes `GroupWatchOn 1|20` (mode and percent), `GroupWatchPct 30` or `GroupWatchCheck cond3` / `FALSE`. |
+| `/makecamphere` | `/kactl mode camp here group` |
+| `/stayhere` | `/kactl mode manual others` |
+| `/chaseme` | `/kactl mode chase me others` |
+| `/trackmedown [name]` | `/kactl mode chase <name>` (no name: `/kactl mode manual`) |
+| `/setpullarc <width> [dir]` | `/kactl pullarc <width> [dir]` |
+| `/setpullranking on\|off` | `/kactl set PullRanking on\|off` (puller roles; per session) |
+| `/campfire` | `/kactl campfire` |
+| `/burn [on\|off] [doburn\|<id>]` | `/kactl burn [<id>]`; burn mode: `/kactl set BurnOn on\|off` |
+| `/backoff [on\|off] [1]` | `/kactl backoff on\|off\|toggle [wait]` (no argument toggles in the `.mac` form) |
+| `/switchnow <id>` | `/kactl switch <id>` |
+| `/switchma <name> [role] [1]` | `/kactl ma <name> [role] [group]` (the `.mac` form tells the group unless the 3rd arg is `1`) |
+| `/kisscast <spell> [id]` | `/kactl cast <spell> [<id>]` |
+| `/addpull [mob]`, `/addignore [mob]`, `/addimmune`, `/addfriend` | `/kactl list pull\|ignore add [mob]`, `/kactl list mezimmune add`, `/kactl list friend add` |
+| `/addignore <id> 1` | `/kactl ignore <id>` |
+| `/tbmanager add\|remove [id]`, `reset`, `clear` | `/kactl list toobuff ...` |
+| `/buffgroup` | `/kactl buff now` |
+| `/memmyspells [set]`, `/writespells` | `/kactl spells mem [set]`, `/kactl spells write` |
+| `/iniwrite` | `/kactl ini write` |
+| `/kasettings` | `/kactl ui on` |
+| `/kisscheck [sections]` | `/kactl check [sections]` |
+| `/zoneinfo`, `/aggroinfo` | `/kactl info zone`, `/kactl info aggro` |
+| `/debug [area] [on\|off] [log]` | `/kactl debug <area>\|all on\|off\|toggle [log]` |
+| `/parse <TLO>` | `/kactl parse <TLO>` |
+| `/mycmd [args]` | `/kactl mycmd [command]` |
 
 ## Aliases
 
 At startup KissAssist creates the same `/alias` shortcuts as `kissassist.mac`, so they work on a fresh install too. Aliases are stored in `MacroQuest.ini` (`[Aliases]`) for the whole install, and they stay after KissAssist stops, as with the `.mac`. Only missing aliases, or ones whose text differs from the `.mac`'s, are written. Startup also removes the `.mac`'s old aliases (`/debug`, `/debugbuffs`, `/debugcombat`, `/debugcast`, `/debugchainpull`, `/debugheal`, `/debugmez`, `/debugmove`, `/debugpull`, `/debugrk`, `/dpsspam`), plus the `.mac`'s KissTell task-helper aliases (`/ktdoor`, `/kthail`, `/ktinvite`, `/ktsay`, `/kttarget`), which the Lua port doesn't support. Other aliases you've made are left alone.
 
-Whatever you type after an alias is added to the end of the command, so `/assistat 95` runs `/changevarint Melee AssistAt 95`. Aliases that go through `/togglevariable` follow its rules: `on`/`1` turns the setting on, while `off`/`0` **or no value** turns it off. They are not saved. Aliases that go through `/changevarint <Section> <Name>` save to your config.
+Whatever you type after an alias is added to the end of the command, so `/assistat 95` runs `/changevarint Melee AssistAt 95`. Aliases that go through `/togglevariable` follow its rules: `on`/`1` turns the setting on, while `off`/`0` **or no value** turns it off. They are not saved. Aliases that go through `/changevarint <Section> <Name>` save to your config. Since `/togglevariable` and `/changevarint` are deprecated, the first use of an alias in a session prints a notice naming the `/kactl` form for that setting (e.g. `/camphere` → `/kactl mode camp here`); see **Deprecated** below.
 
 > **`/peton` and `/autofireon` with no value turn the setting OFF.** Use `/peton on` / `/peton off` and `/autofireon on` / `/autofireon off`. `/petoff` no longer exists. The **Pet** and **AutoFire** checkboxes switch these on and off and save them.
 
@@ -150,34 +188,3 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 | `/targetswitch` | `/togglevariable TargetSwitchingOn` | MA only |
 | `/trackme` | `/trackmedown` | |
 | `/waithere` | `/togglevariable waithere` | Stop chasing and returning to camp |
-
-## Spells
-
-| Command | Args | Description |
-|---|---|---|
-| `/memmyspells` | `[set]` | Memorize spells from config into gem slots. |
-| `/writespells` | — | Save currently memorized gems to config. |
-
-## Charm (charm classes)
-
-| Command | Args | Description |
-|---|---|---|
-| `/kactl charm` | `on\|off\|toggle [save]` | The charm system (was `/charmon`). |
-| `/kactl charm keep` | `on\|off\|toggle [save]` | Charm-keep mode: re-charm when it breaks (was `/charmkeep`). |
-| `/kactl charm set` | — | Record the current pet as the tracked charmed pet (was `/setcharmed`). |
-| `/kactl charm reset` | — | Clear the recorded charmed pet (was `/resetcharmed`). |
-| `/kactl list charmimmune add` | — | Add the current NPC target to the charm-immune list (was `/addcimmune`). |
-
-## Bard (bards only)
-
-| Command | Args | Description |
-|---|---|---|
-| `/kactl medley quiet` | `on\|off\|toggle` | MQ2Medley quiet mode (was `/kamedleyquiet`). |
-
-See **[[Bard]]** for medley details.
-
-## Testing (developers)
-
-| Command | Args | Description |
-|---|---|---|
-| `/kactl test` | `<debug_cmds\|toggle_cmds\|camp_cmds\|switchma\|charm_cmds\|switchtarget\|recent\|all>` | Run integration tests (was `/katest`); the run starts on the next main-loop pass. |

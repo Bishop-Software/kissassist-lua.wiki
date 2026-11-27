@@ -22,7 +22,7 @@ You have three options:
 - **Edit the migrated `.lua` file** under `<MacroQuest config dir>/kissassist-lua/`.
 - **Edit the original `.ini`** — delete/rename the migrated `.lua` (or restore the `.ini.bak`) to force a fresh migration on next start.
 
-Use `/iniwrite` to save current runtime state back to the config file.
+Use `/kactl ini write` to save current runtime state back to the config file.
 
 ## What's configurable
 
@@ -35,8 +35,8 @@ Settings are grouped into sections such as `[General]`, `[Melee]`, `[DPS]`, `[He
 
 KissAssist can memorize a spell loadout from your config:
 
-- `/memmyspells [set]` — memorize the spells defined in your config into gem slots.
-- `/writespells` — save your currently memorized gems back to the config.
+- `/kactl spells mem [set]` — memorize the spells defined in your config into gem slots.
+- `/kactl spells write` — save your currently memorized gems back to the config.
 
 Misc-gem slots (configured under `[Spells]`) let KissAssist temporarily swap a gem for a situational spell and restore it afterward.
 

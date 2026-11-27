@@ -60,7 +60,7 @@ As in the `.mac`, a condition can read these KissAssist variables. They aren't M
 
 | Variable | Value |
 |---|---|
-| `${BurnOn}` | `1` while burns are enabled (`/burn on`), `0` after `/burn off` |
+| `${BurnOn}` | `1` while burns are enabled (`/kactl set BurnOn on`), `0` after `/kactl set BurnOn off` |
 | `${BurnActive}` | `1` while a burn is running |
 | `${CombatStart}` | `1` once combat has started |
 | `${DPSPaused}` | `1` while DPS is paused |
@@ -101,10 +101,10 @@ If an expression can't be evaluated (usually a typo or a missing `${`), it is tr
 
 ## Tips
 
-- Check one TLO at a time with KissAssist's `/parse` — give it the TLO without `${}`, e.g. `/parse Me.PctMana` or `/parse Target.Slowed` — or several with MQ's `/echo ${Me.PctMana} ${Target.Slowed}`. A `NULL` usually means a member name is wrong. Neither evaluates comparisons, `${Cond[N]}` or KissAssist variables; those only resolve when KissAssist evaluates the condition.
+- Check one TLO at a time with KissAssist's `/kactl parse` — give it the TLO without `${}`, e.g. `/kactl parse Me.PctMana` or `/kactl parse Target.Slowed` — or several with MQ's `/echo ${Me.PctMana} ${Target.Slowed}`. A `NULL` usually means a member name is wrong. Neither evaluates comparisons, `${Cond[N]}` or KissAssist variables; those only resolve when KissAssist evaluates the condition.
 - Watch chat for the `Condition could not be evaluated` warning after editing a condition.
 - Keep conditions cheap; they're checked frequently during combat.
 
 ## Related
 
-- **[[Slot Entry Formats]]** · **[[Configuration Reference]]** · **[[User Interface]]** · **[[Slash Commands]]** (`/parse`)
+- **[[Slot Entry Formats]]** · **[[Configuration Reference]]** · **[[User Interface]]** · **[[Slash Commands]]** (`/kactl parse`)

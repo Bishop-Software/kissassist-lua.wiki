@@ -73,7 +73,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`PullPause`** (Pull tab: **Pull Pause**) — `X|Y`: pull for X minutes, then stop pulling for Y minutes (sitting to med if `MedOn`); the X-minute count restarts if nothing is pulled for Y minutes. Add `|condN` (e.g. `30|2|cond5`, or `0|0|cond5` for the condition alone) to hold pulls while condition N is true. `0` turns it off. The default is `30|2`, as in the `.mac`. The Pull tab counts down a rest.
 - **`PullWait`** (Pull tab: **Pull Wait (s)**) — seconds to wait for respawns when nothing is left to pull (default `5`; `0` = keep looking). Heals, buffs and combat keep running during the wait, and a mob aggroing ends it early. The Pull tab counts down the wait.
 - **`PullRoleToggle`** (Pull tab: **Group Puller Role**, pullerpettank only) — `1`: while you lead the group and have a merc in it, take the EQ group Puller role for a pull of a mob outside camp, and drop it again back in camp. If you aren't the group leader at startup, a warning is printed and the option is turned off.
-- **`GroupWatchOn`** (`[General]`, Pull tab: **Group Watch** / **Group Watch %**) — hold pulls while a group member is low: `1` watches everyone (mana, or endurance for BER/MNK/ROG/WAR; BST/PAL/RNG/SHD on both), `2` only clerics, druids and shamans, `0` off (default). Add the trigger percent as `1|20` (default `20`). A member at or below it holds pulls until they're back to 90%; you sit to med meanwhile, and puller roles tell the group. Non-tank roles also pause (only fighting) while the main assist can't be found in the camp zone. While chain pulling, a dead group member holds pulls too. Change it live with `/changevarint General GroupWatchOn 1|30`.
+- **`GroupWatchOn`** (`[General]`, Pull tab: **Group Watch** / **Group Watch %**) — hold pulls while a group member is low: `1` watches everyone (mana, or endurance for BER/MNK/ROG/WAR; BST/PAL/RNG/SHD on both), `2` only clerics, druids and shamans, `0` off (default). Add the trigger percent as `1|20` (default `20`). A member at or below it holds pulls until they're back to 90%; you sit to med meanwhile, and puller roles tell the group. Non-tank roles also pause (only fighting) while the main assist can't be found in the camp zone. While chain pulling, a dead group member holds pulls too. Change it live with `/kactl set GroupWatchOn 1|30 save`.
 - **`GroupWatchCheck`** (`[General]`, Pull tab: **Group Watch Cond**) — `condN` also holds pulls while condition N is true (needs Conditions on); `FALSE` = off (default). The hold lets go when a mob is on you and `MedCombat` is off.
 - **`PullLocsOn`** (`[PullAdvanced]`, Pull tab: **No-Pull Areas**) — `1` skips mobs inside this zone's no-pull areas: `PullLocs1`–`5` in the zone section of `KissAssist_Info.ini`, each `Y,X|Range`. Edit them in the Pull tab's **No-Pull Areas** section. See **[[Pulling and Camp]]**.
 
@@ -84,7 +84,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - `[KConditions]` holds named TLO expressions (`Cond1`, `Cond2`, …). Reference one from any list entry with `|condN`. See **[[Conditions]]**.
 
 ### Startup commands and window title
-- **`[StartupCommands]`** — commands run once when KissAssist starts, in order, half a second apart. They run after KissAssist's own commands are registered, so lines like `/burn off` or `/togglevariable MeleeOn 0` work. `CommandSize` is how many lines to read. Empty and `null` lines are skipped. Section and keys are the same as the `.mac`'s, and a `.mac` INI's section is brought across when it's migrated (characters already migrated get it copied in once from the INI or its `.ini.bak`).
+- **`[StartupCommands]`** — commands run once when KissAssist starts, in order, half a second apart. They run after KissAssist's own commands are registered, so lines like `/kactl set BurnOn off` or `/kactl set MeleeOn off` work. `CommandSize` is how many lines to read. Empty and `null` lines are skipped. Section and keys are the same as the `.mac`'s, and a `.mac` INI's section is brought across when it's migrated (characters already migrated get it copied in once from the INI or its `.ini.bak`).
   ```ini
   [StartupCommands]
   CommandSize=3
@@ -100,7 +100,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 ### Rez accept, invites, trades
 - **`RezAcceptOn`** (`[General]`, default `1|90`) — at startup KissAssist sets up MQ2Rez to accept rezzes cast on you, as the `.mac` does. `1|90` turns accepting on, turns rez looting off, and only accepts rezzes of 90% or more. `1` alone accepts without changing the percent. `0` turns accepting off. These are MQ2Rez's own settings, so they stay after KissAssist stops. If MQ2Rez isn't loaded, a warning is printed instead.
 - **`CampfireOn`** (`[General]`, Config → AFK Tools: **Place Campfire at Camp**) — out of combat and in camp, place a fellowship campfire when 3+ fellowship members are within 50; the value is the campsite kit entry (`1` = first). `0` off (default). See **[[AFK Tools]]**.
-- **`AcceptInvitesOn`** (`[General]`, default `1`) — accept group invites from anyone. Change it for the session with `/togglevariable AcceptInvitesOn 0`.
+- **`AcceptInvitesOn`** (`[General]`, default `1`) — accept group invites from anyone. Change it for the session with `/kactl set AcceptInvitesOn off`.
 - **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
 - Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.
 
@@ -109,6 +109,9 @@ Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off 
 - **`HealWhilePaused`** — keep curing and healing while paused.
 - **`MoveWhilePaused`** — keep returning to camp (with ReturnToCamp) and chasing (with ChaseAssist) while paused. It won't start a pull on the way back.
 - **`WarnAggroWhilePaused`** — while paused, print a warning and `/beep` when something is on your XTarget as a hater, at most every 10 seconds.
+
+### Deprecated command notices
+Lua port only. **`LegacyCmdNotice`** (`[General]`, default `1`; **Config → Settings → Deprecated Command Notices**) — the first time a `kissassist.mac` command (`/burn`, `/backoff`, `/camphere`, ...) is used in a session, print a line naming its `/kactl` form. `0` turns that off, e.g. on boxes MQ2Boxr or another macro drives. See **[[Slash Commands]]**.
 
 ### Chat relay
 - **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.

@@ -8,7 +8,7 @@ KissAssist Lua includes an in-game ImGui control panel for almost every setting,
 |---|---|
 | `/kactl ui on\|off\|toggle` | Show or hide the window. |
 | `/kactl ui mini on\|off\|toggle` | Switch between full and compact (mini) mode. |
-| `/kasettings` | Open the settings UI. |
+| `/kactl ui on` | Open the settings UI. |
 
 The window (**"KissAssist Lua"**) opens automatically at startup. It's dockable; click the **X** in the title bar to hide it. The `[-]` / `[+]` button in the corner toggles full vs. mini mode.
 
@@ -21,7 +21,7 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
-- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/buffgroup`; not during a fight) **Back Off** / **Resume** (`/backoff`) and **Pause** / **Unpause** (`/kactl pause`).
+- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight) **Back Off** / **Resume** (`/kactl backoff on|off`) and **Pause** / **Unpause** (`/kactl pause`).
 
 ## Tabs
 
@@ -31,7 +31,7 @@ Always shown at the top:
 | **Healing** | Heals · Cures | Heals-on/Cures-on toggles and editable lists. **Rez Guild/Fellowship** rezzes guild and fellowship corpses out of combat. **XTarget Heals** (Off / Group + XTarget / XTarget only) and **XTarget Slots** set up healing people in Extended Target slots. |
 | **Spells** | Spells · Buffs · GoM | Gem options (Check Stuck Gem, Casting Interrupt), **Write Current Gems** / **Mem Spells** buttons; buff list; Gift-of-Mana proc spells. |
 | **Support** | Pet · Merc | Pet toggles (buffs, shrink, toys, suspend, hold, taunt-off, heal on med) and lists; merc settings. |
-| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait) and **Group Watch**. A status line shows **Pulling** or **Pulls held:** with each reason (Pull switched off, medding, waiting for a group member to med, main assist not found, Pull Pause rest or condition, respawn wait, no camp, the pull ability not ready (with the recast seconds left, or "is not memorized" when the spell isn't in a gem), ...). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/addpull` and `/addignore`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |
+| **Pull** | — | Pull settings (pull method, ranges, arc, level filter, pause and respawn wait) and **Group Watch**. A status line shows **Pulling** or **Pulls held:** with each reason (Pull switched off, medding, waiting for a group member to med, main assist not found, Pull Pause rest or condition, respawn wait, no camp, the pull ability not ready (with the recast seconds left, or "is not memorized" when the spell isn't in a gem), ...). A collapsible **Watch Lists** section shows this zone's pull and ignore lists from `KissAssist_Info.ini` (read-only; edit with `/kactl list pull add` and `/kactl list ignore add`). A **No-Pull Areas** section edits this zone's five no-pull areas (`Y,X\|Range`, with **My Loc** and **Clear** buttons). |
 | **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. |
 | **Config** | Settings · Conditions · AFK Tools | General settings; the condition builder; AFK / GM-detection tools. |
 | **Bard** ‡ | OOC · Melee · Burn · GoM | Bard medley sets and per-set song lists. |
@@ -44,14 +44,15 @@ Always shown at the top:
 - **Spells → Spells:** Write Current Gems, Mem Spells.
 - **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** two toggles that follow this character's Return to Camp.
-  - **Group:** **Camp Here** (`/makecamphere`: the whole group camps at your spot); while camping it reads **Break Camp** (`/kactl mode manual clear group`: camp off and cleared for the whole group).
+  - **Group:** **Camp Here** (`/kactl mode camp here group`: the whole group camps at your spot); while camping it reads **Break Camp** (`/kactl mode manual clear group`: camp off and cleared for the whole group).
   - **This character:** **Camp Off** (`/kactl mode manual`: stop returning to camp, keep the spot); while not camping it reads **Camp On** (`/kactl mode camp resume`: go back to that camp), greyed out when there's no camp to go back to.
-  - Also **Chase Me** (`/chaseme`: the rest of the group chases you) and **Stay Here** (`/stayhere`: the rest of the group stops where it is). Neither moves you.
+  - Also **Chase Me** (`/kactl mode chase me others`: the rest of the group chases you) and **Stay Here** (`/kactl mode manual others`: the rest of the group stops where it is). Neither moves you.
 - **Config → Settings → Return to Camp:** on goes back to the camp you had (`/kactl mode camp resume`), off stops returning to camp and keeps the spot; greyed out when there's no camp.
-- **Burn Now** button — trigger the burn sequence.
-- **Back Off** button — `/backoff on`; while backed off it turns orange and reads **Resume** (`/backoff off`).
+- **Burn Now** button — `/kactl burn`: burn the fight target now, turning burn mode on for the session first.
+- **Back Off** button — `/kactl backoff on`; while backed off it turns orange and reads **Resume** (`/kactl backoff off`).
 - **Pause** button — `/kactl pause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kactl pause off`), and the combat state shows **PAUSED**.
 - **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
+- **Config → Settings → Deprecated Command Notices:** name the `/kactl` form the first time a `kissassist.mac` command is used in a session (`LegacyCmdNotice` in **[[Configuration Reference]]**).
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 

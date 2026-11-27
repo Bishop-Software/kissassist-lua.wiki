@@ -12,22 +12,22 @@ KissAssist tries to auto-load **MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse** (a
 
 ## It won't attack
 
-- Confirm the **role** is right (`/kisscheck`). `manual` never auto-engages.
-- Confirm the **main assist** is set and is actually targeting a mob (`/aggroinfo`).
+- Confirm the **role** is right (`/kactl check`). `manual` never auto-engages.
+- Confirm the **main assist** is set and is actually targeting a mob (`/kactl info aggro`).
 - Check **assist-at** — if it's low (say 50), DPS won't start until the mob is at 50% HP.
-- Make sure DPS isn't backed off (`/backoff`) and that `MeleeOn`/your `[DPS]` list is populated.
+- Make sure DPS isn't backed off (`/kactl backoff on|off`) and that `MeleeOn`/your `[DPS]` list is populated.
 
 ## My spell/ability never fires
 
 - Verify it's spelled exactly as in-game and is memorized/known.
 - Check its **HP threshold** in the entry — it may be waiting for the target to drop.
-- Check any `|condN` — test the expression with `/parse`. See **[[Conditions]]**.
+- Check any `|condN` — test the expression with `/kactl parse`. See **[[Conditions]]**.
 - Remember `[DPS]` entries with threshold **≥ 101** are treated as debuffs. See **[[Debuffing]]**.
 
 ## Pulling does nothing
 
-- Puller roles need a **camp**: run `/makecamphere`.
-- Check `[Pull]` `PullWith`, `PullRange`/`MaxRadius`, and the zone's pull/ignore lists (`/zoneinfo`). See **[[Pulling and Camp]]**.
+- Puller roles need a **camp**: run `/kactl mode camp here group`.
+- Check `[Pull]` `PullWith`, `PullRange`/`MaxRadius`, and the zone's pull/ignore lists (`/kactl info zone`). See **[[Pulling and Camp]]**.
 
 ## Config changes don't take effect
 
@@ -41,8 +41,8 @@ KissAssist tries to auto-load **MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse** (a
 
 ## Getting more detail
 
-- Turn on debug for a subsystem: `/debug combat on`, `/debug pull on`, etc. (or `/debug all on`).
-- Inspect state: `/kisscheck`, `/aggroinfo`, `/zoneinfo`.
+- Turn on debug for a subsystem: `/kactl debug combat on`, `/kactl debug pull on`, etc. (or `/kactl debug all on`).
+- Inspect state: `/kactl check`, `/kactl info aggro`, `/kactl info zone`.
 
 ## Related
 

@@ -41,7 +41,7 @@ Pets have no buff timer of their own: they're checked whenever their owner's buf
 
 ## Buff-begging across the group
 
-KissAssist can request buffs from other group members who provide them, and respond to others' requests — so a group buffs itself up without manual coordination. Force an immediate pass with `/buffgroup`.
+KissAssist can request buffs from other group members who provide them, and respond to others' requests — so a group buffs itself up without manual coordination. Force an immediate pass with `/kactl buff now`.
 
 ## Cross-character buff state
 

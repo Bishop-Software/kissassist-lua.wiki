@@ -9,10 +9,10 @@ Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2
 
 ## How it works
 
-- KissAssist calls `/medley <setname>` when the situation changes — e.g. switching to a melee set when fighting, a burn set during `/burn`, and an OOC set when idle.
+- KissAssist calls `/medley <setname>` when the situation changes — e.g. switching to a melee set when fighting, a burn set during `/kactl burn`, and an OOC set when idle.
 - Event-driven one-shot songs are sent with `/medley queue`.
 - It reads `Medley.Active` / `Medley.TTQE` to track what's playing.
-- `/memmyspells` stops the medley while it mems your gems and starts it again afterwards.
+- `/kactl spells mem` stops the medley while it mems your gems and starts it again afterwards.
 
 ## Song sets
 

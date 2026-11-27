@@ -16,7 +16,7 @@ No — KissAssist reads your existing `KissAssist_<Character>.ini` on first run 
 Each character has its own config file (auto-named after the character, or set with `ini <file>`). Roles differ per character; the main assist ties the group together.
 
 **Does the tank need a main assist?**
-No. Tank-type roles are their own MA. Everyone else points at the tank/MA with `ma <name>` or `/switchma`.
+No. Tank-type roles are their own MA. Everyone else points at the tank/MA with `ma <name>` or `/kactl ma`.
 
 **Where do I edit settings?**
 Easiest is the in-game UI (`/kactl ui on`). You can also edit the migrated `.lua` config or the original `.ini`. See **[[Configuration]]**.
@@ -31,7 +31,7 @@ MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse — plus MQ2Medley for Bards. See **
 Those systems are class-gated (mez: BRD/ENC/NEC; charm: DRU/ENC/NEC/BRD) and must be enabled. See **[[Crowd Control]]**.
 
 **Something's not working — where do I start?**
-**[[Troubleshooting]]**, then turn on `/debug <system> on`.
+**[[Troubleshooting]]**, then turn on `/kactl debug <system> on`.
 
 ## Related
 

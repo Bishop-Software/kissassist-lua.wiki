@@ -62,11 +62,11 @@ Combat rotations, heals, buffs, and pulls are driven by your per-character confi
 
 | Command | Does |
 |---|---|
-| `/makecamphere` | Set camp at your current spot |
-| `/burn` | Toggle burn mode (use all cooldowns) |
-| `/backoff` | Back off (`on`) / resume (`off`); no argument toggles |
+| `/kactl mode camp here group` | Set camp at your current spot |
+| `/kactl burn` | Burn now (use all cooldowns) |
+| `/kactl backoff on\|off` | Back off (`on`) / resume (`off`) |
 | `/peton on` `/peton off` | Enable/disable pet handling |
-| `/chaseme` | Tell the rest of the group to follow you |
+| `/kactl mode chase me others` | Tell the rest of the group to follow you |
 | `/kactl ui toggle` | Open/close the control panel |
 | `/kactl stop` | Stop the script |
 
