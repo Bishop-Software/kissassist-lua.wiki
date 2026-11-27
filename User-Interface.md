@@ -56,7 +56,13 @@ Always shown at the top:
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 
-The UI stays in sync with the `/ka*` chat commands — toggling in the panel runs the same underlying command, so either interface works.
+## How changes apply
+
+The panel and `/kactl` share one control layer, so a change made in either works the same way and the panel always shows the current value.
+
+- **Settings** save to your INI and take effect at once, as `/kactl set <name> <value> save` would. Some refuse a value the same way the command does. For example, **XTarget Heals** won't turn on while Heals is off, and **Use MQ2Melee** reports "MQ2Melee plugin is not loaded" when the plugin is missing.
+- **List editors** (DPS, Burn, Aggro, AE, Debuff, Heals, Cures, Buffs, Pet Buffs, Pet Toys, Conditions, GoM, gems) save each edit and reload the list the same way a restart would. Rez entries in Heals move to the rez list, group heals and heal thresholds are recalculated, and editing Heals resets the group-heal timers.
+- **Buttons** (Burn Now, Buff Now, Back Off, Pause, Switch MA) queue their command, which runs on the next pass of the main loop, a moment later.
 
 ## Related
 
