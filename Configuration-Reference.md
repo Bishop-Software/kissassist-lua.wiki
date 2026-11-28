@@ -17,7 +17,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 | `[Burn]` | combat | Burn rotation, `BurnAllNamed` (0/1/2), `UseTribute` |
 | `[Aggro]` | combat | Taunt rotation, `AggroOn` |
 | `[GoM]` | combat | Gift-of-Mana proc spells |
-| `[Heals]` | healing | Heal list, `HealsOn` (1–4), `AutoRezOn`, `XTarHeal` |
+| `[Heals]` | healing | Heal list, `HealsOn` (0–4), `AutoRezOn`, `XTarHeal` |
 | `[Cures]` | healing | Cure list, `CuresOn` (0–3) |
 | `[Buffs]` | buffs | Self/group buff list, `BuffsOn`, `RebuffOn`, `CheckBuffsTimer` |
 | `[Pet]` | pet | Summon, buffs, toys, combat, suspend |
@@ -48,7 +48,7 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`BurnAllNamed`** — `0` off, `1`/`2` escalate burn behavior on named mobs.
 
 ### Healing
-- **`HealsOn`** — integer 1–4 selecting healing aggressiveness/scope.
+- **`HealsOn`** (Healing tab: **Heals**) — `0` off, `1` self + MA + group, `2` self + group (MA left to the MA heals), `3` self + MA, `4` self only. See **[[Healing and Cures]]**.
 - **`CuresOn`** — integer 0–3 selecting cure scope.
 - **`XTarHeal`** (Healing tab: **XTarget Heals**) — `0` off, `1` heal the group and the XTarget slots, `2` heal the XTarget slots only (default `0`). **`XTarHealList`** picks the slots: `5|6|7`, `all`/`auto` (every slot not set to Auto Hater) or `autopc` (Specific PC slots). See **[[Healing and Cures]]**.
 - **`AutoRezOn`** — rez dead group members with your `[Heals]` rez entries: `0` off, `1` on, `2` only out of combat. Accepting rezzes cast on *you* is `RezAcceptOn` (`[General]`, below).

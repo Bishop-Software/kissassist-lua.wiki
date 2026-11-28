@@ -6,7 +6,14 @@ Triage healing, cures, auto-rez, and corpse recovery.
 
 Configured under `[Heals]`:
 
-- **`HealsOn`** — integer **1–4** selecting how aggressive/wide healing is. With `HealsOn=2` the group scan leaves the main assist (and the main assist's pet) out, so the MA is healed only by the MA heal check.
+- **`HealsOn`** (Healing tab: **Heals** dropdown) — who this character heals:
+  - `0` **Off**
+  - `1` **Self, MA and group** — yourself, the main assist (also out of group), and the most hurt in the group / XTarget slots
+  - `2` **Self and group (MA left to MA heals)** — as `1`, but the group scan leaves the main assist (and the main assist's pet) out, so the MA is healed only by the MA heal check
+  - `3` **Self and MA** — no group scan
+  - `4` **Self only**
+
+  Modes 1–3 only differ for classes that can heal others (BST, CLR, DRU, ENC, PAL, RNG, SHM).
 - **`HealGroupPetsOn`** — also heal group members' pets. Cleric and wizard "pets" (hammers and swords) are never healed.
 - **Your own pet** — with `PetOn` set, heal entries tagged `pet` (e.g. `Mend Companion|60|pet`) heal your own pet when its HP drops to that percent. This works for any class, including pet classes that aren't healers, and doesn't need `HealGroupPetsOn`.
 - After a heal lands, KissAssist checks everyone's health again right away, up to 5 times in a row, rather than waiting for its next pass.
