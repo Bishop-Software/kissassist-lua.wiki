@@ -29,7 +29,7 @@ Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`ma
 
 | Command | Description |
 |---|---|
-| `/kactl mode manual [clear]` | No chasing, no returning to camp. The camp spot is kept (`clear` clears it). |
+| `/kactl mode manual [clear]` | No chasing, no returning to camp; a walk back already under way stops (a puller bringing a pulled mob back still finishes). The camp spot is kept (`clear` clears it). |
 | `/kactl mode camp [here\|resume]` | Return to camp, no chasing. `here` (the default) sets a new camp at your spot; `resume` goes back to the camp you had (nothing if there's none). |
 | `/kactl mode chase [<name>\|me]` | Chase `<name>` (no name: whoever you were chasing, else the main assist), no camp return. |
 | … `group` | Also every kissassist-lua character in your group or raid (`camp here group`: they all camp at your spot). |

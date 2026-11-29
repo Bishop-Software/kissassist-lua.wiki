@@ -16,6 +16,7 @@ A camp is the anchor point the group fights at and returns to.
 
 - **Camp radius** (how far you'll chase before returning) is set in the UI / `[General]`.
 - After combat, characters walk back to camp. Pullers pull mobs back to it.
+- Turning camp off (`/kactl mode manual`, **Camp Off**, **Stay Here** on the others, or switching to chase) also stops a walk back that's already under way, so a script's own movement isn't fought; the `.mac` finished the walk. A forced return still finishes: a puller bringing a pulled mob back, or the walk back to fight a mob in camp or after summoning a corpse.
 - A puller that turns its own camp off (`/kactl mode manual`, or **Camp Off**) keeps pulling around the old camp but no longer walks back to it. To stop pulling, break camp (`/kactl mode manual clear group`; no camp means no pulls) or switch Pull off.
 - See **[[Slash Commands]]** → `/kactl` for every mode form.
 
