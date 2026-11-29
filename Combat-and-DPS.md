@@ -75,7 +75,7 @@ Your `[DPS]` list drives spells/AAs/discs/items. Each entry uses the **[[Slot En
 
 ## Burn
 
-`/kactl set BurnOn on|off` turns burn mode on or off, and `/kactl burn` (or the **Burn Now** button) burns now, turning burn mode on for the session first; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` (0/1/2) auto-burns on named mobs, and `UseTribute` toggles tribute during burns. When a burn starts, "BURN ACTIVATED => Autobots Transform <=" is sent to your other characters over DanNet (or echoed locally without it).
+`/kactl set BurnOn on|off` turns burn mode on or off, and `/kactl burn` (or the **Burn Now** button) burns now, turning burn mode on for the session first; the `[Burn]` list runs your big cooldowns. `BurnAllNamed` auto-burns when you fight a named mob: `1` any named or a mob on the zone's `MobsToBurn` list, `2` only mobs on that list (`0` off); edit the list with `/kactl list burn add|remove` or the **Burn List** section on Combat → Burn ([Zone lists](Pulling-and-Camp#zone-lists)). `UseTribute` toggles tribute during burns. When a burn starts, "BURN ACTIVATED => Autobots Transform <=" is sent to your other characters over DanNet (or echoed locally without it).
 
 ## Related
 

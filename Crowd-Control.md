@@ -23,6 +23,7 @@ Some mobs can't be mezzed. Each zone has its own list, the `MezImmune` key in th
   ```
 
   It's saved to the zone's list and takes effect at once.
+- Take a mob off the list with `/kactl list mezimmune remove <mob>`, or from the **Mez Immune List** section on CC → Mez ([Zone lists](Pulling-and-Camp#zone-lists)), which also has an **Add Target** button. The charm immune list is on CC → Charm.
 - **`AAMezImmune=1`** (same zone section) adds a mob to the list automatically when your mez comes back immune.
 
 The list is shared with `.mac` characters, who use the same file and keys.
@@ -38,7 +39,8 @@ The list is shared with `.mac` characters, who use the same file and keys.
 | `/kactl charm keep on\|off\|toggle` | Charm-keep mode (re-charm when it breaks). |
 | `/kactl charm set` | Record the current pet as the tracked charmed pet. |
 | `/kactl charm reset` | Clear the recorded charmed pet. |
-| `/kactl list charmimmune add` | Add the current NPC target to the charm-immune list. |
+| `/kactl list charmimmune add` | Add the current NPC target to the charm-immune list: for this session, and to the zone's `CharmImmune` list in `KissAssist_Info.ini` when `AACharmImmune=1`. |
+| `/kactl list charmimmune remove <mob>` | Take a mob off the charm-immune list (the saved name and this session's IDs). |
 
 The **CC → Charm** tab has **Charm On** and **Charm Keep** toggles, which are saved to `[Charm] CharmOn` / `CharmKeep`; `/kactl charm on|off` and `/kactl charm keep on|off` change them for the session only (add `save` to keep the change). The tab also sets the charm radius, level range and charm spell.
 

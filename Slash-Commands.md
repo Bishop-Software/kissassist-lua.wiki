@@ -62,6 +62,8 @@ The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **
 | `/kactl list burn add [mob]` | Add a mob (or your target) to the zone burn list. |
 | `/kactl list mezimmune add` | Add your NPC target to the mez-immune list. |
 | `/kactl list charmimmune add` | Add your NPC target to the charm-immune list. |
+| `/kactl list <list> remove <mob>` | Take a mob off a zone list: `pull`, `ignore`, `burn`, `mezimmune` or `charmimmune` (the immune lists also drop that mob's session IDs). |
+| `/kactl list pull first <mob> on\|off` | Mark or unmark a pull list entry to be pulled first with Pull Ranking (the `:` mark). |
 | `/kactl list friend add` | Add your PC target to the Posse list. |
 | `/kactl list toobuff add\|remove [<id>]`, `clear`, `reset` | The session's "too-buff" list of out-of-group characters to also buff (target or spawn ID); `reset` drops names no longer in the zone. |
 

@@ -64,7 +64,7 @@ Configured under `[Pull]`:
 - **Solo puller with a merc tank** (automatic, no setting) — a `puller` grouped only with its merc, started with the merc as main assist, takes the EQ group Puller role at the start of each pull so the merc stays in camp, and drops it when the mob reaches you (within `MeleeDistance`) so the merc tanks it.
 - **`PullWait`** (Pull tab: **Pull Wait (s)**) — seconds to wait for respawns when nothing is left to pull (default `5`; `0` = keep looking). The puller sits to med during the wait if `MedOn` is set; heals, buffs and combat keep running, and a mob aggroing ends the wait early. The Pull tab counts down the wait. A pull is only started once the `PullWith` spell/AA/disc/item (or ranged attack) is ready.
 - **Low health** — a `puller`, `pullerpettank`, `hunter` or `hunterpettank` at or below 50% health stops pulling and prints "Medding to 100% health". With ReturnToCamp it goes back to camp first, then sits until its health reaches `MedStop` (needs `MedOn`). The Pull tab shows "medding (HP x% -> 100%)". A mob attacking ends it.
-- **Pull ranking** (`/kactl set PullRanking on`, Pull tab: **Pull Ranking**) — pull the zone's `MobsToPull` entries marked with `:` first (e.g. `MobsToPull=:a gnoll shaman,a gnoll pup`). A marked mob anywhere in `MaxRadius` is pulled before closer unmarked ones; the unmarked entries are pulled after them, or any mob if every entry is marked. Ranking is per session and always starts off, as in the `.mac`; with it off the `:` marks are ignored. It won't turn on if no entry is marked.
+- **Pull ranking** (`/kactl set PullRanking on`, Pull tab: **Pull Ranking**) — pull the zone's `MobsToPull` entries marked with `:` first (e.g. `MobsToPull=:a gnoll shaman,a gnoll pup`; the **first** checkbox in [Zone lists](#zone-lists) sets the mark). A marked mob anywhere in `MaxRadius` is pulled before closer unmarked ones; the unmarked entries are pulled after them, or any mob if every entry is marked. Ranking is per session and always starts off, as in the `.mac`; with it off the `:` marks are ignored. It won't turn on if no entry is marked.
 - **`PullArcWidth`** — only pull mobs inside an arc of this many degrees around the camp (`0` = all directions). Puller roles aim the arc the way the character faces at startup; `/kactl pullarc` or the Pull tab's **Aim Here** button re-aims it. The Pull tab shows the arc's current edges.
 
 | Command | Action |
@@ -72,10 +72,28 @@ Configured under `[Pull]`:
 | `/kactl pullhold on\|off\|toggle` | Pause or resume pulling. Only stops the next pull; one under way finishes. Same switch as the Pull tab's **Pull** checkbox and the status row's **Pause Pulls** / **Resume Pulls** button; not saved. |
 | `/kactl pullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
 | `/kactl set PullRanking on\|off` | Pull `:`-marked `MobsToPull` entries first. Puller roles only; not saved. |
-| `/kactl list pull add [mob]` | Add a mob to the zone pull list. |
-| `/kactl list ignore add [mob]` | Add a mob to the zone ignore list. `/kactl ignore <spawnID>` ignores one spawn for this session. |
-| `/kactl list burn add [mob]` | Mark a mob for burn on pull. |
+| `/kactl list pull add [mob]` | Add a mob (or your target) to the zone pull list. |
+| `/kactl list ignore add [mob]` | Add a mob (or your target) to the zone ignore list. `/kactl ignore <spawnID>` ignores one spawn for this session. |
+| `/kactl list burn add [mob]` | Add a mob (or your target) to the zone burn list. |
+| `/kactl list <list> remove <mob>` | Take a mob off a zone list (`pull`, `ignore`, `burn`, `mezimmune`, `charmimmune`). |
+| `/kactl list pull first <mob> on\|off` | Mark or unmark a pull list entry to be pulled first (the `:` mark Pull Ranking uses). |
 | `/kactl info zone` | Show the current zone's pull/ignore/burn lists. |
+
+### Zone lists
+
+Each zone has five mob lists in its section of `KissAssist_Info.ini`, shared by every character (and `.mac` character) in the zone: `MobsToPull`, `MobsToIgnore`, `MezImmune`, `MobsToBurn` and `CharmImmune`. Names are separated by commas; matching ignores case.
+
+Each list is a collapsible section on the tab it belongs to: **Pull List** and **Ignore List** on the Pull tab, **Mez Immune List** on CC → Mez, **Charm Immune List** on CC → Charm, and **Burn List** on Combat → Burn (under **Burn Named**). Each list has:
+
+- an **x** next to every entry: click it, then **Remove?**, to take the mob off the list. The `.mac` has no way to remove one; here it's `/kactl list <list> remove <mob>`.
+- **Add Target**, plus a name box and **Add** for the pull, ignore and burn lists.
+- on the pull list, a **first** checkbox per mob: the `:` mark that **Pull ranking** (above) pulls first.
+- on the ignore list, the spawn IDs ignored for this session (`/kactl ignore <spawnID>`) with a **Clear** button.
+- on the charm immune list, the spawn IDs found immune this session as well as the saved names; removing a name also clears its IDs.
+
+Changes are saved to `KissAssist_Info.ini` at once and take effect without a restart. A list left empty is written as `all` (pull) or `null` (the others).
+
+The `.mac` fills a new zone's lists with a help sentence ("List up to 25 mobs. Use full names i.e. a green snake,... or NULL"). kissassist-lua doesn't read it as mob names: when it loads a zone it replaces the sentence with any names added after it, or with `NULL` (`all` for the pull list). The `.mac` only writes the sentence when the key is missing, so it doesn't come back.
 
 ### Map circles
 
