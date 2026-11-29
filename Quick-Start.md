@@ -34,13 +34,13 @@ See **[[Command-Line Arguments]]** for every option.
 
 ## 3. Set your camp
 
-Move to where you want the group to fight and run:
+Move to where you want the group to fight and click **Camp Here** in the status row, or run:
 
 ```
-/makecamphere
+/kactl mode camp here group
 ```
 
-Characters return to camp after combat and pullers pull back to this spot. Use `/kactl mode manual` to stop returning to camp on one character (`/kactl mode camp resume` goes back to it), or `/kactl mode manual clear group` to break camp for the whole group. The status row's camp buttons do the same.
+Until a camp is set, a puller doesn't pull and the status panel shows **No Camp Set**. Characters return to camp after combat and pullers pull back to this spot. Use `/kactl mode manual` to stop returning to camp on one character (`/kactl mode camp resume` goes back to it), or `/kactl mode manual clear group` to break camp for the whole group. The status row's camp buttons do the same.
 
 ## 4. Confirm settings
 

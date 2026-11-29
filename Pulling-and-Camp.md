@@ -68,6 +68,7 @@ Configured under `[Pull]`:
 
 | Command | Action |
 |---|---|
+| `/kactl pullhold on\|off\|toggle` | Pause or resume pulling. Only stops the next pull; one under way finishes. Same switch as the Pull tab's **Pull** checkbox and the status row's **Pause Pulls** / **Resume Pulls** button; not saved. |
 | `/kactl pullarc <width> [dir]` | Limit pulling to an arc centred on `dir` (degrees or `n`/`ne`/`e`/…); no `dir` = the way you face. `0` turns it off. |
 | `/kactl set PullRanking on\|off` | Pull `:`-marked `MobsToPull` entries first. Puller roles only; not saved. |
 | `/kactl list pull add [mob]` | Add a mob to the zone pull list. |

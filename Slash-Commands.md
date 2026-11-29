@@ -12,7 +12,7 @@ KissAssist has one command of its own, **`/kactl`**, plus the commands of `kissa
 - Nothing is sent to the group unless you say `group` or `others`, and nothing is saved unless you say `save`.
 - It prints nothing unless it fails or you add `verbose`.
 
-Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, `.Target` (the forced target's spawn ID, `0` when none), `.Hold` (`TRUE` while holding), and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
+Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`manual`, `camp` or `chase`), `.Paused`, `.State`, `.Role`, `.MainAssist`, `.Target` (the forced target's spawn ID, `0` when none), `.Hold` (`TRUE` while holding), `.PullHold` (`TRUE` while pulls are paused), and `.LastResult` — the outcome of the last `/kactl`: `ok` or `error: <why>`.
 
 ### Control
 
@@ -35,6 +35,7 @@ Macros and plugins can read the state from the `${KissAssist}` TLO: `.Mode` (`ma
 | … `group` | Also every kissassist-lua character in your group or raid (`camp here group`: they all camp at your spot). |
 | … `others` | Only the rest of the group, not you (`manual others`: they stop where they are; `chase me others`: they chase you). |
 | `/kactl pullarc <width> [dir]` | Only pull mobs within a `<width>`-degree arc around the camp, centred on `dir` (degrees, or `n` `ne` `e` `se` `s` `sw` `w` `nw`); no `dir` = the way you face. `0` turns it off. |
+| `/kactl pullhold on\|off\|toggle` | Pause or resume pulling (puller roles). While paused no new pull starts; a pull already under way finishes. The same switch as the Pull tab's **Pull** checkbox and `/kactl set PullHold`. Not saved (`[Pull] PullHold` sets the start-up value). Also the **Pause Pulls** / **Resume Pulls** button; the status panel shows **PULLS PAUSED**. |
 | `/kactl campfire` | Place a fellowship campfire here through the Fellowship window (moves back to camp first with `ReturnToCamp`; kit `CampfireOn`, or 1 if off). See **[[AFK Tools]]**. |
 
 The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **Camp On**, **Chase Me**, **Stay Here**) run these.
