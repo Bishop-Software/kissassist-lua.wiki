@@ -21,8 +21,8 @@ Always shown at the top:
 - Mana / Endurance percentages.
 - Group member health.
 - Charmed pet name (if any).
-- **HOLD** while holding position (`/kactl hold`), **PULLS PAUSED** while a puller's pulls are paused (`/kactl pullhold`), and **Forced target:** name (ID) while a forced target is set (`/kactl target`); shown only when set.
-- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight), **Back Off** / **Resume** (`/kactl backoff on|off`), **Pause Pulls** / **Resume Pulls** (puller roles only, `/kactl pullhold on|off`) and **Pause** / **Unpause** (`/kactl pause`).
+- **HOLD** while holding position (`/kactl hold`), **PULLS PAUSED** while a puller's pulls are paused (`/kactl pullhold`), and **Forced target:** name (ID) while a forced target is set (`/kactl target`), with a **Clear** button (`/kactl target clear`); shown only when set.
+- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight), **Back Off** / **Resume** (`/kactl backoff on|off`), **Hold** / **Release** (`/kactl hold on|off`), **Pause Pulls** / **Resume Pulls** (puller roles only, `/kactl pullhold on|off`) and **Pause** / **Unpause** (`/kactl pause`).
 
 ## Tabs
 
@@ -51,6 +51,7 @@ Always shown at the top:
 - **Config → Settings → Return to Camp:** on goes back to the camp you had (`/kactl mode camp resume`), off stops returning to camp and keeps the spot; greyed out when there's no camp.
 - **Burn Now** button — `/kactl burn`: burn the fight target now, turning burn mode on for the session first.
 - **Back Off** button — `/kactl backoff on`; while backed off it turns orange and reads **Resume** (`/kactl backoff off`).
+- **Hold** button — `/kactl hold on`: stay put but keep fighting (no camp return, chase, stick or pulls); while holding it turns orange and reads **Release** (`/kactl hold off`), and the status panel shows **HOLD**.
 - **Pause Pulls** button (puller roles) — `/kactl pullhold on`: no new pull starts (a pull under way finishes); while paused it turns orange and reads **Resume Pulls** (`/kactl pullhold off`), and the status panel shows **PULLS PAUSED**. The Pull tab's **Pull** checkbox is the same switch.
 - **Pause** button — `/kactl pause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kactl pause off`), and the combat state shows **PAUSED**.
 - **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
@@ -64,7 +65,7 @@ The panel and `/kactl` share one control layer, so a change made in either works
 
 - **Settings** save to your INI and take effect at once, as `/kactl set <name> <value> save` would. Some refuse a value the same way the command does. For example, **XTarget Heals** won't turn on while Heals is off, and **Use MQ2Melee** reports "MQ2Melee plugin is not loaded" when the plugin is missing.
 - **List editors** (DPS, Burn, Aggro, AE, Debuff, Heals, Cures, Buffs, Pet Buffs, Pet Toys, Conditions, GoM, gems) save each edit and reload the list the same way a restart would. Rez entries in Heals move to the rez list, group heals and heal thresholds are recalculated, and editing Heals resets the group-heal timers.
-- **Buttons** (Burn Now, Buff Now, Back Off, Pause Pulls, Pause, Switch MA) queue their command, which runs on the next pass of the main loop, a moment later.
+- **Buttons** (Burn Now, Buff Now, Back Off, Hold, Pause Pulls, Pause, Switch MA, the forced target's Clear) queue their command, which runs on the next pass of the main loop, a moment later.
 
 ## Related
 
