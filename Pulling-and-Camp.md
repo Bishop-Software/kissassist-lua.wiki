@@ -33,7 +33,7 @@ Instead of a fixed camp, the group can follow a player:
 | Command | Action |
 |---|---|
 | `/kactl mode chase me others` | The rest of the group chases you (and stops returning to camp). You aren't changed. Was `/chaseme`. |
-| `/kactl mode chase <name>` | Chase a named player (`/kactl mode manual` stops). Was `/trackmedown`. |
+| `/kactl mode chase <name>` | Chase a named player (`/kactl mode manual` stops). Was `/trackmedown`. In the UI: Config → Settings, the name picker (group members, or **Other...** to type a name) and **Chase**. |
 
 Chase settings in `[General]`:
 
