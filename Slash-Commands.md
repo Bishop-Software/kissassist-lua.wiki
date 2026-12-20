@@ -169,7 +169,7 @@ Whatever you type after an alias is added to the end of the command, so `/assist
 | `/katwistpause` | `/togglevariable TwistHold 1` | Bards: hold the twist |
 | `/katwistresume` | `/togglevariable TwistHold 0` | Bards: resume the twist |
 | `/ktdismount` | `/echo KTDismount` | Dismount and turn MountOn off |
-| `/looton` | `/changevarint General LootOn` | Loot isn't ported; no effect |
+| `/looton` | `/changevarint General LootOn` | `1`: start Lootly and pause it in fights; `0`: pause it. See [[Configuration Reference]] |
 | `/maxradius` | `/changevarint Pull MaxRadius` | |
 | `/maxzrange` | `/changevarint Pull MaxZRange` | |
 | `/medcombat` | `/togglevariable MedCombat` | |

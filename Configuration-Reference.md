@@ -104,6 +104,16 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **Trades** are always accepted once the other side clicks Trade, as in the `.mac`; there's no setting for this. Nothing is accepted while an item is on your cursor.
 - Invites and trades are handled out of combat only, unless you're chain pulling. See **[[AFK Tools]]**.
 
+### Looting (Lootly)
+The `.mac`'s corpse looting (`Ninjadvloot.inc`) isn't ported. Instead, KissAssist works with **[Lootly](https://github.com/Bishop-Software/lootly)**, a separate script that loots through EverQuest's Advanced Loot window. Lootly's own settings, loot file and commands are unchanged; see its README.
+- **`LootOn`** (`[General]`, default `0` in a new INI) — `1`: KissAssist manages Lootly.
+  - If Lootly is installed (`lua/lootly`) but not running, KissAssist starts it with `/lua run lootly`. It tries once; if Lootly exits (for example, because MQ2DanNet isn't loaded, which Lootly needs), KissAssist doesn't keep restarting it. It also doesn't restart a Lootly you stop with `/lua stop lootly`. Turn `LootOn` off and on to let it try again.
+  - Lootly is paused (`/lootly off`) while you fight and turned back on (`/lootly on`) when the fight ends, so it doesn't loot mid-fight. If Lootly is restarted during a fight, it's paused again straight away.
+  - Turning `LootOn` off during a session (`/kactl set LootOn off` or `/looton 0`) pauses Lootly without stopping it.
+  - When KissAssist stops, Lootly is left on.
+- With `LootOn=0` all session, KissAssist doesn't touch Lootly: run it yourself with `/lua run lootly` and it loots as usual, fights included.
+- If Lootly isn't installed, `LootOn` does nothing.
+
 ### Pause (`/kactl pause`)
 Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off (default) or `1` on, and are also on **Config → Settings → While Paused**. See `/kactl pause` in **[[Slash Commands]]**.
 - **`HealWhilePaused`** — keep curing and healing while paused.
