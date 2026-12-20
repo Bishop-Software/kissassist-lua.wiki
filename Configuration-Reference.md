@@ -113,6 +113,7 @@ The `.mac`'s corpse looting (`Ninjadvloot.inc`) isn't ported. Instead, KissAssis
   - When KissAssist stops, Lootly is left on.
 - With `LootOn=0` all session, KissAssist doesn't touch Lootly: run it yourself with `/lua run lootly` and it loots as usual, fights included.
 - If Lootly isn't installed, `LootOn` does nothing.
+- **`LootWith`** (`[General]`, default `lootly`) — Lua port only. Which looter `LootOn` manages; case is ignored. `lootly` (the Lua script above) or `mq2lootmanager` (the MQ2LootManager plugin, which follows EQ's own Advanced Loot Always Need/Greed and Never settings: KissAssist loads it with `/plugin MQ2LootManager load` and pauses it with `/lootmanager pause on|off`; the start, fight-pause and shutdown rules above apply the same way). An unknown name prints a warning at startup and turns this feature off. It can be changed during a session from the **Loot** tab or with `/kactl set LootWith <name>`: the old looter is resumed if it was paused and left running, and the new one is started if `LootOn` is on.
 
 ### Pause (`/kactl pause`)
 Lua port only; the `.mac` has no equivalent. All three are `[General]`, `0` off (default) or `1` on, and are also on **Config → Settings → While Paused**. See `/kactl pause` in **[[Slash Commands]]**.
