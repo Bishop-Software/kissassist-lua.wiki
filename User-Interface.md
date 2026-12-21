@@ -16,7 +16,7 @@ The window (**"KissAssist Lua"**) opens automatically at startup. It's dockable;
 
 Always shown at the top:
 
-- Combat state — **DEAD / PAUSED / BACKED OFF / FIGHTING / PULLING / RETURNING / MEDDING / HEALING PET / CHASING / IDLE** (color-coded).
+- Combat state — **DEAD / PAUSED / BACKED OFF / FIGHTING / PULLING / RETURNING / MEDDING / HEALING PET / CHASING / IDLE** (color-coded). While chasing with no target, the **Target** row shows who is being chased.
 - Experience and AA progress.
 - Mana / Endurance percentages.
 - Group member health.
