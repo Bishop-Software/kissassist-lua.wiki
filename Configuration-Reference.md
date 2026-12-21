@@ -127,6 +127,9 @@ Lua port only. **`LegacyCmdNotice`** (`[General]`, default `1`; **Config → Set
 ### Chat relay
 - **`ChatRelay`** (`[General]`) — pass guild and/or fellowship chat to your other KissAssist characters: `1` guild, `2` fellowship, `3` both, `0` off (default). Sent over Lua actors, so only Lua KissAssist characters receive it (not `.mac` ones); no EQBC or DanNet needed. Each receiving character prints relayed lines in purple as `<Name> tells Guild: <text>`, except characters in that same guild or fellowship, who already see them. When several boxes relay the same line it prints once.
 
+### DanNet relay for .mac boxes
+- **`DanNetOn`** (`[General]`, default `0`; **Config → Settings → DanNet Relay for .mac Boxes**, or `/kactl set DanNetOn on|off [save]`) — for groups that also run `kissassist.mac` boxes. Lua KissAssist characters talk to each other over Lua actors either way; with `DanNetOn=1` they also send to `.mac` boxes over DanNet: announcements (`/dgtell all`), camp/chase commands (`/dgge`), the `KissAssist_Buffs.ini` buff list and pet buff queries. Needs MQ2DanNet: it can't be turned on while the plugin isn't loaded. Takes effect at once.
+
 ## Related
 
 - **[[Slot Entry Formats]]** — the pipe syntax for list entries.

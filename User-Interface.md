@@ -56,6 +56,7 @@ Always shown at the top:
 - **Pause Pulls** button (puller roles) — `/kactl pullhold on`: no new pull starts (a pull under way finishes); while paused it turns orange and reads **Resume Pulls** (`/kactl pullhold off`), and the status panel shows **PULLS PAUSED**. The Pull tab's **Pull** checkbox is the same switch.
 - **Pause** button — `/kactl pause on`: all automation stops but the window and commands keep working; while paused it turns magenta and reads **Unpause** (`/kactl pause off`), and the combat state shows **PAUSED**.
 - **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
+- **Config → Settings → DanNet Relay for .mac Boxes:** also send announcements, camp/chase commands and buff info to `kissassist.mac` boxes over DanNet; off by default, needs MQ2DanNet (`DanNetOn` in **[[Configuration Reference]]**).
 - **Config → Settings → Deprecated Command Notices:** name the `/kactl` form the first time a `kissassist.mac` command is used in a session (`LegacyCmdNotice` in **[[Configuration Reference]]**).
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
