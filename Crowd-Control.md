@@ -10,6 +10,24 @@ Mez, AE mez, and charm. These systems are **class-gated** — they only activate
 
 KissAssist mezzes incoming adds so the group can focus the kill target. Use it together with **[[Pulling and Camp]]** when chain-pulling.
 
+### Mez announcements
+
+Mez results are announced to the group: every kissassist-lua box in your group or raid shows them as `[mezzer] message` (with `DanNetOn=1`, `.mac` boxes get them over DanNet too).
+
+| Message | Meaning |
+| --- | --- |
+| `MEZZING-> <name> <- ID:<id>` | Starting a mez on a mob in this mez slot for the first time |
+| `ReMEZZING-> <name> <- ID:<id>` | Mezzing the same mob again (the mez is wearing off) |
+| `JUST MEZZED -> <spell> on <name>:<id>` / `JUST REMEZZED -> ...` | The mez landed (a necromancer doesn't announce this) |
+| `MEZ Resisted -> <name> <- ID:<id>` | The mez was resisted; it's tried once more |
+| `MEZ Debuffed -> <name> <- ID:<id>` | Enchanter with `MezDebuffOnResist`: the debuff landed after a resist |
+| `MEZ Immune -> <name> <- ID:<id> Skipping.` | The mob is immune; it's skipped for the rest of the fight |
+| `MEZ Immune Detected -> <name>` | The mob is on the zone's mez immune list (below), at most once a minute |
+| `MEZZING-> AE Mezzing Now - <spell>` | Bard AE mez |
+| `Casting AE Mez-> <spell>`, then `AE MEZ Complete-> <spell>` or `AE MEZ <spell> Failed -> <result>` | Enchanter AE mez |
+
+Nothing is announced when the mob still has your mez on it and no cast is needed.
+
 ### Mez immune list
 
 Some mobs can't be mezzed. Each zone has its own list, the `MezImmune` key in that zone's section of `KissAssist_Info.ini`: mob names separated by commas, e.g. `a fire snake,a lava crawler`. A name with `*` matches any mob whose name contains the rest, e.g. `*crawler*`. The list is loaded at startup and again after every zone.
