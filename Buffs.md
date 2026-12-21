@@ -45,7 +45,7 @@ KissAssist can request buffs from other group members who provide them, and resp
 
 ## Cross-character buff state
 
-Buff state shared across characters is stored in `KissAssist_Buffs.ini` (kept as `.ini`, not migrated — see **[[Configuration]]**).
+KissAssist Lua characters share their buffs, debuffs (for cures) and beg requests over Lua actors, so they work across PCs and need no extra plugin. `KissAssist_Buffs.ini` (kept as `.ini`, not migrated — see **[[Configuration]]**) is still written for `kissassist.mac` characters on the same PC, and beg requests also go to `.mac` characters over DanNet with `DanNetOn=1` (see **[[Configuration Reference]]**).
 
 ## Managing the "too-buff" list
 
