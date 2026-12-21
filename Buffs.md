@@ -58,7 +58,7 @@ The too-buff list holds the names of characters **outside your group** to also b
 /tbmanager clear         empty the list
 ```
 
-> Buffing the characters on this list isn't ported yet; the command only maintains the list for now.
+> The list doesn't buff anyone: in the `.mac` it is only read by a buff routine that is never called, so the command just maintains the list, as in the `.mac`.
 
 ## Related
 
