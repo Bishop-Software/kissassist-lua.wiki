@@ -71,7 +71,7 @@ The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **
 
 | Command | Description |
 |---|---|
-| `/kactl buff now` | Run a buff pass now (not during a fight). Also the **Buff Now** button. |
+| `/kactl buff now` | Run a buff pass now, recasting group buffs already on you. Not during a fight or with a mob on XTarget; prints why when skipped. Also the **Buff Now** button. |
 | `/kactl spells write` | Save the currently memorized gems to your config. |
 | `/kactl spells mem [set]` | Memorize the spells from your config (or a named set) into the gems. |
 

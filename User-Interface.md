@@ -22,7 +22,7 @@ Always shown at the top:
 - Group member health.
 - Charmed pet name (if any).
 - **HOLD** while holding position (`/kactl hold`), **PULLS PAUSED** while a puller's pulls are paused (`/kactl pullhold`), and **Forced target:** name (ID) while a forced target is set (`/kactl target`), with a **Clear** button (`/kactl target clear`); shown only when set.
-- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight), **Back Off** / **Resume** (`/kactl backoff on|off`), **Hold** / **Release** (`/kactl hold on|off`), **Pause Pulls** / **Resume Pulls** (puller roles only, `/kactl pullhold on|off`) and **Pause** / **Unpause** (`/kactl pause`).
+- A row of buttons: **Camp Here** / **Break Camp** (the group's camp), **Camp Off** / **Camp On** (this character's camp), **Chase Me**, **Stay Here**, **Burn Now** (only during a fight), **Buff Now** (a buff pass now, `/kactl buff now`; not during a fight or with a mob on XTarget), **Back Off** / **Resume** (`/kactl backoff on|off`), **Hold** / **Release** (`/kactl hold on|off`), **Pause Pulls** / **Resume Pulls** (puller roles only, `/kactl pullhold on|off`) and **Pause** / **Unpause** (`/kactl pause`).
 
 ## Tabs
 

@@ -23,6 +23,7 @@ Buff entries use the **[[Slot Entry Formats]]** buff syntax: `SpellName|TargetTa
 | `\|End\|<pct>` | Self, when your endurance is at or below `<pct>` and the disc/AA is ready. A `tank` or `pullertank` also checks these between fights, without waiting for the full buff pass. |
 | `\|Dual\|<buff>\|Mana\|<pct>` | Like `\|Mana`, but skipped while `<buff>` is on you (e.g. `Unified Phoenix Feather\|Dual\|Grace of Unity\|Mana\|80`). Not in the `.mac`. |
 | `\|Dual\|<buff>\|End\|<pct>` | Like `\|End`, but skipped while `<buff>` is on you. Not in the `.mac`. |
+| `\|Dual\|<buff>` | Cast the item, AA or spell, and check for `<buff>`. If either is a group buff (Group v1/v2), one click covers everyone in range: it's cast once when someone is missing `<buff>`, then the whole group waits out the duration (e.g. `Rapier of Somber Notes\|Dual\|Symphony of Battle`). The `.mac` clicks once per member. Add `\|me` to check only yourself. |
 | `\|Mount` | Mount buff |
 | `\|summon` | Summoned item/component |
 | `\|mgb` | Cast with Mass Group Buff |
@@ -41,7 +42,7 @@ Pets have no buff timer of their own: they're checked whenever their owner's buf
 
 ## Buff-begging across the group
 
-KissAssist can request buffs from other group members who provide them, and respond to others' requests — so a group buffs itself up without manual coordination. Force an immediate pass with `/kactl buff now`.
+KissAssist can request buffs from other group members who provide them, and respond to others' requests — so a group buffs itself up without manual coordination. Force an immediate pass with `/kactl buff now`. It also recasts group buffs that are already on you, for members who are missing them, as the `.mac`'s `/buffgroup` does. If the pass can't run (buffs off, a mob on XTarget, casting, invisible, moving), it says why.
 
 ## Cross-character buff state
 
