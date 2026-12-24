@@ -36,7 +36,7 @@ Always shown at the top:
 | **Loot** | — | **Loot** toggle (`LootOn`) and a **Looter** dropdown (`LootWith`: Lootly or MQ2LootManager) with a one-line description of each. Switching looter takes effect at once: a running looter that KissAssist started is stopped. One you started yourself is resumed if it was paused and left running, with a warning (stop it yourself if you don't want both). Below, **Installed** and **Running** show the looter's state, and a status line says what KissAssist is doing with it: **Looting**, **Paused for the fight**, **Paused: Loot is off**, **Not running**, **Not installed**, or **Not managed** (Loot has been off all session, so a looter you run yourself is left alone). See [Looting](Configuration-Reference#looting-lootly). |
 | **CC** † | Mez · Charm | Crowd-control config; each sub-tab is shown only for the relevant class. **Mez** has the zone's **Mez Immune List** and **Charm** its **Charm Immune List** (see [Zone lists](Pulling-and-Camp#zone-lists)). |
 | **Config** | Settings · Conditions · AFK Tools | General settings, including **Return to Camp** and a chase picker: pick a group member (or **Other...** and type a name) and click **Chase** to follow that player (`/kactl mode chase <name>`); the condition builder; AFK / GM-detection tools. |
-| **Bard** ‡ | OOC · Melee · Burn · GoM | Bard medley sets and per-set song lists. |
+| **Bard** ‡ | OOC · Melee · Burn · GoM · Med | Bard medley sets and per-set song lists. |
 
 † The **CC** tab appears only for mez/charm classes. ‡ The **Bard** tab appears only for the Bard class.
 
@@ -44,7 +44,7 @@ Always shown at the top:
 
 - **Combat → Melee:** Melee, Auto-Acquire Targets, Manual Target Swapping, Use MQ2Melee (with **MQ2Melee Stick**: Automatic / MQ2Melee INI stickcmd), AutoFire, LOS Check, Auto Hide (Rogue).
 - **Spells → Spells:** Write Current Gems, Mem Spells.
-- **Bard tab** (bard class): OOC / Melee / Burn / GoM medley sub-tabs, per-set editable song lists, Start/Stop.
+- **Bard tab** (bard class): OOC / Melee / Burn / GoM / Med medley sub-tabs, per-set editable song lists, Start/Stop.
 - **Camp buttons:** two toggles that follow this character's Return to Camp.
   - **Group:** **Camp Here** (`/kactl mode camp here group`: the whole group camps at your spot); while camping it reads **Break Camp** (`/kactl mode manual clear group`: camp off and cleared for the whole group).
   - **This character:** **Camp Off** (`/kactl mode manual`: stop returning to camp, keep the spot); while not camping it reads **Camp On** (`/kactl mode camp resume`: go back to that camp), greyed out when there's no camp to go back to.

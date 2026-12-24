@@ -58,6 +58,9 @@ Every config section, what it controls, and the feature that reads it. For the s
 - **`BuffsOn`**, **`RebuffOn`**, **`CheckBuffsTimer`** — enable buffing, allow rebuffing, and how often to re-check. `BuffsOn=2` also buffs group members' pets (see **[[Buffs]]**).
 - Buff entries use target tags like `|me`, `|pet`, `|ma`, `|mgb`. See **[[Slot Entry Formats]]**.
 
+### Bard
+- **`MedMedley`** (`[General]`, default `med`) — Lua port only. The MQ2Medley set a bard sings while medding; it replaces the macro's `TwistMed`. No songs in the set means sit in silence. See **[[Bard]]**.
+
 ### Pet
 - **`PetForceHealOnMed`** (Pet tab: **Heal on Med**) — a `pullerpettank` / `hunterpettank` heals its pet up to `MedStop` before every pull, not only when it drops to 50% (default `0`). See **[[Pet]]**.
 - **`MoveWhenHit`** (Pet tab: **Move When Hit**) — a pet-tank role that gets hit steps away from the mob, or goes back to camp when it's out of camp with Return to Camp on (default `0`). See **[[Pet]]**.

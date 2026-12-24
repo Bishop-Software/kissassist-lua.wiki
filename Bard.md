@@ -16,9 +16,23 @@ Bard support is driven by the **MQ2Medley** plugin, which replaces the older MQ2
 
 ## Song sets
 
-Define your song lists on the top-level **Bard** UI tab (the tab only appears for Bards). It has four song-set sub-tabs — **OOC**, **Melee**, **Burn**, and **GoM** (Gift of Mana) — each with an editable song list and Start/Stop controls.
+Define your song lists on the top-level **Bard** UI tab (the tab only appears for Bards). It has five song-set sub-tabs — **OOC**, **Melee**, **Burn**, **GoM** (Gift of Mana), and **Med** — each with an editable song list and Start/Stop controls.
 
 Songs use MQ2Medley's `name^dur^cond` format.
+
+## Songs while medding
+
+With `MedOn`, a bard below `MedStart` stops its medley and sits until `MedStop`. To sing mana songs instead (the macro's `TwistMed`), add songs to the **Med** sub-tab. They are saved in `[MQ2Medley-med]` in your MQ2 character INI; `[General] MedMedley` changes the set name.
+
+| Songs in the Med set | What the bard does |
+| --- | --- |
+| None | Sits in silence (the default). |
+| One | Casts it, sits, and casts it again if it stops. It must be memorized; its duration and condition aren't used. |
+| Two or more | Plays the set standing, because MQ2Medley doesn't sing while seated. |
+
+At `MedStop` the OOC medley comes back; a mob ends the med and the melee medley takes over. The bard meds in silence while invisible, with `TwistHold` on, after the **Stop** button, or when medding its health. A set of two or more songs also waits during a PullPause rest or a GroupWatch wait, which keep the bard seated.
+
+`TwistMed` isn't imported from a macro INI, so set the songs up again here.
 
 ## Commands
 
