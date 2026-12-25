@@ -98,6 +98,7 @@ The status row's camp buttons (**Camp Here** / **Break Camp**, **Camp Off** / **
 | `/kactl info zone` | Show this zone's pull, ignore, and burn lists. |
 | `/kactl info aggro` | Show XTarget, main assist, and group targeting info. |
 | `/kactl debug <area>\|all on\|off\|toggle [log]` | Debug output for a subsystem (`bard`, `buffs`, `cast`, `chainp`, `charm`, `combat`, `comms`, `debuff`, `heals`, `merc`, `mez`, `move`, `pet`, `pull`, `rk`) or `all`; `log` also toggles logging to a file. |
+| `/kactl debug dump` | Save recent activity to `logs/kissassist_<name>_<time>.log`: the latest debug messages of every subsystem (on or off) and the commands KissAssist sent. See **[[Troubleshooting]]**. |
 | `/kactl parse <TLO>` | Print one MQ TLO's value; give it without `${}`, e.g. `/kactl parse Me.PctMana`. Doesn't evaluate comparisons or KissAssist variables. |
 | `/kactl mycmd [command]` | Run your custom command (`[General] MyCmd`), or the one given. |
 | `/kactl test <suite>\|all` | Developers: run the integration tests (`debug_cmds`, `toggle_cmds`, `camp_cmds`, `switchma`, `charm_cmds`, `switchtarget`, `recent`); the run starts on the next main-loop pass. |

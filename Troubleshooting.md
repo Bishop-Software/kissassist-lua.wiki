@@ -41,6 +41,7 @@ KissAssist tries to auto-load **MQ2MoveUtils, MQ2Exchange, MQ2Rez, MQ2Posse** (a
 
 ## Getting more detail
 
+- Something odd just happened? Run `/kactl debug dump` on that character right away. KissAssist always keeps its recent debug messages and the commands it sent in memory, and this saves them to `logs/kissassist_<name>_<time>.log` in the MacroQuest folder. No debug setting has to be on first. A KissAssist error saves the same file by itself. The file has character names in it, so check it before posting it.
 - Turn on debug for a subsystem: `/kactl debug combat on`, `/kactl debug pull on`, etc. (or `/kactl debug all on`).
 - Inspect state: `/kactl check`, `/kactl info aggro`, `/kactl info zone`.
 
