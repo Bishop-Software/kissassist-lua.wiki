@@ -62,7 +62,8 @@ SpellName|HP%|TargetTag|condN
 | `Me` / `!Me` | Only yourself / anyone except yourself |
 | `Pet` | Only pets. Your own pet is healed with it whenever `PetOn` is on, by any class. Group members' pets only when `HealGroupPetsOn` is on. |
 | `Class\|WAR,PAL` / `!Class\|WAR,PAL` | Only / never these classes (comma-separated, 4th field) |
-| `Tap`, `Mob` | Life taps and nuke-heals; not used as a heal on the friendly target |
+| `Tap` | Life taps. Cast on the mob you're fighting when **your own** HP is at or below the entry's HP%; never used to heal anyone else. |
+| `Mob` | Nuke-heals. Not used yet: entries with this tag are skipped. |
 
 Heals are also skipped when the target is out of the spell's range, and group-only lines (Group v1 spells, Divine Arbitration, Aegis of Superior Divinity, Harmony of the Soul, druid/shaman Intervention and Survival) are only used on group members.
 
