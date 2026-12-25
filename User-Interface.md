@@ -58,6 +58,7 @@ Always shown at the top:
 - **Config → Settings → While Paused:** **Heal While Paused**, **Move While Paused** and **Warn on Aggro While Paused** (`HealWhilePaused`, `MoveWhilePaused`, `WarnAggroWhilePaused` in **[[Configuration Reference]]**).
 - **Config → Settings → DanNet Relay for .mac Boxes:** also send announcements, camp/chase commands and buff info to `kissassist.mac` boxes over DanNet; off by default, needs MQ2DanNet (`DanNetOn` in **[[Configuration Reference]]**).
 - **Config → Settings → Deprecated Command Notices:** name the `/kactl` form the first time a `kissassist.mac` command is used in a session (`LegacyCmdNotice` in **[[Configuration Reference]]**).
+- **`[-]` in the list tables** (DPS, Burn, Aggro, AE, Debuff, Heals, Cures, Buffs, Pet Buffs, Pet Toys, GoM): removes the row and moves the rows below it up; a table's only row is emptied instead. Bard song sets work the same way, except that the only song is removed too. The Conditions table differs, because entries use conditions by number: see **[[Conditions]]**.
 - **Numeric fields:** Camp Radius (1–1000), Chase Distance (1–500), Med Start % (1–100), Med Stop % (1–100).
 - **Group Watch** (Pull tab): Off / Whole group / Healers only, with **Group Watch %** (1–100) and **Group Watch Cond** (dropdown: (none) or Cond1–CondN) shown when it's on. See `GroupWatchOn` in **[[Configuration Reference]]**.
 
